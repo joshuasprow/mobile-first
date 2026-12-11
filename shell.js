@@ -30,6 +30,7 @@ const ERAS = [
     <td width="600">…</td>
   </tr>
 </table>`,
+    sources: [["Spacer GIF (Wikipedia)", "https://en.wikipedia.org/wiki/Spacer_GIF"]],
   },
   {
     year: 2005,
@@ -49,6 +50,11 @@ const ERAS = [
   content: "."; display: block;
   height: 0; clear: both; visibility: hidden;
 }`,
+    sources: [
+      ["Faux Columns (A List Apart, 2004)", "https://alistapart.com/article/fauxcolumns/"],
+      ["Clearfix (CSS-Tricks)", "https://css-tricks.com/snippets/css/clear-fix/"],
+      ["Opera Mini worldwide release (Opera, 2006)", "https://press.opera.com/2006/01/24/surf-the-web-on-virtually-any-mobile-phoneopera-software-announces-worldwide-release-of-opera-mini"],
+    ],
   },
   {
     year: 2008,
@@ -70,6 +76,10 @@ if (/iPhone|iPod|Android|BlackBerry/
       .test(navigator.userAgent)) {
   location.replace("http://m.quillobar.com/");
 }`,
+    sources: [
+      ["Apple reinvents the phone with iPhone (Apple, 2007)", "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"],
+      ["The viewport meta element (MDN)", "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Viewport_meta_element"],
+    ],
   },
   {
     year: 2010,
@@ -93,6 +103,7 @@ if (/iPhone|iPod|Android|BlackBerry/
 @media (max-width: 480px) {
   .sidebar { display: none; } /* hide it on mobile */
 }`,
+    sources: [["Responsive Web Design, Ethan Marcotte (A List Apart, 2010)", "https://alistapart.com/article/responsive-web-design/"]],
   },
   {
     year: 2011,
@@ -117,6 +128,10 @@ if (/iPhone|iPod|Android|BlackBerry/
   .main { float: left; width: 66%; }
   .sidebar { float: right; width: 30%; }
 }`,
+    sources: [
+      ["“Mobile First”, Luke Wroblewski (2009)", "https://www.lukew.com/ff/entry.asp?933"],
+      ["Mobile First, the book (2011)", "https://www.lukew.com/resources/mobile_first.asp"],
+    ],
   },
   {
     year: 2017,
@@ -139,6 +154,7 @@ if (/iPhone|iPod|Android|BlackBerry/
 @media (min-width: 1100px) {
   .page { grid-template-areas: "main side"; }
 }`,
+    sources: [["CSS Grid browser support (Can I use)", "https://caniuse.com/css-grid"]],
   },
   {
     year: 2020,
@@ -159,6 +175,11 @@ if (/iPhone|iPod|Android|BlackBerry/
 
 .wrapper { width: min(100% - 2rem, 72rem); }
 .with-sidebar > aside { flex-basis: 20rem; flex-grow: 1; }`,
+    sources: [
+      ["clamp(), min() and max() support (Can I use)", "https://caniuse.com/css-math-functions"],
+      ["Utopia fluid type and space scales", "https://utopia.fyi/"],
+      ["The Sidebar layout (Every Layout)", "https://every-layout.dev/layouts/sidebar/"],
+    ],
   },
   {
     year: 2023,
@@ -178,18 +199,22 @@ if (/iPhone|iPod|Android|BlackBerry/
 @container (min-width: 28rem) {
   .card { grid-template-columns: 10rem 1fr; }
 }`,
+    sources: [
+      ["Container queries land in stable browsers (web.dev)", "https://web.dev/blog/cq-stable"],
+      ["Container queries support (Can I use)", "https://caniuse.com/css-container-queries"],
+    ],
   },
 ];
 
 const MILESTONES = [
-  { y: 1999.15, label: "i-mode", title: "Feb 1999: NTT Docomo launches i-mode, the mobile web in Japan" },
-  { y: 2006.65, label: "jQuery", title: "Aug 2006: jQuery 1.0 released" },
-  { y: 2007.5, label: "iPhone", title: "Jun 2007: the iPhone ships, with the viewport meta tag" },
-  { y: 2009.85, label: "“Mobile First”", title: "Nov 2009: Luke Wroblewski’s “Mobile First” blog post" },
-  { y: 2013.6, label: "Bootstrap 3", title: "Aug 2013: Bootstrap 3 goes mobile-first" },
-  { y: 2015.3, label: "Mobilegeddon", title: "Apr 2015: Google ranks mobile-friendly pages higher in mobile search" },
-  { y: 2016.85, label: "Mobile > desktop", title: "Oct 2016: mobile and tablet web traffic passes desktop worldwide (StatCounter)" },
-  { y: 2019.5, label: "Mobile-first index", title: "Jul 2019: Google indexes new sites by their mobile version" },
+  { y: 1999.15, label: "i-mode", title: "Feb 1999: NTT Docomo launches i-mode, the mobile web in Japan", url: "https://en.wikipedia.org/wiki/I-mode" },
+  { y: 2006.65, label: "jQuery", title: "Aug 2006: jQuery 1.0 released", url: "https://blog.jquery.com/2006/08/26/jquery-10/" },
+  { y: 2007.5, label: "iPhone", title: "Jun 2007: the iPhone ships, with the viewport meta tag", url: "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" },
+  { y: 2009.85, label: "“Mobile First”", title: "Nov 2009: Luke Wroblewski’s “Mobile First” blog post", url: "https://www.lukew.com/ff/entry.asp?933" },
+  { y: 2013.6, label: "Bootstrap 3", title: "Aug 2013: Bootstrap 3 goes mobile-first", url: "https://blog.getbootstrap.com/2013/08/19/bootstrap-3-released/" },
+  { y: 2015.3, label: "Mobilegeddon", title: "Apr 2015: Google ranks mobile-friendly pages higher in mobile search", url: "https://developers.google.com/search/blog/2015/02/finding-more-mobile-friendly-search" },
+  { y: 2016.85, label: "Mobile > desktop", title: "Oct 2016: mobile and tablet web traffic passes desktop worldwide (StatCounter)", url: "https://gs.statcounter.com/press/mobile-and-tablet-internet-usage-exceeds-desktop-for-first-time-worldwide" },
+  { y: 2019.5, label: "Mobile-first index", title: "Jul 2019: Google indexes new sites by their mobile version", url: "https://developers.google.com/search/blog/2019/05/mobile-first-indexing-by-default-for" },
 ];
 
 const MIN_W = 320;
@@ -258,7 +283,7 @@ function buildTimeline() {
     const li = document.createElement("li");
     li.style.setProperty("--x", xOf(m.y));
     li.title = m.title;
-    li.innerHTML = `<span class="ml"><b>${Math.floor(m.y)}</b>${m.label}</span><span class="stem"></span>`;
+    li.innerHTML = `<a class="ml" href="${m.url}" target="_blank" rel="noopener"><b>${Math.floor(m.y)}</b>${m.label}</a><span class="stem"></span>`;
     els.milestones.append(li);
   });
 }
@@ -445,6 +470,16 @@ function renderNotes(animate) {
     $("n-how").innerHTML = era.how;
     $("n-phone").innerHTML = era.phone;
     $("n-code").textContent = era.code;
+    $("n-sources").replaceChildren(...era.sources.map(([text, href]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = text;
+      li.append(a);
+      return li;
+    }));
     els.notes.scrollTop = 0;
   };
   if (!animate) return fill();
