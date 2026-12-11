@@ -204,6 +204,32 @@ if (/iPhone|iPod|Android|BlackBerry/
       ["Container queries support (Can I use)", "https://caniuse.com/css-container-queries"],
     ],
   },
+  {
+    year: 2026,
+    label: "Today",
+    short: "Capabilities",
+    title: "Capabilities, not screen sizes",
+    src: "eras/2026.html",
+    rules: [],
+    meant: "Start from the smallest, least capable context, then respond to what the device can actually do: the space each component has, touch or mouse, and the user’s own settings.",
+    ask: "“Mobile-first, please.” Today that should mean: works in one hand, on a slow connection, in dark mode, with large text.",
+    how: "No layout rule looks at the screen width. The page and each card respond to their own container. Capability queries check for a touch pointer, hover, and the user’s colour-scheme and motion preferences. <code>dvh</code> units and safe-area insets deal with phone browser bars and notches. The strip at the top of the example shows what your device reports.",
+    phone: "Open this link on a phone and the strip reads <code>pointer: coarse</code>, and tap targets grow. Phones have carried most web traffic since 2016, so the small screen is the default case, not the special one.",
+    code: `body > .page { container: page / inline-size; }
+@container page (min-width: 45.5rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) 18rem; }
+}
+@media (pointer: coarse) { a, button { min-block-size: 44px; } }
+@media (prefers-color-scheme: dark) { :root { --wf-paper: #1b1c1f; } }
+body { min-block-size: 100dvh;
+  padding-inline: max(1rem, env(safe-area-inset-left)); }`,
+    sources: [
+      ["The pointer media feature (MDN)", "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer"],
+      ["env() and safe-area insets (MDN)", "https://developer.mozilla.org/en-US/docs/Web/CSS/env"],
+      ["Small, large and dynamic viewport units (Can I use)", "https://caniuse.com/viewport-unit-variants"],
+      [":has() support (Can I use)", "https://caniuse.com/css-has"],
+    ],
+  },
 ];
 
 const MILESTONES = [
@@ -273,7 +299,7 @@ function buildTimeline() {
     li.style.setProperty("--x", xOf(era.year));
     const b = document.createElement("button");
     b.type = "button";
-    b.innerHTML = `<span class="dot"></span><span class="yr">${era.year}</span><span class="nm">${era.short}</span>`;
+    b.innerHTML = `<span class="dot"></span><span class="yr">${era.label ?? era.year}</span><span class="nm">${era.short}</span>`;
     b.addEventListener("click", () => go(i));
     li.append(b);
     els.stops.append(li);
@@ -403,6 +429,9 @@ function statusText(era, w) {
   if (lw > w) {
     return `<strong>No viewport tag:</strong> the phone lays this out ${lw}px wide and shrinks it to ${Math.round((w / lw) * 100)}%.`;
   }
+  if (!era.rules.length) {
+    return `<strong>No screen-width queries at all.</strong> The page and its cards measure their own containers; touch, hover, colour scheme and motion come from capability queries.`;
+  }
   const fixed = era.rules.find((r) => r.kind === "fixed");
   if (fixed) {
     return `<strong>Fixed ${fixed.at}px page</strong>, centred. Narrow below 980px to see a phone shrink the whole page.`;
@@ -463,8 +492,9 @@ function renderStage() {
 function renderNotes(animate) {
   const era = ERAS[state.i];
   const fill = () => {
-    $("n-year").textContent = era.year;
+    $("n-year").textContent = era.label ?? era.year;
     $("n-title").textContent = era.title;
+    $("n-meant-label").textContent = era.label ? "Mobile-first means:" : "Mobile-first meant:";
     $("n-meant").textContent = era.meant;
     $("n-ask").innerHTML = era.ask;
     $("n-how").innerHTML = era.how;

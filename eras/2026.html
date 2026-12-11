@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- viewport-fit=cover: draw under the notch and the home bar, then pad back with env() -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quillobar · 2026 · ask the device, not the width</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+/*
+  2026: the viewport width is one input among many.
+  Not a single width @media on this page. Layout comes from the boxes themselves
+  (grid, flex, clamp, container queries); @media is kept for what the DEVICE
+  can do and what the PERSON prefers: pointer, hover, colour scheme, motion.
+*/
+:root {
+  color-scheme: light dark;   /* scrollbars and form controls follow the scheme too */
+}
+
+/*
+  Fluid type, measured off the PAGE's box instead of the screen.
+  Registered as lengths so cqi resolves once, against .page, and children inherit pixels.
+  Same Utopia ramp as 2023, just 288px → 1152px of container instead of 320 → 1280 of viewport.
+*/
+@property --step--1 { syntax: "<length>"; inherits: true; initial-value: 0.8125rem; }
+@property --step-0  { syntax: "<length>"; inherits: true; initial-value: 1rem; }
+@property --step-2  { syntax: "<length>"; inherits: true; initial-value: 1.44rem; }
+@property --step-4  { syntax: "<length>"; inherits: true; initial-value: 2.0736rem; }
+@property --space-s { syntax: "<length>"; inherits: true; initial-value: 1rem; }
+@property --space-m { syntax: "<length>"; inherits: true; initial-value: 1.5rem; }
+
+.page > * {
+  --step--1: clamp(0.8125rem, 0.8rem + 0.0694cqi, 0.85rem);     /* 13px → 13.6px */
+  --step-0: clamp(1rem, 0.9583rem + 0.2315cqi, 1.125rem);       /* 16px → 18px */
+  --step-2: clamp(1.44rem, 1.2533rem + 1.037cqi, 2rem);         /* 23px → 32px */
+  --step-4: clamp(2.0736rem, 1.5796rem + 2.7444cqi, 3.5556rem); /* 33px → 57px: hero */
+  --space-s: clamp(1rem, 0.9583rem + 0.2315cqi, 1.125rem);      /* 16px → 18px */
+  --space-m: clamp(1.5rem, 1.3333rem + 0.9259cqi, 2rem);        /* 24px → 32px */
+  font-size: var(--step-0);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+h1, h2, h3 { text-wrap: balance; }   /* no orphan word dangling on a phone */
+p { max-inline-size: 60ch; text-wrap: pretty; }
+h1 { font-size: var(--step-4); max-inline-size: 18ch; }
+h2 { font-size: var(--step-2); }
+.wf-label { display: table; margin-block-end: 0.5rem; }
+
+:focus-visible { outline: 2px solid var(--wf-red); outline-offset: 2px; }
+
+/* ---- the page shell: a container, not a width ---- */
+body > .page {
+  container: page / inline-size;   /* the layout asks THIS box, never the screen */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-block-size: 100dvh;          /* the real visible height, toolbars and all */
+  max-inline-size: 74rem;
+  margin-inline: auto;
+  /* safe areas: at least 1rem, more where a notch or rounded corner needs it */
+  padding-inline-start: max(1rem, env(safe-area-inset-left));
+  padding-inline-end: max(1rem, env(safe-area-inset-right));
+  padding-block-start: max(1rem, env(safe-area-inset-top));
+  padding-block-end: max(1.5rem, env(safe-area-inset-bottom));
+}
+.region { padding: var(--space-s); }
+.footer { margin-block-start: auto; }  /* short page, tall phone: footer still sits at the bottom */
+.footer p { margin: 0; }
+
+/* ---- the capabilities readout: every value below is CSS, no script ---- */
+.caps { padding-block: 0.5rem; }
+.caps .wf-label { display: inline-flex; align-items: center; gap: 0.4em; margin: 0; }
+.caps .wf-label::before {          /* a "live" dot; it only pulses if motion is welcome */
+  content: "";
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--wf-red);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.2; } }
+.caps-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0; padding: 0; list-style: none;
+  font-family: "Courier New", Courier, monospace;
+  font-size: var(--step--1);
+}
+.caps-head { flex: 0 0 auto; }
+.caps-list li:not(.caps-head) {
+  border: 1px solid var(--wf-line);
+  background: var(--wf-fill);
+  padding-block: 0.15rem;
+  padding-inline: 0.5rem;
+}
+.caps-list li:not(.caps-head)::after { font-weight: bold; color: var(--wf-red); }
+/* defaults if the browser answers none of the questions below */
+.cap-pointer::after { content: "?"; }
+.cap-hover::after   { content: "?"; }
+.cap-scheme::after  { content: "light"; }
+.cap-motion::after  { content: "full"; }
+
+/* ---- header + nav: wraps by itself, no breakpoint ---- */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+.wf-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0; padding: 0; list-style: none;
+}
+.search {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+  flex: 0 1 24rem;
+  padding: 0.25rem;
+  border: 1px dashed transparent;
+}
+.search label { font-size: var(--step--1); }
+.search .wf-input { flex: 1 1 8rem; min-inline-size: 0; block-size: 2.25em; color: var(--wf-ink); font: inherit; padding-inline: 0.4em; }
+
+/* :has() — the FORM reacts to its input: outlined while typing, Go lights up once there's a query */
+.search:has(.wf-input:focus-visible) { border-color: var(--wf-red); }
+.search:has(.wf-input:focus-visible) label { color: var(--wf-red); }
+.search:has(.wf-input:not(:placeholder-shown)) .wf-btn { background: var(--wf-red); color: #fff; }
+
+/* a whole card rings when the link inside it has keyboard focus */
+.card:has(a:focus-visible) { border-style: solid; border-color: var(--wf-red); }
+
+.hero .wf-btn { margin-block-start: 0.25rem; }
+
+/* ---- page layout: one column, sidebar falls under main ---- */
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* the page's breakpoint: 45.5rem of the PAGE box (760px of screen at 1rem padding,
+   later if safe-area insets eat the room) */
+@container page (min-width: 45.5rem) {
+  .layout { grid-template-columns: minmax(0, 1fr) 18rem; }
+}
+
+.cards { display: grid; gap: var(--space-s); }
+
+/* ---- the card component, unchanged since 2023 ---- */
+
+/* the wrapper is the container: the card measures THIS, not the screen */
+.card-slot { container-type: inline-size; }
+
+.card {
+  display: grid;
+  gap: 0.75rem;                         /* stacked: image on top, text below */
+  padding: 0.75rem;
+  transition: translate 0.2s ease, box-shadow 0.2s ease;
+}
+.card .wf-img { aspect-ratio: 16 / 9; }
+.card h3 {
+  font-size: clamp(1.05rem, 0.6rem + 3.5cqi, 1.6rem); /* cqi = 1% of the card's container */
+  margin-block-end: 0.25rem;
+}
+.card p { margin-block-end: 0.5rem; }
+.card .more { font-size: var(--step--1); }
+
+/* the tag says which shape the card picked */
+.card .wf-label { grid-column: 1 / -1; justify-self: start; margin-block-end: 0; }
+.card .wf-label::after { content: " · stacked"; }
+
+/* the card's own breakpoint: 28rem of CONTAINER, wherever the card lives */
+@container (min-width: 28rem) {
+  .card {
+    grid-template-columns: 40% 1fr;    /* image left, text right */
+    align-items: start;
+    column-gap: 1rem;
+  }
+  .card .wf-img { aspect-ratio: 4 / 3; }
+  .card .wf-label::after { content: " · side by side"; }
+}
+
+/* sidebar bits */
+.news { margin-block: 0 var(--space-s); margin-inline: 0; padding: 0; list-style: none; }
+.news li { padding-block: 0.4rem; border-block-end: 1px dotted var(--wf-line); }
+.news .date { display: block; font-size: var(--step--1); color: var(--wf-ink-2); }
+.sidebar > h2 { margin-block-start: var(--space-m); }
+.featured-tag { margin-block-end: 0.5rem; font-weight: bold; }
+.wf-ad {
+  inline-size: min(100%, 300px);
+  aspect-ratio: 300 / 250;
+  display: grid;
+  place-items: center;
+}
+
+.wf-nav a, .wf-btn { transition: background-color 0.15s ease, color 0.15s ease; }
+
+/* =====================================================================
+   The device questions. None of them is "how wide are you?"
+   ===================================================================== */
+
+/* a mouse or trackpad: precise */
+@media (pointer: fine) {
+  .cap-pointer::after { content: "fine"; }
+}
+
+/* a finger: everything you can tap gets at least 44px of target */
+@media (pointer: coarse) {
+  .cap-pointer::after { content: "coarse"; }
+  .wf-nav { gap: 0.5rem 0.75rem; }
+  .wf-nav a, .wf-btn, .search .wf-input {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+  .card .more, .news a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+}
+
+/* no pointer at all: a TV remote, a voice browser */
+@media (pointer: none) {
+  .cap-pointer::after { content: "none"; }
+}
+
+/* hover only where hovering exists; a phone never gets stuck in a hover state */
+@media (hover: hover) {
+  .cap-hover::after { content: "yes"; }
+  .wf-nav a:hover { background: var(--wf-fill-2); text-decoration: underline; }
+  .wf-btn:hover { background: var(--wf-red); color: #fff; }
+  .card:hover { translate: 0 -3px; box-shadow: 0 6px 0 -2px var(--wf-fill-2); }
+}
+@media (hover: none) {
+  .cap-hover::after { content: "no"; }
+}
+
+/* the person asked for less motion: honour it everywhere */
+@media (prefers-reduced-motion: reduce) {
+  .cap-motion::after { content: "reduced"; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card:hover { translate: none; }
+}
+
+/* dark wireframe: swap the shared paint, the layout never notices */
+@media (prefers-color-scheme: dark) {
+  .cap-scheme::after { content: "dark"; }
+  :root {
+    --wf-paper: #17171a;
+    --wf-ink: #e8e6e1;
+    --wf-ink-2: #a9a7a1;
+    --wf-line: #5a5960;
+    --wf-fill: #26262b;
+    --wf-fill-2: #34343b;
+    --wf-red: #ff6a4d;
+  }
+  .wf-box { background: rgba(255, 255, 255, 0.03); }
+  .wf-input { background: var(--wf-fill); }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="region wf-box">
+    <span class="wf-label">header</span>
+    <div class="masthead">
+      <a class="wf-logo" href="#">Quillobar</a>
+      <nav>
+        <span class="wf-label">nav</span>
+        <ul class="wf-nav">
+          <li><a href="#">Snorf</a></li>
+          <li><a href="#">Plinth</a></li>
+          <li><a href="#">Wobbet</a></li>
+          <li><a href="#">Garnicle</a></li>
+          <li><a href="#">Zumm</a></li>
+        </ul>
+      </nav>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q">Find a flump</label>
+        <input class="wf-input" id="q" type="search" placeholder=" ">
+        <button class="wf-btn" type="submit">Go</button>
+      </form>
+    </div>
+  </header>
+
+  <section class="caps region wf-box" aria-label="What this device reports">
+    <ul class="caps-list">
+      <li class="caps-head"><span class="wf-label">this device says:</span></li>
+      <li class="cap-pointer">pointer: </li>
+      <li class="cap-hover">hover: </li>
+      <li class="cap-scheme">scheme: </li>
+      <li class="cap-motion">motion: </li>
+    </ul>
+  </section>
+
+  <section class="hero region wf-box">
+    <span class="wf-label">hero</span>
+    <h1>Frabjous vintle for the modern plorp</h1>
+    <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+    <a class="wf-btn" href="#">Snorkle now</a>
+  </section>
+
+  <div class="layout">
+
+    <main class="region wf-box">
+      <span class="wf-label">main · @container page 45.5rem puts the sidebar beside it</span>
+      <h2 class="wf-sr">Our flumps</h2>
+      <div class="cards">
+        <div class="card-slot">
+          <article class="card wf-box">
+            <span class="wf-label">same component</span>
+            <div class="wf-img" role="img" aria-label="image"></div>
+            <div>
+              <h3>Vorpal tines</h3>
+              <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+              <a class="more" href="#">Details →</a>
+            </div>
+          </article>
+        </div>
+        <div class="card-slot">
+          <article class="card wf-box">
+            <span class="wf-label">same component</span>
+            <div class="wf-img" role="img" aria-label="image"></div>
+            <div>
+              <h3>Glimmer sprocket</h3>
+              <p>Spins at nine frobs per second without a single squonk.</p>
+              <a class="more" href="#">Details →</a>
+            </div>
+          </article>
+        </div>
+        <div class="card-slot">
+          <article class="card wf-box">
+            <span class="wf-label">same component</span>
+            <div class="wf-img" role="img" aria-label="image"></div>
+            <div>
+              <h3>Dweeble kit</h3>
+              <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+              <a class="more" href="#">Details →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <aside class="sidebar region wf-box">
+      <span class="wf-label">sidebar</span>
+      <p class="featured-tag">Featured</p>
+      <div class="card-slot">
+        <article class="card wf-box">
+          <span class="wf-label">same component</span>
+          <div class="wf-img" role="img" aria-label="image"></div>
+          <div>
+            <h3>Glimmer sprocket</h3>
+            <p>Spins at nine frobs per second without a single squonk.</p>
+            <a class="more" href="#">Details →</a>
+          </div>
+        </article>
+      </div>
+      <h2>Latest blather</h2>
+      <ul class="news">
+        <li><span class="date">Mar 3</span><a href="#">Plorp season opens early</a></li>
+        <li><span class="date">Feb 18</span><a href="#">New wimble depot in Ostrafax</a></li>
+        <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
+      </ul>
+      <div class="wf-ad">ad 300×250</div>
+    </aside>
+
+  </div>
+
+  <footer class="footer region wf-box">
+    <span class="wf-label">footer</span>
+    <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
