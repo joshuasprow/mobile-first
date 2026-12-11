@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillobar (2017: flexbox + grid)</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+/* ==========================================================
+   Quillobar, 2017. Mobile first with Flexbox + CSS Grid.
+   Grid shipped in every major browser this March. rem units.
+   ========================================================== */
+
+*, *::before, *::after { box-sizing: border-box; } /* the 2014 "inherit box-sizing" reset, everywhere now */
+
+img { max-width: 100%; }
+
+/* page layout: one column on small screens, areas named in reading order */
+.page {
+  display: grid;
+  grid-template-areas:
+    "header"
+    "nav"
+    "search"
+    "main"
+    "aside"
+    "footer";
+  grid-gap: 0.75rem; /* "gap" without the prefix comes later */
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0.75rem;
+}
+.site-header { grid-area: header; }
+.site-nav    { grid-area: nav; }
+.search      { grid-area: search; }
+main         { grid-area: main; }
+aside        { grid-area: aside; }
+.site-footer { grid-area: footer; }
+
+.region { padding: 0.75rem; }
+.region > .wf-label { margin-bottom: 0.5rem; }
+main > * + * { margin-top: 0.75rem; }
+
+/* header: flexbox, logo left, hamburger right */
+.site-header { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; }
+.brand .wf-label { margin-right: 0.5rem; }
+.menu-toggle {
+  min-width: 2.75rem; min-height: 2.75rem; /* 44px tap target */
+  padding: 0 0.875rem;
+  font-size: 1rem;
+}
+
+/* nav hidden behind the hamburger until JS opens it */
+.site-nav { display: none; }
+.site-nav.is-open { display: block; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.site-nav li + li { margin-top: 0.375rem; }
+.site-nav ul a { display: block; padding: 0.75rem 1rem; font-size: 1rem; }
+
+.search { display: flex; flex-wrap: wrap; align-items: center; }
+.search label { flex: 1 0 100%; font-weight: bold; margin-bottom: 0.25rem; }
+.search .wf-input { flex: 1; min-width: 0; height: 2.75rem; padding: 0 0.5rem; font: inherit; }
+.search .wf-btn { height: 2.75rem; }
+
+.hero .wf-img { height: 12rem; margin-bottom: 0.75rem; }
+.hero .wf-btn { padding: 0.75rem 1.25rem; }
+
+/* items: intrinsic grid, NO media query. columns appear when 14rem each fits */
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  grid-gap: 1rem;
+}
+.item .wf-img { height: 8rem; margin-bottom: 0.5rem; }
+
+aside ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+aside li { padding: 0.5rem 0; border-bottom: 1px dotted var(--wf-line); }
+aside li a { display: block; }
+.ad { width: 100%; max-width: 18.75rem; height: 15.625rem; display: flex; align-items: center; justify-content: center; } /* 300×250 at most; a fixed width would blow the grid track out */
+
+/* 700px and up: nav comes out from behind the hamburger and sits inline */
+@media (min-width: 700px) {
+  .page {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "header nav"
+      "search search"
+      "main   main"
+      "aside  aside"
+      "footer footer";
+  }
+  .menu-toggle { display: none; }
+  .site-nav, .site-nav.is-open { display: flex; align-items: center; justify-content: flex-end; }
+  .site-nav .wf-label { margin-right: auto; }
+  .site-nav ul { flex-direction: row; }
+  .site-nav li + li { margin: 0 0 0 0.375rem; } /* no flex gap yet: margins */
+  .site-nav ul a { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
+  .search { justify-content: flex-end; }
+  .search label { flex: 0 0 auto; margin: 0 0.5rem 0 0; }
+  .search .wf-input { flex: 0 1 14rem; height: 2rem; }
+  .search .wf-btn { height: 2rem; padding: 0 0.75rem; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 0 1.5rem; align-items: start; }
+  .hero .wf-label { grid-column: 1 / -1; justify-self: start; }
+  .hero .wf-img { grid-column: 2; grid-row: 2; height: 14rem; margin: 0; }
+}
+
+/* 1100px and up: the aside gets its own area beside main */
+@media (min-width: 1100px) {
+  .page {
+    grid-template-columns: auto 1fr 18rem;
+    grid-template-areas:
+      "header nav    nav"
+      "search search search"
+      "main   main   aside"
+      "footer footer footer";
+  }
+  aside { align-self: start; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="wf-label">header</span>
+      <a class="wf-logo" href="#">Quillobar</a>
+    </div>
+    <button class="menu-toggle wf-btn" type="button" aria-expanded="false" aria-controls="site-nav">☰ Menu</button>
+  </header>
+
+  <nav id="site-nav" class="site-nav wf-box region">
+    <span class="wf-label">nav</span>
+    <ul class="wf-nav">
+      <li><a href="#">Snorf</a></li>
+      <li><a href="#">Plinth</a></li>
+      <li><a href="#">Wobbet</a></li>
+      <li><a href="#">Garnicle</a></li>
+      <li><a href="#">Zumm</a></li>
+    </ul>
+  </nav>
+
+  <form class="search" action="#" onsubmit="return false" role="search">
+    <label for="q">Find a flump</label>
+    <input class="wf-input" type="search" id="q" name="q"><button class="wf-btn" type="submit">Go</button>
+  </form>
+
+  <main>
+    <section class="hero region wf-box">
+      <span class="wf-label">hero</span>
+      <div class="wf-img" role="img" aria-label="hero image"></div>
+      <div class="hero-copy">
+        <h1>Frabjous vintle for the modern plorp</h1>
+        <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+        <a class="wf-btn" href="#">Snorkle now</a>
+      </div>
+    </section>
+
+    <section class="region wf-box">
+      <span class="wf-label">items · auto-fit grid</span>
+      <div class="items">
+        <article class="item">
+          <div class="wf-img" role="img" aria-label="Vorpal tines"></div>
+          <h2>Vorpal tines</h2>
+          <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+        </article>
+        <article class="item">
+          <div class="wf-img" role="img" aria-label="Glimmer sprocket"></div>
+          <h2>Glimmer sprocket</h2>
+          <p>Spins at nine frobs per second without a single squonk.</p>
+        </article>
+        <article class="item">
+          <div class="wf-img" role="img" aria-label="Dweeble kit"></div>
+          <h2>Dweeble kit</h2>
+          <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="region wf-box">
+    <span class="wf-label">sidebar</span>
+    <h2>Latest blather</h2>
+    <ul>
+      <li><a href="#">Plorp season opens early</a> <time class="wf-small">Mar 3</time></li>
+      <li><a href="#">New wimble depot in Ostrafax</a> <time class="wf-small">Feb 18</time></li>
+      <li><a href="#">Ask a tinesmith: glorming 101</a> <time class="wf-small">Feb 2</time></li>
+    </ul>
+    <div class="ad wf-ad">ad 300×250</div>
+  </aside>
+
+  <footer class="site-footer">
+    <span class="wf-label">footer</span>
+    <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
+  </footer>
+
+</div>
+<script>
+  // hamburger: flip aria-expanded, show/hide the nav it controls
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.getElementById(toggle.getAttribute('aria-controls'));
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  });
+</script>
+</body>
+</html>

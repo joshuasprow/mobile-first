@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//WAPFORUM//DTD XHTML Mobile 1.2//EN" "http://www.openmobilealliance.org/tech/DTD/xhtml-mobile12.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Quillobar Mobile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" /><!-- iPhone: don't zoom out to 980 -->
+<meta name="HandheldFriendly" content="true" /><!-- Palm, BlackBerry -->
+<meta name="MobileOptimized" content="320" /><!-- Windows Mobile -->
+<link rel="stylesheet" href="wire.css" type="text/css" />
+<style type="text/css">
+/* ===== m.quillobar.com: built for the 320px iPhone ===== */
+
+body { margin: 0; }
+#m { width: 320px; }  /* every phone is 320 wide, right? */
+
+/* toolbar, iPhone style */
+#bar {
+  height: 44px;        /* Apple's 44px tap height */
+  line-height: 44px;
+  text-align: center;
+  background: #2b2b2e;
+  border-bottom: 1px solid #000;
+}
+#bar .wf-logo { color: #fbfaf7; border-color: #fbfaf7; padding: 0 8px; line-height: 26px; }
+
+.block { width: 300px; margin: 10px; }  /* 300 + 10 + 10 = 320 */
+.block .wf-label { margin-bottom: 4px; }
+
+/* search, full width of the block */
+#search .wf-input { width: 230px; height: 32px; }  /* 230 + gap + 60 = 300 */
+#search .wf-btn { width: 60px; height: 32px; padding: 0; vertical-align: middle; }
+
+/* hero cut to one line: no room, no bandwidth */
+#hero h1 { font-size: 18px; }
+#hero p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* the rest of the sentence is gone */
+  margin-bottom: 8px;
+}
+#hero .wf-btn { display: block; text-align: center; padding: 12px 0; }
+
+/* rounded-row list, like the iPhone's Settings app */
+ul.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #b9b7b1;
+  -webkit-border-radius: 8px;  /* Safari only, 2008 */
+  -moz-border-radius: 8px;     /* Firefox */
+}
+ul.rows li { border-top: 1px solid #b9b7b1; }
+ul.rows li.first { border-top: 0; }
+ul.rows a {
+  display: block;
+  height: 44px;          /* big thumb target */
+  line-height: 44px;
+  padding: 0 30px 0 12px;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+  position: relative;    /* anchor for the chevron (chevron.png in real life) */
+}
+ul.rows a:after { content: "\203A"; position: absolute; right: 12px; color: #5d5d63; }
+
+/* products: thumbnail floated left of the text */
+ul.items a { height: auto; min-height: 64px; overflow: hidden; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; font-size: 15px; }  /* overflow:hidden contains the float */
+ul.items a:after { top: 30px; line-height: 20px; }
+ul.items .wf-img { float: left; width: 64px; height: 64px; margin-right: 10px; }
+ul.items .sub { display: block; font-size: 12px; font-weight: normal; color: #5d5d63; }
+
+#full { text-align: center; padding: 10px 0; }
+#full a { font-weight: bold; }
+#foot { text-align: center; }
+</style>
+<script type="text/javascript">
+// hide the Safari address bar on load
+window.addEventListener("load", function () {
+  setTimeout(function () { window.scrollTo(0, 1); }, 0);
+}, false);
+</script>
+</head>
+<body>
+<div id="m">
+
+  <div id="bar"><a class="wf-logo" href="#">Quillobar</a></div>
+
+  <div class="block" id="search">
+    <span class="wf-label">search</span>
+    <form action="#" onsubmit="return false;">
+      <label for="q" class="wf-small">Find a flump</label><br />
+      <input id="q" class="wf-input" type="text" /> <button class="wf-btn" type="submit">Go</button>
+    </form>
+  </div>
+
+  <div class="block" id="hero">
+    <span class="wf-label">hero: text only</span>
+    <h1>Frabjous vintle for the modern plorp</h1>
+    <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+    <a class="wf-btn" href="#">Snorkle now</a>
+  </div>
+
+  <div class="block">
+    <span class="wf-label">nav</span>
+    <ul class="rows">
+      <li class="first"><a href="#">Snorf</a></li>
+      <li><a href="#">Plinth</a></li>
+      <li><a href="#">Wobbet</a></li>
+      <li><a href="#">Garnicle</a></li>
+      <li><a href="#">Zumm</a></li>
+    </ul>
+  </div>
+
+  <div class="block">
+    <span class="wf-label">products</span>
+    <ul class="rows items">
+      <li class="first"><a href="#"><span class="wf-img"></span>Vorpal tines<span class="sub">Twelve tines, each lovingly glormed by a certified tinesmith.</span></a></li>
+      <li><a href="#"><span class="wf-img"></span>Glimmer sprocket<span class="sub">Spins at nine frobs per second without a single squonk.</span></a></li>
+    </ul>
+  </div>
+
+  <div class="block" id="full">
+    <a href="2008.html" onclick="if (parent !== window) { parent.postMessage({ w: 1024 }, '*'); return false; }">View full site</a>
+  </div>
+
+  <div class="block" id="foot">
+    <p class="wf-small">&copy; Quillobar Plc · Flibber · Gribble · Wump</p>
+  </div>
+
+</div>
+</body>
+</html>

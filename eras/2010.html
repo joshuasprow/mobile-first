@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quillobar: Frabjous vintle for the modern plorp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="wire.css">
+<style>
+/* ===== Quillobar 2010: responsive web design, desktop first =====
+   Fluid grid: target ÷ context = result.
+   Design comp: 960px page, 940px content, 20px gutters. */
+
+/* --- desktop layout (the default) --- */
+
+#page {
+  max-width: 960px;        /* never wider than the comp */
+  margin: 0 auto;
+}
+#inner {
+  margin: 0 1.041666667%;  /* 10 ÷ 960 */
+}
+
+img, .wf-img { max-width: 100%; }  /* fluid images */
+
+/* header: logo left, search right, nav below */
+#header { padding: 16px 0 10px; overflow: hidden; }  /* overflow: hidden clears the floats */
+#logo { float: left; width: 31.914893617%; }  /* 300 ÷ 940 */
+#logo .wf-logo { font-size: 1.571428571em; }  /* 22 ÷ 14 */
+#search { float: right; width: 31.914893617%; text-align: right; }  /* 300 ÷ 940 */
+#search .wf-input { width: 53.333333333%; }  /* 160 ÷ 300 */
+#search .wf-btn { padding: 4px 10px; vertical-align: middle; }
+
+#nav {
+  clear: both;
+  margin: 10px 0 0;
+  padding: 8px 0 0;
+  border-top: 2px solid #2b2b2e;
+  text-align: right;       /* tabs sit right, under the search */
+}
+#nav a { margin-left: 0.425531915%; }  /* 4 ÷ 940 */
+
+#leader { margin: 14px auto; max-width: 728px; height: 90px; line-height: 90px; }  /* shrinks with max-width */
+
+/* hero: text left, picture right */
+#hero { overflow: hidden; margin: 0 0 20px; padding: 20px 0; }
+#hero-text {
+  float: left;
+  width: 48.936170213%;    /* 460 ÷ 940 */
+}
+#hero-text h1 { font-size: 2.142857143em; }  /* 30 ÷ 14 */
+#hero .wf-img {
+  float: right;
+  width: 48.936170213%;    /* 460 ÷ 940 */
+  height: 220px;
+}
+
+/* two columns */
+#main {
+  float: left;
+  width: 65.957446809%;    /* 620 ÷ 940 */
+  overflow: hidden;        /* contain the item floats */
+  margin-bottom: 20px;
+}
+#sidebar {
+  float: right;
+  width: 31.914893617%;    /* 300 ÷ 940 */
+  margin-bottom: 20px;
+}
+
+/* three items inside #main: the context is now 620, not 940 */
+.item {
+  float: left;
+  width: 32.258064516%;    /* 200 ÷ 620 */
+  margin-left: 1.612903226%;  /* 10 ÷ 620 */
+}
+.item.first { margin-left: 0; }
+.item .wf-img { height: 130px; margin-bottom: 8px; }
+
+#sidebar .module { padding: 10px; margin-bottom: 16px; }
+#sidebar h2 { font-size: 1.071428571em; }  /* 15 ÷ 14 */
+#blather { margin: 0; padding: 0; list-style: none; }
+#blather li { padding: 6px 0; border-top: 1px dotted #b9b7b1; }
+#blather .date { display: block; font-size: 0.857142857em; color: #5d5d63; }  /* 12 ÷ 14 */
+#ad { height: 250px; line-height: 250px; }
+
+#footer {
+  clear: both;
+  padding: 12px 0 24px;
+  border-top: 2px solid #2b2b2e;
+}
+
+/* --- now take it apart for smaller screens --- */
+
+/* netbooks, iPad landscape */
+@media screen and (max-width: 1024px) {
+  #nav {
+    text-align: left;        /* undo desktop right-aligned tabs */
+  }
+  #hero-text h1 { font-size: 1.714285714em; }  /* 24 ÷ 14 */
+  .item .wf-img { height: 110px; }
+}
+
+/* iPad portrait */
+@media screen and (max-width: 768px) {
+  #main, #sidebar {
+    float: none;             /* undo desktop float */
+    width: auto;             /* undo the fluid column width */
+  }
+  #sidebar { overflow: hidden; margin-top: 10px; }
+  #sidebar .module {
+    float: left;             /* news and ad side by side under the content */
+    width: 48.936170213%;    /* 460 ÷ 940 */
+  }
+  #ad {
+    float: right;
+    width: 48.936170213%;    /* 460 ÷ 940 */
+    height: 180px;
+    line-height: 180px;
+  }
+  #logo, #search { width: 48.936170213%; }  /* 460 ÷ 940 */
+}
+
+/* iPhone */
+@media screen and (max-width: 480px) {
+  #logo, #search {
+    float: none;             /* undo desktop float */
+    width: auto;             /* undo fluid width */
+    text-align: left;
+  }
+  #search { margin-top: 10px; }
+  #search .wf-input { width: 60%; }
+  #nav a { margin: 0 0 4px 0; }  /* undo tab spacing; let them wrap */
+  #hero-text, #hero .wf-img {
+    float: none;             /* undo desktop float */
+    width: auto;
+  }
+  #hero .wf-img { height: 160px; margin-top: 12px; }
+  .item {
+    float: none;             /* undo desktop float */
+    width: auto;             /* undo 200 ÷ 620 */
+    margin-left: 0;          /* undo the gutter */
+    margin-bottom: 16px;
+  }
+  .item .wf-img { height: 160px; }
+  /* hide it on mobile: the phone still downloads it, just doesn't show it */
+  #sidebar, #leader { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="page"><div id="inner">
+
+  <div id="header">
+    <div id="logo"><a class="wf-logo" href="#">Quillobar</a> <span class="wf-label">header</span></div>
+    <form id="search" action="#" onsubmit="return false;">
+      <label for="q" class="wf-small">Find a flump</label> <input id="q" class="wf-input" type="text"> <button class="wf-btn" type="submit">Go</button>
+    </form>
+    <div id="nav" class="wf-nav">
+      <span class="wf-label">nav</span>
+      <a href="#">Snorf</a><a href="#">Plinth</a><a href="#">Wobbet</a><a href="#">Garnicle</a><a href="#">Zumm</a>
+    </div>
+  </div>
+
+  <div id="leader" class="wf-ad">ad 728×90</div>
+
+  <div id="hero">
+    <div id="hero-text">
+      <span class="wf-label">hero</span>
+      <h1>Frabjous vintle for the modern plorp</h1>
+      <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+      <a class="wf-btn" href="#">Snorkle now</a>
+    </div>
+    <div class="wf-img"></div>
+  </div>
+
+  <div id="main">
+    <p><span class="wf-label">content 620 ÷ 940</span></p>
+    <h2 class="wf-sr">Our flumps</h2>
+    <div class="item first">
+      <div class="wf-img"></div>
+      <h3>Vorpal tines</h3>
+      <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+    </div>
+    <div class="item">
+      <div class="wf-img"></div>
+      <h3>Glimmer sprocket</h3>
+      <p>Spins at nine frobs per second without a single squonk.</p>
+    </div>
+    <div class="item">
+      <div class="wf-img"></div>
+      <h3>Dweeble kit</h3>
+      <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <p><span class="wf-label">sidebar 300 ÷ 940</span></p>
+    <div class="module wf-box">
+      <h2>Latest blather</h2>
+      <ul id="blather">
+        <li><a href="#">Plorp season opens early</a><span class="date">Mar 3</span></li>
+        <li><a href="#">New wimble depot in Ostrafax</a><span class="date">Feb 18</span></li>
+        <li><a href="#">Ask a tinesmith: glorming 101</a><span class="date">Feb 2</span></li>
+      </ul>
+    </div>
+    <div id="ad" class="wf-ad">ad 300×250</div>
+  </div>
+
+  <div id="footer">
+    <p class="wf-small"><span class="wf-label">footer</span> &copy; Quillobar Plc · Flibber · Gribble · Wump</p>
+  </div>
+
+</div></div>
+</body>
+</html>

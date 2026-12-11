@@ -1,0 +1,180 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Quillobar :: Frabjous vintle for the modern plorp</title>
+<link rel="stylesheet" type="text/css" href="wire.css" />
+<style type="text/css">
+/* ---- base: px, because IE6 can't resize px and we like it that way ---- */
+body {
+  background: #dcd9d1;
+  font: 12px/1.5 Verdana, Arial, Helvetica, sans-serif;
+  text-align: center;            /* IE5 won't centre with auto margins */
+}
+h2 { font-size: 22px; }
+h3 { font-size: 14px; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+/* ---- the wrapper: 960px fixed, centred ---- */
+#wrapper {
+  width: 960px;
+  margin: 0 auto;
+  text-align: left;              /* undo the IE5 centring hack */
+  /* faux columns: a 960x1 GIF tiled down the page paints the sidebar grey
+     to the bottom, because floats can't be equal height.
+     (images/faux-columns.gif, inlined here so the demo runs from file://) */
+  background: #fbfaf7 url(data:image/gif;base64,R0lGODdhwAMBAIEAAPv697m3senn4QAAACwAAAAAwAMBAAAIRwABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihzpMYCAkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJk2dAADs=) repeat-y 0 0;
+}
+
+/* ---- clearfix (positioniseverything.net): contain floats without extra markup ---- */
+.clearfix:after { content: "."; display: block; height: 0; clear: both; visibility: hidden; }
+* html .clearfix { height: 1%; }  /* Holly hack: IE6 only */
+
+/* ---- header ---- */
+#header { position: relative; background: #fbfaf7; padding: 15px; }
+#logo { float: left; margin: 0; }
+#logo a {
+  display: block;
+  width: 190px;
+  height: 60px;
+  text-indent: -9999px;          /* Phark image replacement: text off-screen, logo.gif shows */
+  overflow: hidden;
+}
+#logo-tag { position: absolute; left: 15px; top: 80px; }
+#leaderboard { float: right; width: 728px; height: 90px; line-height: 90px; }
+
+/* ---- nav: floated list items ---- */
+#nav { background: #2b2b2e; padding: 8px 15px; }
+#nav .wf-label { float: left; margin: 4px 10px 0 0; }
+#nav li {
+  float: left;
+  display: inline;               /* IE6 double-margin float bug */
+  margin-right: 4px;
+}
+#nav li a { display: block; width: 76px; text-align: center; }
+#search { float: right; color: #fbfaf7; }
+#search label { font-size: 11px; font-weight: bold; margin-right: 4px; }
+#search .wf-input { width: 140px; font: 12px Verdana, Arial, sans-serif; }
+
+/* ---- the two floated columns: 640 + 20 gutter + 300 = 960 ---- */
+#content {
+  float: left;
+  width: 600px;                  /* 640 minus padding: the box model, IE5 adds it differently */
+  padding: 20px;
+}
+#sidebar {
+  float: right;
+  width: 300px;                  /* no padding here; padding goes on .module (box model again) */
+}
+
+/* hero */
+#hero { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #b9b7b1; }
+#hero-img { float: right; width: 240px; height: 160px; margin: 0 0 10px 20px; }
+
+/* three items, floated side by side */
+.item {
+  float: left;
+  display: inline;               /* IE6 double-margin again */
+  width: 180px;
+  margin-right: 30px;
+}
+.last { margin-right: 0; }       /* no :last-child in IE6 */
+.item .wf-img { height: 120px; margin-bottom: 10px; }
+
+/* sidebar */
+#sidebar .module { padding: 15px 20px; }
+.blather li { margin-bottom: 10px; }
+.blather .date { display: block; font-size: 11px; color: #5d5d63; }
+#mpu { width: 300px; height: 250px; line-height: 250px; }
+.tag { margin-bottom: 10px; }
+
+/* ---- footer: clear both floats ---- */
+#footer {
+  clear: both;
+  background: #dcd9d1;
+  border-top: 1px solid #b9b7b1;
+  padding: 15px;
+  text-align: center;
+}
+#footer .wf-label { float: left; }
+.w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; margin: 8px 2px 0; border: 1px solid #5d5d63; background: #fbfaf7; }
+</style>
+</head>
+<body>
+<div id="wrapper">
+
+  <div id="header" class="clearfix">
+    <h1 id="logo"><a href="#" class="wf-logo wf-img" title="Quillobar home">Quillobar</a></h1>
+    <span id="logo-tag" class="wf-label">h1 &middot; logo.gif</span>
+    <div id="leaderboard" class="wf-ad">ad 728&times;90</div>
+  </div>
+
+  <div id="nav" class="wf-nav clearfix">
+    <span class="wf-label">nav</span>
+    <ul>
+      <li><a href="#">Snorf</a></li>
+      <li><a href="#">Plinth</a></li>
+      <li><a href="#">Wobbet</a></li>
+      <li><a href="#">Garnicle</a></li>
+      <li><a href="#">Zumm</a></li>
+    </ul>
+    <form id="search" action="#" method="get" onsubmit="return false;">
+      <div>
+        <label for="q">Find a flump</label>
+        <input type="text" id="q" name="q" class="wf-input" />
+        <input type="submit" value="Go" />
+      </div>
+    </form>
+  </div>
+
+  <div id="content">
+    <div id="hero" class="clearfix">
+      <div class="tag"><span class="wf-label">content &middot; float left 640px</span></div>
+      <div id="hero-img" class="wf-img"></div>
+      <h2>Frabjous vintle for the modern plorp</h2>
+      <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+      <p><a href="#" class="wf-btn">Snorkle now</a></p>
+    </div>
+
+    <div class="items clearfix">
+      <div class="item">
+        <div class="wf-img"></div>
+        <h3>Vorpal tines</h3>
+        <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+      </div>
+      <div class="item">
+        <div class="wf-img"></div>
+        <h3>Glimmer sprocket</h3>
+        <p>Spins at nine frobs per second without a single squonk.</p>
+      </div>
+      <div class="item last">
+        <div class="wf-img"></div>
+        <h3>Dweeble kit</h3>
+        <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <div class="module">
+      <div class="tag"><span class="wf-label">sidebar &middot; float right 300px</span></div>
+      <h3>Latest blather</h3>
+      <ul class="blather">
+        <li><span class="date">Mar 3</span><a href="#">Plorp season opens early</a></li>
+        <li><span class="date">Feb 18</span><a href="#">New wimble depot in Ostrafax</a></li>
+        <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
+      </ul>
+    </div>
+    <div id="mpu" class="wf-ad">ad 300&times;250</div>
+  </div>
+
+  <div id="footer">
+    <span class="wf-label">footer</span>
+    <p class="wf-small">&copy; Quillobar Plc &middot; Flibber &middot; Gribble &middot; Wump</p>
+    <span class="w3c">W3C XHTML 1.0</span>
+    <span class="w3c">W3C CSS</span>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,595 @@
+"use strict";
+
+/*
+  Era data. `rules` drive the ruler:
+    max    — @media (max-width: N): applies at N and below
+    min    — @media (min-width: N): applies at N and above
+    fixed  — a fixed page width
+    sniff  — user-agent redirect threshold (shell swaps the page)
+    band   — fluid interpolation range
+    wrap   — content-driven wrap point, no query involved
+*/
+const ERAS = [
+  {
+    year: 1998,
+    short: "Tables",
+    title: "Tables and spacer GIFs",
+    src: "eras/1998.html",
+    noViewport: true,
+    rules: [{ kind: "fixed", at: 760, label: "table 760" }],
+    meant: "Nothing yet. Everyone was assumed to have an 800×600 monitor.",
+    ask: "“Make it look the same in Netscape and Internet Explorer.”",
+    how: "Layout lived in the HTML itself: nested tables with fixed widths, and invisible 1×1 <em>spacer GIFs</em> stretched to hold columns open. Styling meant <code>&lt;font&gt;</code> tags and <code>bgcolor</code> attributes.",
+    phone: "Phones of the day couldn’t load this at all. A modern phone lays it out at a 980px-wide desktop size, then shrinks the whole thing to fit, so the text becomes too small to read.",
+    code: `<table width="760" cellpadding="0" border="0">
+  <tr>
+    <td width="160" bgcolor="#e9e7e1">
+      <img src="spacer.gif" width="160" height="1">
+      <font face="Verdana" size="2">…</font>
+    </td>
+    <td width="600">…</td>
+  </tr>
+</table>`,
+  },
+  {
+    year: 2005,
+    short: "Fixed width",
+    title: "Fixed width, floated columns",
+    src: "eras/2005.html",
+    noViewport: true,
+    rules: [{ kind: "fixed", at: 960, label: "wrapper 960" }],
+    meant: "Still nothing. Monitors were getting bigger, so pages got wider.",
+    ask: "“Everyone has 1024×768 now. Make it 960 wide.”",
+    how: "CSS moved layout out of the markup. A fixed-width wrapper is centred on the page, columns are floated left and right, and a “clearfix” hack stops the footer from riding up.",
+    phone: "Phone browsers of the day (Opera Mini, from 2006) crushed the page into one long, narrow column on a server; nobody designed for them. A modern phone instead lays it out 980px wide and shrinks it, which is what you see here.",
+    code: `#wrapper { width: 960px; margin: 0 auto; }
+#content { float: left;  width: 640px; }
+#sidebar { float: right; width: 300px; }
+.clearfix:after {
+  content: "."; display: block;
+  height: 0; clear: both; visibility: hidden;
+}`,
+  },
+  {
+    year: 2008,
+    short: "m-dot",
+    title: "The separate m-dot site",
+    src: "eras/2008.html",
+    mobileSrc: "eras/2008-m.html",
+    noViewport: true,
+    rules: [
+      { kind: "sniff", at: 640, label: "UA sniff ≤ 640" },
+      { kind: "fixed", at: 960, label: "desktop 960" },
+    ],
+    meant: "A second, smaller website at m.example.com.",
+    ask: "“We need an iPhone site.”",
+    how: "The server read the browser’s user-agent string and redirected phones to a separate site with its own templates and often its own content. That meant two codebases to keep in sync. Drag below 640px to get redirected.",
+    phone: "The m-site is fast and readable, but it’s missing things: one product, the news and the ad are simply gone. Tablets were sniffed as “not a phone” and got the desktop site, shrunk to fit.",
+    code: `// on the desktop site, before anything renders
+if (/iPhone|iPod|Android|BlackBerry/
+      .test(navigator.userAgent)) {
+  location.replace("http://m.quillobar.com/");
+}`,
+  },
+  {
+    year: 2010,
+    short: "Responsive",
+    title: "Responsive, desktop-down",
+    src: "eras/2010.html",
+    rules: [
+      { kind: "max", at: 1024, label: "max 1024" },
+      { kind: "max", at: 768, label: "max 768" },
+      { kind: "max", at: 480, label: "max 480" },
+    ],
+    meant: "Design the desktop site, then shrink it with overrides.",
+    ask: "“Make the desktop site work on phones too.”",
+    how: "Ethan Marcotte’s <em>Responsive Web Design</em> (A List Apart, May 2010): fluid grids in percentages, flexible images and media queries. One site for every screen. Most teams started from the finished desktop design and wrote <code>max-width</code> queries to undo it, piece by piece.",
+    phone: "The smallest screen gets the most CSS: the desktop styles plus every override on top. Watch the red flags on the ruler light up as you narrow. Things that didn’t fit got <code>display:&nbsp;none</code>, but their images still downloaded.",
+    code: `.sidebar { float: right; width: 31.914893617%; } /* 300 ÷ 940 */
+
+@media (max-width: 768px) {
+  .sidebar { float: none; width: auto; } /* undo */
+}
+@media (max-width: 480px) {
+  .sidebar { display: none; } /* hide it on mobile */
+}`,
+  },
+  {
+    year: 2011,
+    short: "Mobile-first",
+    title: "Mobile-first",
+    src: "eras/2011.html",
+    rules: [
+      { kind: "min", at: 600, label: "min 600" },
+      { kind: "min", at: 900, label: "min 900" },
+    ],
+    meant: "Start with the smallest screen: decide what matters most, then add layout as space allows.",
+    ask: "“Do it mobile-first.” Usually meaning “make sure it works on phones”, which is the smaller half of the idea.",
+    how: "Luke Wroblewski’s <em>Mobile First</em> (A Book Apart, 2011) argued that designing for the small screen first forces you to prioritise: what’s left when there’s no room for everything? In CSS, the styles with no query are the phone layout, and <code>min-width</code> queries <em>add</em> columns as the screen grows. The arrows on the ruler have flipped.",
+    phone: "A phone reads only the base styles; nothing has to be undone. Content order was decided for the phone: the main content comes first, the sidebar is kept rather than hidden, and the menu sits at the bottom with a jump link.",
+    code: `/* base: smallest screens, no query needed */
+.item { margin-bottom: 1em; }
+
+@media (min-width: 600px) {
+  .item { float: left; width: 48%; margin-right: 4%; }
+}
+@media (min-width: 900px) {
+  .main { float: left; width: 66%; }
+  .sidebar { float: right; width: 30%; }
+}`,
+  },
+  {
+    year: 2017,
+    short: "Flex & grid",
+    title: "Flexbox and CSS Grid",
+    src: "eras/2017.html",
+    rules: [
+      { kind: "min", at: 700, label: "min 700" },
+      { kind: "min", at: 1100, label: "min 1100" },
+    ],
+    meant: "Phone layout as the base, built with tools that adapt between breakpoints on their own.",
+    ask: "“Can we get a hamburger menu?”",
+    how: "CSS Grid shipped in Chrome, Firefox and Safari in March 2017, after flexbox had already settled in. A grid with <code>auto-fit</code> decides how many columns fit by itself, with no breakpoint at all. Queries are still mobile-first, but there are fewer of them.",
+    phone: "Same idea as 2011, much less code. The product grid reflows at every width without a query. The menu folds behind a button.",
+    code: `.items {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(14rem, 1fr)); /* no query */
+}
+@media (min-width: 1100px) {
+  .page { grid-template-areas: "main side"; }
+}`,
+  },
+  {
+    year: 2020,
+    short: "Fluid",
+    title: "Fluid type and space",
+    src: "eras/2020.html",
+    rules: [
+      { kind: "band", from: 320, to: 1280, label: "fluid 320–1280" },
+      { kind: "wrap", at: 875, label: "wraps ≈875" },
+    ],
+    meant: "Small and large are two ends of one continuous range, not separate layouts.",
+    ask: "“Why does the heading jump between sizes?”",
+    how: "<code>clamp()</code>, supported in every major browser by spring 2020, lets type and spacing grow smoothly between a minimum and a maximum. Layouts wrap on their own when content runs out of room. This page has no layout media queries at all.",
+    phone: "There’s no “mobile version” anymore. Drag slowly and the heading grows pixel by pixel instead of snapping at breakpoints. The sidebar drops below the main content when it runs out of room, not at a number someone picked.",
+    code: `/* 16px at 320px → 18px at 1280px */
+--step-0: clamp(1rem, 0.9583rem + 0.2083vw, 1.125rem);
+--step-4: clamp(2.0736rem, 1.5796rem + 2.4699vw, 3.5556rem);
+
+.wrapper { width: min(100% - 2rem, 72rem); }
+.with-sidebar > aside { flex-basis: 20rem; flex-grow: 1; }`,
+  },
+  {
+    year: 2023,
+    short: "Containers",
+    title: "Container queries",
+    src: "eras/2023.html",
+    rules: [{ kind: "min", at: 760, label: "min 760" }],
+    meant: "Every component starts small and grows with whatever space it’s given, wherever it’s placed.",
+    ask: "“The card should look right wherever we put it.”",
+    how: "Container queries reached every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component.",
+    phone: "Try 600 then 768: the screen gets wider but the cards switch back to stacked, because the sidebar arrived and their column got narrower. At wide sizes the same card sits side by side in the main column and stacked in the sidebar.",
+    code: `.card-slot { container-type: inline-size; }
+
+/* base: stacked */
+.card { display: grid; gap: 1rem; }
+
+@container (min-width: 28rem) {
+  .card { grid-template-columns: 10rem 1fr; }
+}`,
+  },
+];
+
+const MILESTONES = [
+  { y: 1999.15, label: "i-mode", title: "Feb 1999: NTT Docomo launches i-mode, the mobile web in Japan" },
+  { y: 2006.65, label: "jQuery", title: "Aug 2006: jQuery 1.0 released" },
+  { y: 2007.5, label: "iPhone", title: "Jun 2007: the iPhone ships, with the viewport meta tag" },
+  { y: 2009.85, label: "“Mobile First”", title: "Nov 2009: Luke Wroblewski’s “Mobile First” blog post" },
+  { y: 2013.6, label: "Bootstrap 3", title: "Aug 2013: Bootstrap 3 goes mobile-first" },
+  { y: 2015.3, label: "Mobilegeddon", title: "Apr 2015: Google ranks mobile-friendly pages higher in mobile search" },
+  { y: 2016.85, label: "Mobile > desktop", title: "Oct 2016: mobile and tablet web traffic passes desktop worldwide (StatCounter)" },
+  { y: 2019.5, label: "Mobile-first index", title: "Jul 2019: Google indexes new sites by their mobile version" },
+];
+
+const MIN_W = 320;
+const MAX_W = 1600;
+const PHONE_LAYOUT = 980; // the layout viewport phones used for pages without a viewport tag
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  area: $("area"),
+  frame: $("frame"),
+  view: $("view"),
+  grip: $("grip"),
+  ruler: $("ruler"),
+  guides: $("guides"),
+  canvas: $("canvas"),
+  width: $("width"),
+  readout: $("readout"),
+  status: $("status"),
+  notes: $("notes"),
+  stops: $("stops"),
+  milestones: $("milestones"),
+  track: $("track"),
+  progress: $("progress"),
+  prev: $("prev"),
+  next: $("next"),
+  presets: [...document.querySelectorAll(".presets button")],
+};
+
+const state = { i: 0, w: 375, s: 1 };
+
+/* ---------- timeline ---------- */
+
+const years = ERAS.map((e) => e.year);
+// Equal spacing between era stops; years inside a segment spread evenly.
+function xOf(y) {
+  for (let k = 0; k < years.length - 1; k++) {
+    if (y <= years[k + 1]) {
+      return (k + (y - years[k]) / (years[k + 1] - years[k])) / (years.length - 1);
+    }
+  }
+  return 1;
+}
+
+function buildTimeline() {
+  for (let y = years[0] + 1; y < years[years.length - 1]; y++) {
+    if (years.includes(y)) continue;
+    const t = document.createElement("span");
+    t.className = "yeartick";
+    t.style.setProperty("--x", xOf(y));
+    t.title = String(y);
+    els.track.insertBefore(t, els.stops);
+  }
+
+  ERAS.forEach((era, i) => {
+    const li = document.createElement("li");
+    li.style.setProperty("--x", xOf(era.year));
+    const b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="dot"></span><span class="yr">${era.year}</span><span class="nm">${era.short}</span>`;
+    b.addEventListener("click", () => go(i));
+    li.append(b);
+    els.stops.append(li);
+  });
+
+  MILESTONES.forEach((m, i) => {
+    const li = document.createElement("li");
+    li.style.setProperty("--x", xOf(m.y));
+    li.title = m.title;
+    li.innerHTML = `<span class="ml"><b>${Math.floor(m.y)}</b>${m.label}</span><span class="stem"></span>`;
+    els.milestones.append(li);
+  });
+}
+
+/* ---------- ruler & guides ---------- */
+
+const ARROW = `<svg viewBox="0 0 10 8" width="10" height="8" aria-hidden="true"><path d="M9 4H1m3-3L1 4l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function ruleIsOn(r, w) {
+  switch (r.kind) {
+    case "max": return w <= r.at;
+    case "min": return w >= r.at;
+    case "sniff": return w <= r.at;
+    case "fixed": return w < r.at; // highlighted when the page no longer fits
+    case "wrap": return w < r.at;
+    default: return false;
+  }
+}
+
+// Reuse guide elements across eras so lines slide to their new positions.
+const guidePool = [];
+function renderGuides() {
+  const era = ERAS[state.i];
+  const lines = era.rules.filter((r) => r.kind !== "band");
+  const band = era.rules.find((r) => r.kind === "band");
+
+  while (guidePool.length < lines.length) {
+    const d = document.createElement("div");
+    d.className = "bp";
+    d.innerHTML = `<span class="flag"></span>`;
+    d.style.setProperty("--at", 320);
+    els.guides.append(d);
+    guidePool.push(d);
+  }
+  guidePool.forEach((d, k) => {
+    const r = lines[k];
+    if (!r) { d.style.opacity = "0"; return; }
+    d.style.opacity = "";
+    d.style.setProperty("--at", r.at);
+    d.className = `bp is-${r.kind}`;
+    const showArrow = r.kind === "max" || r.kind === "min" || r.kind === "sniff";
+    const flag = d.firstElementChild;
+    flag.innerHTML = (showArrow ? ARROW : "") + `<span>${r.label}</span>`;
+    d.dataset.at = r.at;
+  });
+
+  let b = els.guides.querySelector(".band");
+  if (!b) {
+    b = document.createElement("div");
+    b.className = "band";
+    b.innerHTML = `<span class="flag"></span>`;
+    b.style.setProperty("--from", 320);
+    b.style.setProperty("--to", 320);
+    els.guides.prepend(b);
+  }
+  if (band) {
+    b.style.opacity = "";
+    b.style.setProperty("--from", band.from);
+    b.style.setProperty("--to", band.to);
+    b.firstElementChild.textContent = band.label;
+  } else {
+    b.style.opacity = "0";
+  }
+  updateGuideStates();
+}
+
+function updateGuideStates() {
+  const era = ERAS[state.i];
+  const lines = era.rules.filter((r) => r.kind !== "band");
+  const visible = els.guides.clientWidth;
+  guidePool.forEach((d, k) => {
+    const r = lines[k];
+    if (!r) return;
+    d.classList.toggle("is-on", ruleIsOn(r, state.w));
+    const off = r.at * state.s > visible - 4;
+    d.classList.toggle("is-off-right", off);
+    if (off) d.style.setProperty("--edge", `${visible - 2}px`);
+  });
+}
+
+function renderRuler() {
+  const visible = els.ruler.clientWidth;
+  const step = state.s < 0.6 ? 200 : 100;
+  els.ruler.classList.toggle("is-coarse", state.s < 0.6);
+  els.canvas.style.setProperty("--s", state.s);
+  const frag = document.createDocumentFragment();
+  for (let px = step; px * state.s < visible - 30; px += step) {
+    const n = document.createElement("span");
+    n.className = "num";
+    n.style.left = `${px * state.s}px`;
+    n.textContent = px;
+    frag.append(n);
+  }
+  els.ruler.replaceChildren(frag);
+}
+
+/* ---------- stage ---------- */
+
+function sourceFor(era, w) {
+  return era.mobileSrc && w <= 640 ? era.mobileSrc : era.src;
+}
+
+function layoutWidth(era, w) {
+  const src = sourceFor(era, w);
+  const hasViewportTag = !era.noViewport || src === era.mobileSrc;
+  return !hasViewportTag && w < PHONE_LAYOUT ? PHONE_LAYOUT : w;
+}
+
+function statusText(era, w) {
+  const lw = layoutWidth(era, w);
+  const src = sourceFor(era, w);
+  if (era.mobileSrc) {
+    if (src === era.mobileSrc) return `<strong>Redirected to the m-dot site</strong> because the browser looked like a phone.`;
+    if (lw > w) return `<strong>Desktop site, shrunk to ${Math.round((w / lw) * 100)}%.</strong> Tablets weren’t sniffed as phones.`;
+    return `<strong>Desktop site.</strong> Narrow below 640px to be sniffed as a phone.`;
+  }
+  if (lw > w) {
+    return `<strong>No viewport tag:</strong> the phone lays this out ${lw}px wide and shrinks it to ${Math.round((w / lw) * 100)}%.`;
+  }
+  const fixed = era.rules.find((r) => r.kind === "fixed");
+  if (fixed) {
+    return `<strong>Fixed ${fixed.at}px page</strong>, centred. Narrow below 980px to see a phone shrink the whole page.`;
+  }
+  const max = era.rules.filter((r) => r.kind === "max");
+  if (max.length) {
+    const on = max.filter((r) => w <= r.at).length;
+    return on
+      ? `<strong>Desktop styles + ${on} of ${max.length} max-width overrides</strong> undoing them.`
+      : `<strong>Desktop styles only.</strong> No overrides needed at this width.`;
+  }
+  const band = era.rules.find((r) => r.kind === "band");
+  if (band) {
+    const t = Math.max(0, Math.min(1, (w - band.from) / (band.to - band.from)));
+    return `<strong>No layout breakpoints.</strong> Type and spacing are ${Math.round(t * 100)}% of the way from their smallest to largest size.`;
+  }
+  const min = era.rules.filter((r) => r.kind === "min");
+  const on = min.filter((r) => w >= r.at).length;
+  const extra = era.year === 2023 ? " Each card also checks its own container (28rem)." : "";
+  return on
+    ? `<strong>Base styles + ${on} of ${min.length} min-width additions.</strong>${extra}`
+    : `<strong>Base styles only.</strong> This is the phone layout; nothing to undo.${extra}`;
+}
+
+function measure() {
+  const avail = els.area.clientWidth - 20; // leave room for the grip
+  state.s = Math.min(1, avail / state.w);
+}
+
+function renderStage() {
+  const era = ERAS[state.i];
+  measure();
+  const lw = layoutWidth(era, state.w);
+  const scale = state.s * (state.w / lw);
+  const dw = state.w * state.s;
+  const h = els.area.clientHeight;
+
+  const src = sourceFor(era, state.w);
+  if (els.view.getAttribute("src") !== src) {
+    els.view.setAttribute("src", src);
+    els.view.title = `${era.year} example page${src === era.mobileSrc ? " (mobile site)" : ""}`;
+  }
+  els.view.style.width = `${lw}px`;
+  els.view.style.height = `${Math.ceil(h / scale)}px`;
+  els.view.style.transform = scale === 1 ? "" : `scale(${scale})`;
+  els.frame.style.width = `${dw}px`;
+  els.grip.style.left = `${dw}px`;
+
+  els.width.value = state.w;
+  els.readout.textContent = `${state.w}px`;
+  els.presets.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === state.w)));
+  els.status.innerHTML = statusText(era, state.w) + (state.s < 1 ? ` <span>(Shown at ${Math.round(state.s * 100)}% to fit.)</span>` : "");
+
+  renderRuler();
+  updateGuideStates();
+}
+
+function renderNotes(animate) {
+  const era = ERAS[state.i];
+  const fill = () => {
+    $("n-year").textContent = era.year;
+    $("n-title").textContent = era.title;
+    $("n-meant").textContent = era.meant;
+    $("n-ask").innerHTML = era.ask;
+    $("n-how").innerHTML = era.how;
+    $("n-phone").innerHTML = era.phone;
+    $("n-code").textContent = era.code;
+    els.notes.scrollTop = 0;
+  };
+  if (!animate) return fill();
+  els.notes.classList.add("is-swapping");
+  setTimeout(() => {
+    fill();
+    els.notes.classList.remove("is-swapping");
+  }, 180);
+}
+
+function renderTimeline() {
+  [...els.stops.children].forEach((li, k) => {
+    const b = li.firstElementChild;
+    if (k === state.i) b.setAttribute("aria-current", "step");
+    else b.removeAttribute("aria-current");
+    li.classList.toggle("is-past", k < state.i);
+  });
+  els.progress.style.width = `${xOf(ERAS[state.i].year) * 100}%`;
+  els.prev.disabled = state.i === 0;
+  els.next.disabled = state.i === ERAS.length - 1;
+  const active = els.stops.children[state.i];
+  active.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+}
+
+/* ---------- state ---------- */
+
+// Debounced: Safari throttles rapid replaceState calls, and a drag fires many.
+let hashTimer = 0;
+function writeHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => history.replaceState(null, "", `#${ERAS[state.i].year}&w=${state.w}`), 200);
+}
+
+function readHash() {
+  const m = location.hash.match(/^#(\d{4})(?:&w=(\d+))?/);
+  if (!m) return;
+  const i = ERAS.findIndex((e) => e.year === Number(m[1]));
+  if (i >= 0) state.i = i;
+  if (m[2]) state.w = clampW(Number(m[2]));
+}
+
+const clampW = (w) => Math.max(MIN_W, Math.min(MAX_W, Math.round(w)));
+
+function go(i) {
+  if (i < 0 || i >= ERAS.length || i === state.i) return;
+  state.i = i;
+  renderGuides();
+  renderStage();
+  renderNotes(true);
+  renderTimeline();
+  writeHash();
+}
+
+function setWidth(w) {
+  state.w = clampW(w);
+  renderStage();
+  writeHash();
+}
+
+/* ---------- input ---------- */
+
+els.width.addEventListener("input", () => setWidth(Number(els.width.value)));
+els.presets.forEach((b) => b.addEventListener("click", () => setWidth(Number(b.dataset.w))));
+els.prev.addEventListener("click", () => go(state.i - 1));
+els.next.addEventListener("click", () => go(state.i + 1));
+
+function onKey(e) {
+  if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") { go(state.i + 1); e.preventDefault(); }
+  if (e.key === "ArrowLeft") { go(state.i - 1); e.preventDefault(); }
+}
+document.addEventListener("keydown", onKey);
+
+// Same-origin only (http). From file:// the frame is opaque and this quietly does nothing.
+els.view.addEventListener("load", () => {
+  try {
+    const win = els.view.contentWindow;
+    win.addEventListener("keydown", onKey);
+    const focus = win.document.querySelector("[data-focus]");
+    if (focus && state.w >= 700) win.scrollTo(0, focus.getBoundingClientRect().top + win.scrollY - 12);
+  } catch {}
+});
+
+// Era pages ask for a width when their "Mobile site" / "View full site" links are clicked.
+addEventListener("message", (e) => {
+  if (e.source === els.view.contentWindow && Number.isFinite(e.data?.w)) setWidth(e.data.w);
+});
+
+els.grip.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  els.grip.setPointerCapture(e.pointerId);
+  document.body.classList.add("is-dragging");
+  const left = els.area.getBoundingClientRect().left;
+  // 1:1 while the frame fits; past the area's edge, the strip up to the window edge covers the rest.
+  const move = (ev) => {
+    const x = ev.clientX - left;
+    const avail = els.area.clientWidth - 20;
+    const strip = Math.max(1, innerWidth - left - avail);
+    setWidth(x <= avail ? x : avail + ((x - avail) * (MAX_W - avail)) / strip);
+  };
+  const up = () => {
+    document.body.classList.remove("is-dragging");
+    els.grip.removeEventListener("pointermove", move);
+    els.grip.removeEventListener("pointerup", up);
+    els.grip.removeEventListener("pointercancel", up);
+  };
+  els.grip.addEventListener("pointermove", move);
+  els.grip.addEventListener("pointerup", up);
+  els.grip.addEventListener("pointercancel", up);
+});
+
+function placeMilestones() {
+  const tw = els.track.clientWidth;
+  const rowEnds = [-Infinity, -Infinity, -Infinity];
+  [...els.milestones.children].forEach((li, k) => {
+    const w = li.firstElementChild.offsetWidth;
+    const left = xOf(MILESTONES[k].y) * tw - w / 2;
+    let r = rowEnds.findIndex((end) => left >= end + 6);
+    if (r < 0) r = rowEnds.indexOf(Math.min(...rowEnds));
+    rowEnds[r] = left + w;
+    li.style.setProperty("--row", r);
+  });
+}
+
+new ResizeObserver(() => renderStage()).observe(els.area);
+new ResizeObserver(() => placeMilestones()).observe(els.track);
+document.fonts.ready.then(placeMilestones);
+
+/* ---------- boot ---------- */
+
+readHash();
+buildTimeline();
+renderGuides();
+renderStage();
+renderNotes(false);
+renderTimeline();
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("is-booting")));
+
+window.addEventListener("hashchange", () => {
+  const before = state.i;
+  readHash();
+  if (state.i !== before) {
+    renderGuides();
+    renderNotes(true);
+    renderTimeline();
+  }
+  renderStage();
+});

@@ -1,0 +1,133 @@
+/*
+  wire.css — shared wireframe skin for every era page.
+  Paint only: colour, type, placeholder drawing. NO layout here.
+  Each era page does its own layout with its period's technique.
+*/
+
+:root {
+  --wf-paper: #fbfaf7;
+  --wf-ink: #2b2b2e;
+  --wf-ink-2: #5d5d63;
+  --wf-line: #b9b7b1;
+  --wf-fill: #e9e7e1;
+  --wf-fill-2: #dcd9d1;
+  --wf-red: #c8361f;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--wf-paper);
+  color: var(--wf-ink);
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 { color: var(--wf-ink); line-height: 1.2; margin: 0 0 0.4em; }
+h1 { font-size: 1.6em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1.05em; }
+p { margin: 0 0 1em; color: var(--wf-ink-2); }
+a { color: var(--wf-ink); }
+::selection { background: var(--wf-red); color: #fff; }
+
+/* A crossed image placeholder. Give it a height (or aspect-ratio in modern eras). */
+.wf-img {
+  display: block;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), var(--wf-line) calc(50% - 0.6px), var(--wf-line) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--wf-line) calc(50% - 0.6px), var(--wf-line) calc(50% + 0.6px), transparent calc(50% + 0.6px)),
+    var(--wf-fill);
+  border: 1px solid var(--wf-line);
+  box-sizing: border-box;
+}
+
+/* Logo block: a bordered word. */
+.wf-logo {
+  display: inline-block;
+  border: 2px solid var(--wf-ink);
+  padding: 4px 10px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--wf-ink);
+}
+
+/* Nav links drawn as grey tabs. */
+.wf-nav a {
+  display: inline-block;
+  background: var(--wf-fill);
+  border: 1px solid var(--wf-line);
+  padding: 4px 10px;
+  color: var(--wf-ink);
+  text-decoration: none;
+  font-size: 0.92em;
+}
+
+.wf-btn {
+  display: inline-block;
+  background: var(--wf-ink);
+  color: var(--wf-paper);
+  border: 0;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* A region outline. */
+.wf-box {
+  border: 1px dashed var(--wf-line);
+  background: rgba(255, 255, 255, 0.6);
+  box-sizing: border-box;
+}
+
+/* A small tag naming a region ("sidebar", "ad 468×60"). */
+.wf-label {
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wf-ink-2);
+  background: var(--wf-fill-2);
+  padding: 1px 5px;
+}
+
+/* A banner-ad or widget placeholder: hatched. */
+.wf-ad {
+  display: block;
+  background: repeating-linear-gradient(45deg, var(--wf-fill) 0 6px, var(--wf-fill-2) 6px 12px);
+  border: 1px solid var(--wf-line);
+  box-sizing: border-box;
+  color: var(--wf-ink-2);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Form field placeholder. */
+.wf-input {
+  display: inline-block;
+  border: 1px solid var(--wf-line);
+  background: #fff;
+  height: 26px;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+/* Small print / footer text. */
+.wf-small { font-size: 11px; color: var(--wf-ink-2); }
+
+/* Visually hidden, still read by screen readers (keeps the heading outline whole). */
+.wf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillobar (2011: mobile first)</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+/* ==========================================================
+   Quillobar, 2011. Mobile first (Wroblewski / Rieger).
+   Floats and percentages only. Start small, enhance upward.
+   ========================================================== */
+
+/* base: smallest screens, no query needed */
+#page { position: relative; padding: 0 10px; }
+
+img { max-width: 100%; height: auto; } /* fluid images: never wider than their column */
+
+#header { padding: 10px 0; overflow: hidden; }
+#header .wf-label { display: block; margin-bottom: 6px; width: 4.5em; }
+.wf-logo { font-size: 18px; }
+
+/* the skip link: menu lives at the bottom of the source, this jumps to it */
+#menu-link { float: right; display: block; padding: 10px 14px; margin-top: -4px; background: #e9e7e1; border: 1px solid #b9b7b1; text-decoration: none; font-weight: bold; }
+
+#search { clear: both; padding-top: 10px; }
+#search label { display: block; font-weight: bold; margin-bottom: 4px; }
+#search .wf-input { width: 70%; height: 44px; font: inherit; padding: 0 8px; } /* big enough for a thumb */
+#search .wf-btn { height: 44px; }
+
+/* everything stacks: one column, content first */
+#main, #sidebar { margin-bottom: 20px; }
+.region { padding: 10px; margin-bottom: 14px; }
+.region > .wf-label { margin-bottom: 8px; }
+
+#hero img { display: block; width: 100%; margin-bottom: 10px; }
+#hero .wf-btn { display: block; text-align: center; padding: 12px 16px; } /* full-width tap target */
+
+.item { margin-bottom: 18px; }
+.item img { display: block; width: 100%; margin-bottom: 8px; }
+
+#sidebar ul { list-style: none; margin: 0 0 14px; padding: 0; }
+#sidebar li { padding: 8px 0; border-bottom: 1px dotted #b9b7b1; }
+#sidebar li a { display: block; } /* whole row is tappable */
+#ad { width: 300px; max-width: 100%; height: 250px; line-height: 250px; }
+
+/* the nav: last in the source, big stacked buttons */
+#nav { padding: 10px; }
+#nav ul { list-style: none; margin: 0; padding: 0; }
+#nav li { margin-bottom: 6px; }
+#nav ul a { display: block; padding: 12px 14px; font-size: 16px; } /* 44px tall: Apple's minimum */
+#top-link { display: block; margin-top: 8px; padding: 8px 0; }
+
+#footer { clear: both; padding: 14px 0 20px; }
+
+/* ---------- 600px and up: additive ---------- */
+@media (min-width: 600px) {
+  #page { padding: 0 20px; }
+
+  /* fixed-height header leaves room for the nav we pull up from the bottom */
+  #header { height: 72px; padding: 10px 0 0; margin-bottom: 66px; }
+  #menu-link { display: none; } /* nav is on screen now, no need to jump */
+  #search { clear: none; float: right; padding-top: 18px; }
+  #search label { display: inline; margin-right: 6px; }
+  #search .wf-input { width: 160px; height: 30px; }
+  #search .wf-btn { height: 30px; padding: 4px 12px; }
+
+  /* move the nav visually to the top: same markup, absolutely positioned */
+  #nav { position: absolute; top: 92px; left: 20px; right: 20px; height: 46px; padding: 5px 10px; }
+  #nav .wf-label { float: left; margin: 9px 10px 0 0; }
+  #nav li { float: left; margin: 0 6px 0 0; }
+  #nav ul a { padding: 6px 12px; font-size: 13px; }
+  #top-link { display: none; }
+
+  #hero { overflow: hidden; } /* contain the float */
+  #hero img { float: right; width: 45%; margin: 0 0 10px 4%; }
+  #hero .wf-btn { display: inline-block; }
+
+  /* items go two-up */
+  #items { overflow: hidden; }
+  .item { float: left; width: 48%; margin-right: 4%; }
+  .item:nth-child(2n+1) { margin-right: 4%; clear: left; } /* odd ones start a new row */
+  .item:nth-child(2n+2) { margin-right: 0; }
+}
+
+/* ---------- 900px and up: additive ---------- */
+@media (min-width: 900px) {
+  #page { max-width: 960px; margin: 0 auto; } /* stop lines getting too long */
+  #nav { left: 20px; right: 20px; }
+
+  /* the sidebar column appears */
+  #main { float: left; width: 68%; }
+  #sidebar { float: right; width: 28%; }
+
+  /* three items in a row */
+  .item, .item:nth-child(2n+1), .item:nth-child(2n+2) { width: 31%; margin-right: 3.5%; clear: none; }
+  .item:last-child { margin-right: 0; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+
+  <div id="header">
+    <span class="wf-label">header</span>
+    <a id="menu-link" href="#nav">Menu ↓</a>
+    <a class="wf-logo" href="#">Quillobar</a>
+    <form id="search" action="#" onsubmit="return false">
+      <label for="q">Find a flump</label>
+      <input class="wf-input" type="text" id="q" name="q"><button class="wf-btn" type="submit">Go</button>
+    </form>
+  </div>
+
+  <div id="main">
+    <div id="hero" class="region wf-box">
+      <span class="wf-label">hero</span>
+      <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='320'/%3E" width="600" height="320" alt="">
+      <h1>Frabjous vintle for the modern plorp</h1>
+      <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+      <a class="wf-btn" href="#">Snorkle now</a>
+    </div>
+
+    <div class="region wf-box">
+      <span class="wf-label">items</span>
+      <div id="items">
+        <div class="item">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <h2>Vorpal tines</h2>
+          <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+        </div>
+        <div class="item">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <h2>Glimmer sprocket</h2>
+          <p>Spins at nine frobs per second without a single squonk.</p>
+        </div>
+        <div class="item">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <h2>Dweeble kit</h2>
+          <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sidebar" class="region wf-box">
+    <span class="wf-label">sidebar</span>
+    <h2>Latest blather</h2>
+    <ul>
+      <li><a href="#">Plorp season opens early</a> <span class="wf-small">Mar 3</span></li>
+      <li><a href="#">New wimble depot in Ostrafax</a> <span class="wf-small">Feb 18</span></li>
+      <li><a href="#">Ask a tinesmith: glorming 101</a> <span class="wf-small">Feb 2</span></li>
+    </ul>
+    <div id="ad" class="wf-ad">ad 300×250</div>
+  </div>
+
+  <div id="nav" class="wf-box">
+    <span class="wf-label">nav</span>
+    <ul class="wf-nav">
+      <li><a href="#">Snorf</a></li>
+      <li><a href="#">Plinth</a></li>
+      <li><a href="#">Wobbet</a></li>
+      <li><a href="#">Garnicle</a></li>
+      <li><a href="#">Zumm</a></li>
+    </ul>
+    <a id="top-link" href="#page">Back to top ↑</a>
+  </div>
+
+  <div id="footer">
+    <span class="wf-label">footer</span>
+    <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quillobar · 2020 · intrinsic design</title>
+<link rel="stylesheet" href="wire.css">
+<style>
+/*
+  2020: intrinsic web design. Tell the browser the rules, let it work out the layout.
+  No breakpoints for layout: clamp(), min(), auto-fit grids and wrapping flexbox.
+
+  Fluid scales (Utopia-style): every value runs in a straight line from a
+  320px viewport (min) to a 1280px viewport (max), and is held flat outside them.
+    slope     = (maxSize - minSize) / (1280 - 320)
+    intercept = minSize - slope * 320
+    value     = clamp(minSize, intercept + slope * 100vw, maxSize)
+  Type: 16px @ ratio 1.2 on small screens, 18px @ ratio 1.333 on big ones.
+*/
+:root {
+  --step--1: clamp(0.8333rem, 0.8299rem + 0.0174vw, 0.8438rem); /* 13.3px → 13.5px */
+  --step-0: clamp(1rem, 0.9583rem + 0.2083vw, 1.125rem);        /* 16px → 18px */
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);              /* 19.2px → 24px */
+  --step-2: clamp(1.44rem, 1.2533rem + 0.9333vw, 2rem);         /* 23px → 32px */
+  --step-3: clamp(1.728rem, 1.4151rem + 1.5644vw, 2.6667rem);   /* 27.6px → 42.7px */
+  --step-4: clamp(2.0736rem, 1.5796rem + 2.4699vw, 3.5556rem);  /* 33.2px → 56.9px: hero heading */
+
+  --space-2xs: clamp(0.5rem, 0.4792rem + 0.1042vw, 0.5625rem);  /* 8px → 9px */
+  --space-xs: clamp(0.75rem, 0.7083rem + 0.2083vw, 0.875rem);   /* 12px → 14px */
+  --space-s: clamp(1rem, 0.9583rem + 0.2083vw, 1.125rem);       /* 16px → 18px */
+  --space-m: clamp(1.5rem, 1.3333rem + 0.8333vw, 2rem);         /* 24px → 32px */
+  --space-l: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);               /* 32px → 56px */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { font-size: var(--step-0); }               /* the whole page breathes with the screen */
+h1 { font-size: var(--step-4); max-width: 18ch; } /* hero: biggest step */
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p { max-width: 60ch; }                           /* readable line length, any width */
+.wf-label { display: table; margin-block-end: var(--space-2xs); }
+
+/* the one container: full width minus a gutter, capped at 72rem. No query. */
+.wrap {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.region { padding: var(--space-s); margin-block-start: var(--space-s); }
+
+/* header: logo, nav and search wrap onto new lines when they run out of room */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+.wf-nav {
+  display: flex;
+  flex-wrap: wrap;            /* tabs wrap instead of overflowing */
+  gap: var(--space-2xs);
+  margin: 0; padding: 0; list-style: none;
+}
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  flex: 1 1 16rem;            /* grow into spare room, drop below at ~16rem */
+  max-width: 26rem;
+}
+.search label { font-size: var(--step--1); }
+.search .wf-input { flex: 1 1 8rem; min-width: 0; height: 2.25em; }
+
+/* hero: text and picture sit side by side until either would be squeezed */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+}
+.hero-text { flex: 1 1 22rem; }  /* basis = the width where it is happy */
+.hero .wf-img { flex: 1 1 16rem; aspect-ratio: 4 / 3; }
+
+/* the "sidebar" pattern (Every Layout): wraps by itself, no @media */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-block-start: var(--space-s);
+}
+.with-sidebar > .region { margin-block-start: 0; }
+.with-sidebar > .sidebar {
+  flex-basis: 20rem;          /* the sidebar's ideal width */
+  flex-grow: 1;
+}
+.with-sidebar > .main {
+  flex-basis: 0;
+  flex-grow: 999;             /* main takes all the spare room… */
+  min-inline-size: 60%;       /* …and when it would drop below 60%, the sidebar wraps under */
+}
+
+/* items: as many columns as fit at 16rem+, never wider than the box */
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-s);
+}
+.item { padding: var(--space-xs); }
+.item .wf-img { aspect-ratio: 16 / 10; margin-block-end: var(--space-xs); }
+.item p { margin: 0; }
+
+.news { margin: 0 0 var(--space-s); padding: 0; list-style: none; }
+.news li { padding-block: var(--space-2xs); border-block-end: 1px dotted var(--wf-line); }
+.news .date { display: block; font-size: var(--step--1); color: var(--wf-ink-2); }
+.wf-ad {
+  inline-size: min(100%, 300px);  /* a 300×250 slot that shrinks if it must */
+  aspect-ratio: 300 / 250;
+  display: grid;
+  place-items: center;
+}
+
+.footer { margin-block-end: var(--space-l); }
+.footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="region wf-box">
+    <span class="wf-label">header · wraps on its own</span>
+    <div class="masthead">
+      <a class="wf-logo" href="#">Quillobar</a>
+      <nav>
+        <span class="wf-label">nav</span>
+        <ul class="wf-nav">
+          <li><a href="#">Snorf</a></li>
+          <li><a href="#">Plinth</a></li>
+          <li><a href="#">Wobbet</a></li>
+          <li><a href="#">Garnicle</a></li>
+          <li><a href="#">Zumm</a></li>
+        </ul>
+      </nav>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q">Find a flump</label>
+        <input class="wf-input" id="q" type="search">
+        <button class="wf-btn" type="submit">Go</button>
+      </form>
+    </div>
+  </header>
+
+  <section class="region wf-box">
+    <span class="wf-label">hero · clamp() type</span>
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Frabjous vintle for the modern plorp</h1>
+        <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+        <a class="wf-btn" href="#">Snorkle now</a>
+      </div>
+      <div class="wf-img" role="img" aria-label="hero image"></div>
+    </div>
+  </section>
+
+  <div class="with-sidebar" data-focus>
+
+    <main class="main region wf-box">
+      <span class="wf-label">main · items auto-fit</span>
+      <h2 class="wf-sr">Our flumps</h2>
+      <div class="items">
+        <article class="item wf-box">
+          <div class="wf-img" role="img" aria-label="image"></div>
+          <h3>Vorpal tines</h3>
+          <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+        </article>
+        <article class="item wf-box">
+          <div class="wf-img" role="img" aria-label="image"></div>
+          <h3>Glimmer sprocket</h3>
+          <p>Spins at nine frobs per second without a single squonk.</p>
+        </article>
+        <article class="item wf-box">
+          <div class="wf-img" role="img" aria-label="image"></div>
+          <h3>Dweeble kit</h3>
+          <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+        </article>
+      </div>
+    </main>
+
+    <aside class="sidebar region wf-box">
+      <span class="wf-label">sidebar · wraps, no @media</span>
+      <h2>Latest blather</h2>
+      <ul class="news">
+        <li><span class="date">Mar 3</span><a href="#">Plorp season opens early</a></li>
+        <li><span class="date">Feb 18</span><a href="#">New wimble depot in Ostrafax</a></li>
+        <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
+      </ul>
+      <div class="wf-ad">ad 300×250</div>
+    </aside>
+
+  </div>
+
+  <footer class="footer region wf-box">
+    <span class="wf-label">footer</span>
+    <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

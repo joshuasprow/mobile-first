@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Quillobar :: Frabjous vintle for the modern plorp</title>
+<!-- no viewport meta: an iPhone draws this at 980px wide and zooms out -->
+<link rel="stylesheet" href="wire.css" type="text/css" />
+<link rel="alternate" type="application/rss+xml" title="Quillobar: Latest blather" href="/blather.rss" />
+<style type="text/css">
+/* ===== Quillobar 2008 desktop: 960 grid, floats, clearfix ===== */
+
+body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
+
+#wrap {
+  width: 960px;        /* designed for 1024x768 monitors */
+  margin: 0 auto;      /* centre it, show the background either side */
+  text-align: left;
+}
+
+/* the clearfix: contain floats without extra markup */
+.clearfix:after {
+  content: ".";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+* html .clearfix { height: 1%; }  /* IE6: trigger hasLayout */
+
+/* --- header --- */
+#header { padding: 14px 0 10px; }
+#logo { float: left; margin-top: 10px; }
+#logo .wf-logo { font-size: 22px; }
+#toolbox { float: right; width: 320px; text-align: right; }
+#toplinks { margin: 0 0 6px; }
+#toplinks a { margin-left: 8px; }
+#mobilelink { font-weight: bold; }  /* the m-dot site, one tap away */
+#search label { margin-right: 4px; }
+#search .wf-input { width: 150px; }
+#search .wf-btn { padding: 4px 8px; vertical-align: middle; }
+
+/* --- nav: floated list items --- */
+#nav { margin: 0 0 10px; padding: 0; list-style: none; border-bottom: 2px solid #2b2b2e; }
+#nav li { float: left; margin-right: 2px; }
+#nav li a { display: block; padding: 6px 18px; }  /* fixed tab padding */
+#nav .wf-label { float: right; margin-top: 6px; }
+
+/* --- hero carousel (jQuery Cycle would rotate it) --- */
+#carousel {
+  position: relative;  /* anchor for the arrows and dots */
+  width: 960px;
+  height: 300px;
+  margin: 0 0 20px;
+}
+#carousel .wf-img { height: 300px; }
+#carousel .tag { position: absolute; top: 8px; left: 8px; }
+#hero {
+  position: absolute;  /* caption box sits over the slide */
+  top: 60px;
+  left: 70px;
+  width: 380px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #b9b7b1;
+}
+#hero h1 { font-size: 24px; }
+.arrow {
+  position: absolute;
+  top: 125px;
+  width: 36px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  font-size: 28px;
+  text-decoration: none;
+  background: #2b2b2e;
+  color: #fbfaf7;
+}
+#prev { left: 0; }
+#next { right: 0; }
+#dots { position: absolute; bottom: 12px; left: 440px; width: 80px; text-align: center; }
+#dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 3px;
+  border: 1px solid #2b2b2e;
+  background: #fff;
+}
+#dots span.on { background: #2b2b2e; }
+
+/* --- two columns: content left, sidebar right --- */
+#content { float: left; width: 620px; }
+#sidebar { float: right; width: 300px; }  /* 620 + 40 gutter + 300 = 960 */
+
+/* three items in a row, last one loses its margin */
+.item { float: left; width: 200px; margin-right: 10px; display: inline; }  /* display:inline fixes the IE6 double-margin bug */
+.item.last { margin-right: 0; }
+.item .wf-img { width: 200px; height: 130px; margin-bottom: 8px; }
+
+#sidebar .module { margin-bottom: 16px; padding: 10px; }
+#sidebar h2 { font-size: 15px; }
+#rss {
+  float: right;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 4px;
+  background: #2b2b2e;
+  color: #fbfaf7;
+  text-decoration: none;
+}
+#blather { margin: 0; padding: 0; list-style: none; }
+#blather li { padding: 6px 0; border-top: 1px dotted #b9b7b1; }
+#blather .date { display: block; color: #5d5d63; font-size: 10px; }
+
+#flash { width: 300px; height: 250px; margin-bottom: 16px; position: relative; }
+#flash .wf-label { position: absolute; top: 6px; left: 6px; }
+#flash p { padding-top: 100px; text-align: center; font-size: 11px; }
+#flash .play {
+  display: block;
+  width: 0;
+  height: 0;
+  margin: 0 auto 8px;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 22px solid #5d5d63;
+}
+
+#ad { width: 300px; height: 100px; line-height: 100px; }
+
+/* --- footer clears both columns --- */
+#footer {
+  clear: both;
+  margin-top: 20px;
+  padding: 12px 0 24px;
+  border-top: 2px solid #2b2b2e;
+}
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div id="header" class="clearfix">
+    <div id="logo"><a class="wf-logo" href="#">Quillobar</a> <span class="wf-label">header</span></div>
+    <div id="toolbox">
+      <p id="toplinks" class="wf-small">
+        <a id="mobilelink" href="2008-m.html" onclick="if (parent !== window) { parent.postMessage({ w: 375 }, '*'); return false; }">Mobile site</a>
+        <a href="#">Sign in</a>
+        <a href="/blather.rss">RSS</a>
+      </p>
+      <form id="search" action="#" onsubmit="return false;">
+        <label for="q" class="wf-small">Find a flump</label><input id="q" class="wf-input" type="text" /> <button class="wf-btn" type="submit">Go</button>
+      </form>
+    </div>
+  </div>
+
+  <ul id="nav" class="wf-nav clearfix">
+    <li><a href="#">Snorf</a></li>
+    <li><a href="#">Plinth</a></li>
+    <li><a href="#">Wobbet</a></li>
+    <li><a href="#">Garnicle</a></li>
+    <li><a href="#">Zumm</a></li>
+    <li class="wf-label">nav</li>
+  </ul>
+
+  <div id="carousel">
+    <div class="wf-img"></div>
+    <span class="wf-label tag">carousel 960×300 · slide 1 of 4</span>
+    <div id="hero">
+      <h1>Frabjous vintle for the modern plorp</h1>
+      <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
+      <a class="wf-btn" href="#">Snorkle now</a>
+    </div>
+    <a id="prev" class="arrow" href="#">&lsaquo;</a>
+    <a id="next" class="arrow" href="#">&rsaquo;</a>
+    <div id="dots"><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div id="content" class="clearfix">
+    <p><span class="wf-label">content 620px</span></p>
+    <h2 class="wf-sr">Our flumps</h2>
+    <div class="item">
+      <div class="wf-img"></div>
+      <h3>Vorpal tines</h3>
+      <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
+    </div>
+    <div class="item">
+      <div class="wf-img"></div>
+      <h3>Glimmer sprocket</h3>
+      <p>Spins at nine frobs per second without a single squonk.</p>
+    </div>
+    <div class="item last">
+      <div class="wf-img"></div>
+      <h3>Dweeble kit</h3>
+      <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
+    </div>
+  </div>
+
+  <div id="sidebar">
+    <p><span class="wf-label">sidebar 300px</span></p>
+    <div class="module wf-box">
+      <h2><a id="rss" href="/blather.rss" title="Subscribe via RSS">RSS</a>Latest blather</h2>
+      <ul id="blather">
+        <li><a href="#">Plorp season opens early</a><span class="date">Mar 3</span></li>
+        <li><a href="#">New wimble depot in Ostrafax</a><span class="date">Feb 18</span></li>
+        <li><a href="#">Ask a tinesmith: glorming 101</a><span class="date">Feb 2</span></li>
+      </ul>
+    </div>
+    <div id="flash" class="wf-box">
+      <span class="wf-label">flash 300×250</span>
+      <p><span class="play"></span>Flash movie: requires Flash Player 9</p>
+    </div>
+    <div id="ad" class="wf-ad">ad 300×100</div>
+  </div>
+
+  <div id="footer">
+    <p class="wf-small"><span class="wf-label">footer</span> &copy; Quillobar Plc · Flibber · Gribble · Wump</p>
+  </div>
+
+</div>
+</body>
+</html>

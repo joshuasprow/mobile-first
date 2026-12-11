@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What “mobile-first” meant, 1998–2023</title>
+  <meta name="description" content="A walk through eight eras of building websites for small screens, from table layouts to container queries.">
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body class="is-booting">
+  <header class="masthead">
+    <h1>What <q>mobile-first</q> meant, 1998–2023</h1>
+    <p class="hint">Drag the red handle to resize. Press <kbd>←</kbd> <kbd>→</kbd> to step through eras.</p>
+  </header>
+
+  <main class="desk">
+    <section class="stage" aria-label="Example page">
+      <div class="toolbar">
+        <div class="presets" role="group" aria-label="Screen width presets">
+          <button type="button" data-w="320"><b>320</b> first iPhone</button>
+          <button type="button" data-w="375"><b>375</b> phone</button>
+          <button type="button" data-w="768"><b>768</b> tablet</button>
+          <button type="button" data-w="1024"><b>1024</b> laptop</button>
+          <button type="button" data-w="1280"><b>1280</b> desktop</button>
+          <button type="button" data-w="1600"><b>1600</b> wide</button>
+        </div>
+        <label class="slider">
+          <span class="visually-hidden">Screen width in pixels</span>
+          <input id="width" type="range" min="320" max="1600" step="1" value="375">
+          <output for="width" id="readout">375px</output>
+        </label>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="canvas" id="canvas">
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <div class="frame-area" id="area">
+          <div class="frame" id="frame">
+            <iframe id="view" title="Example page" src="about:blank"></iframe>
+          </div>
+          <div class="grip" id="grip" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="guides" id="guides" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <article class="notes" id="notes" aria-live="polite">
+      <p class="era-year" id="n-year"></p>
+      <h2 id="n-title"></h2>
+      <p class="meant"><span>Mobile-first meant:</span> <strong id="n-meant"></strong></p>
+      <dl>
+        <dt>What stakeholders asked for</dt>
+        <dd id="n-ask"></dd>
+        <dt>How it was built</dt>
+        <dd id="n-how"></dd>
+        <dt>On a phone</dt>
+        <dd id="n-phone"></dd>
+      </dl>
+      <figure class="code">
+        <figcaption>The key lines</figcaption>
+        <pre><code id="n-code"></code></pre>
+      </figure>
+    </article>
+  </main>
+
+  <nav class="timeline" aria-label="Eras">
+    <button type="button" class="step" id="prev" aria-label="Previous era">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="track-scroll">
+      <div class="track" id="track">
+        <div class="line"><div class="progress" id="progress"></div></div>
+        <ol class="stops" id="stops"></ol>
+        <ul class="milestones" id="milestones"></ul>
+      </div>
+    </div>
+    <button type="button" class="step" id="next" aria-label="Next era">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+
+  <script src="shell.js"></script>
+</body>
+</html>
