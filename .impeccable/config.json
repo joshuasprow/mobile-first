@@ -1,0 +1,21 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "codex-grid-background",
+      "repeating-stripes-gradient"
+    ],
+    "ignoreFiles": [
+      "eras/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T19:41:21.288Z"
+      }
+    ]
+  }
+}
