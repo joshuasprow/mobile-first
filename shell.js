@@ -17,10 +17,10 @@ const ERAS = [
     src: "eras/1998.html",
     noViewport: true,
     rules: [{ kind: "fixed", at: 760, label: "table 760" }],
-    meant: "Nothing yet. Everyone was assumed to have an 800×600 monitor.",
+    meant: "Nothing yet. Everyone is assumed to have an 800×600 monitor.",
     ask: "“Make it look the same in Netscape and Internet Explorer.”",
-    how: "Layout lived in the HTML itself: nested tables with fixed widths, and invisible 1×1 <em>spacer GIFs</em> stretched to hold columns open. Styling meant <code>&lt;font&gt;</code> tags and <code>bgcolor</code> attributes.",
-    phone: "Phones of the day couldn’t load this at all. A modern phone lays it out at a 980px-wide desktop size, then shrinks the whole thing to fit, so the text becomes too small to read.",
+    how: "Layout lives in the HTML itself: nested tables with fixed widths, and invisible 1×1 <em>spacer GIFs</em> stretched to hold columns open. Styling means <code>&lt;font&gt;</code> tags and <code>bgcolor</code> attributes.",
+    phone: "Phones of the day can’t load this at all. A modern phone lays it out at a 980px-wide desktop size, then shrinks the whole thing to fit, so the text becomes too small to read.",
     code: `<table width="760" cellpadding="0" border="0">
   <tr>
     <td width="160" bgcolor="#e9e7e1">
@@ -39,10 +39,10 @@ const ERAS = [
     src: "eras/2005.html",
     noViewport: true,
     rules: [{ kind: "fixed", at: 960, label: "wrapper 960" }],
-    meant: "Still nothing. Monitors were getting bigger, so pages got wider.",
+    meant: "Still nothing. Monitors are getting bigger, so pages get wider.",
     ask: "“Everyone has 1024×768 now. Make it 960 wide.”",
-    how: "CSS moved layout out of the markup. A fixed-width wrapper is centred on the page, columns are floated left and right, and a “clearfix” hack stops the footer from riding up.",
-    phone: "Phone browsers of the day (Opera Mini, from 2006) crushed the page into one long, narrow column on a server; nobody designed for them. A modern phone instead lays it out 980px wide and shrinks it, which is what you see here.",
+    how: "CSS moves layout out of the markup. A fixed-width wrapper is centred on the page, columns are floated left and right, and a “clearfix” hack stops the footer from riding up.",
+    phone: "Phone browsers of the day (Opera Mini, from 2006) crush the page into one long, narrow column on a server; nobody designs for them. A modern phone instead lays it out 980px wide and shrinks it, which is what you see here.",
     code: `#wrapper { width: 960px; margin: 0 auto; }
 #content { float: left;  width: 640px; }
 #sidebar { float: right; width: 300px; }
@@ -69,8 +69,8 @@ const ERAS = [
     ],
     meant: "A second, smaller website at m.example.com.",
     ask: "“We need an iPhone site.”",
-    how: "The server read the browser’s user-agent string and redirected phones to a separate site with its own templates and often its own content. That meant two codebases to keep in sync. Drag below 640px to get redirected.",
-    phone: "The m-site is fast and readable, but it’s missing things: one product, the news and the ad are simply gone. Tablets were sniffed as “not a phone” and got the desktop site, shrunk to fit.",
+    how: "The server reads the browser’s user-agent string and redirects phones to a separate site with its own templates and often its own content. That means two codebases to keep in sync. Drag below 640px to get redirected.",
+    phone: "The m-site is fast and readable, but it’s missing things: one product, the news and the ad are simply gone. Tablets are sniffed as “not a phone” and get the desktop site, shrunk to fit.",
     code: `// on the desktop site, before anything renders
 if (/iPhone|iPod|Android|BlackBerry/
       .test(navigator.userAgent)) {
@@ -93,8 +93,8 @@ if (/iPhone|iPod|Android|BlackBerry/
     ],
     meant: "Design the desktop site, then shrink it with overrides.",
     ask: "“Make the desktop site work on phones too.”",
-    how: "Ethan Marcotte’s <em>Responsive Web Design</em> (A List Apart, May 2010): fluid grids in percentages, flexible images and media queries. One site for every screen. Most teams started from the finished desktop design and wrote <code>max-width</code> queries to undo it, piece by piece.",
-    phone: "The smallest screen gets the most CSS: the desktop styles plus every override on top. Watch the red flags on the ruler light up as you narrow. Things that didn’t fit got <code>display:&nbsp;none</code>, but their images still downloaded.",
+    how: "Ethan Marcotte’s <em>Responsive Web Design</em> (A List Apart, May 2010): fluid grids in percentages, flexible images and media queries. One site for every screen. Most teams start from the finished desktop design and write <code>max-width</code> queries to undo it, piece by piece.",
+    phone: "The smallest screen gets the most CSS: the desktop styles plus every override on top. Watch the red flags on the ruler light up as you narrow. Things that don’t fit get <code>display:&nbsp;none</code>, but their images still download.",
     code: `.sidebar { float: right; width: 31.914893617%; } /* 300 ÷ 940 */
 
 @media (max-width: 768px) {
@@ -116,8 +116,8 @@ if (/iPhone|iPod|Android|BlackBerry/
     ],
     meant: "Start with the smallest screen: decide what matters most, then add layout as space allows.",
     ask: "“Do it mobile-first.” Usually meaning “make sure it works on phones”, which is the smaller half of the idea.",
-    how: "Luke Wroblewski’s <em>Mobile First</em> (A Book Apart, 2011) argued that designing for the small screen first forces you to prioritise: what’s left when there’s no room for everything? In CSS, the styles with no query are the phone layout, and <code>min-width</code> queries <em>add</em> columns as the screen grows. The arrows on the ruler have flipped.",
-    phone: "A phone reads only the base styles; nothing has to be undone. Content order was decided for the phone: the main content comes first, the sidebar is kept rather than hidden, and the menu sits at the bottom with a jump link.",
+    how: "Luke Wroblewski’s <em>Mobile First</em> (A Book Apart, 2011) argues that designing for the small screen first forces you to prioritise: what’s left when there’s no room for everything? In CSS, the styles with no query are the phone layout, and <code>min-width</code> queries <em>add</em> columns as the screen grows. The arrows on the ruler have flipped.",
+    phone: "A phone reads only the base styles; nothing has to be undone. Content order is decided for the phone: the main content comes first, the sidebar is kept rather than hidden, and the menu sits at the bottom with a jump link.",
     code: `/* base: smallest screens, no query needed */
 .item { margin-bottom: 1em; }
 
@@ -144,7 +144,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     ],
     meant: "Phone layout as the base, built with tools that adapt between breakpoints on their own.",
     ask: "“Can we get a hamburger menu?”",
-    how: "CSS Grid shipped in Chrome, Firefox and Safari in March 2017, after flexbox had already settled in. A grid with <code>auto-fit</code> decides how many columns fit by itself, with no breakpoint at all. Queries are still mobile-first, but there are fewer of them.",
+    how: "CSS Grid ships in Chrome, Firefox and Safari in March 2017, with flexbox already settled in. A grid with <code>auto-fit</code> decides how many columns fit by itself, with no breakpoint at all. Queries are still mobile-first, but there are fewer of them.",
     phone: "Same idea as 2011, much less code. The product grid reflows at every width without a query. The menu folds behind a button.",
     code: `.items {
   display: grid;
@@ -168,7 +168,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     meant: "Small and large are two ends of one continuous range, not separate layouts.",
     ask: "“Why does the heading jump between sizes?”",
     how: "<code>clamp()</code>, supported in every major browser by spring 2020, lets type and spacing grow smoothly between a minimum and a maximum. Layouts wrap on their own when content runs out of room. This page has no layout media queries at all.",
-    phone: "There’s no “mobile version” anymore. Drag slowly and the heading grows pixel by pixel instead of snapping at breakpoints. The sidebar drops below the main content when it runs out of room, not at a number someone picked.",
+    phone: "There’s no “mobile version” anymore. Drag slowly and the heading grows pixel by pixel instead of snapping at breakpoints. The sidebar drops below the main content when it runs out of room, not at a fixed number.",
     code: `/* 16px at 320px → 18px at 1280px */
 --step-0: clamp(1rem, 0.9583rem + 0.2083vw, 1.125rem);
 --step-4: clamp(2.0736rem, 1.5796rem + 2.4699vw, 3.5556rem);
@@ -189,8 +189,8 @@ if (/iPhone|iPod|Android|BlackBerry/
     rules: [{ kind: "min", at: 760, label: "min 760" }],
     meant: "Every component starts small and grows with whatever space it’s given, wherever it’s placed.",
     ask: "“The card should look right wherever we put it.”",
-    how: "Container queries reached every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component.",
-    phone: "Try 600 then 768: the screen gets wider but the cards switch back to stacked, because the sidebar arrived and their column got narrower. At wide sizes the same card sits side by side in the main column and stacked in the sidebar.",
+    how: "Container queries reach every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component.",
+    phone: "Try 600 then 768: the screen gets wider but the cards switch back to stacked, because the sidebar arrives and their column gets narrower. At wide sizes the same card sits side by side in the main column and stacked in the sidebar.",
     code: `.card-slot { container-type: inline-size; }
 
 /* base: stacked */
@@ -234,7 +234,7 @@ body { min-block-size: 100dvh;
 
 const MILESTONES = [
   { y: 1999.15, label: "i-mode", title: "Feb 1999: NTT Docomo launches i-mode, the mobile web in Japan", url: "https://en.wikipedia.org/wiki/I-mode" },
-  { y: 2006.65, label: "jQuery", title: "Aug 2006: jQuery 1.0 released", url: "https://blog.jquery.com/2006/08/26/jquery-10/" },
+  { y: 2006.65, label: "jQuery", title: "Aug 2006: jQuery 1.0 ships", url: "https://blog.jquery.com/2006/08/26/jquery-10/" },
   { y: 2007.5, label: "iPhone", title: "Jun 2007: the iPhone ships, with the viewport meta tag", url: "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/" },
   { y: 2009.85, label: "“Mobile First”", title: "Nov 2009: Luke Wroblewski’s “Mobile First” blog post", url: "https://www.lukew.com/ff/entry.asp?933" },
   { y: 2013.6, label: "Bootstrap 3", title: "Aug 2013: Bootstrap 3 goes mobile-first", url: "https://blog.getbootstrap.com/2013/08/19/bootstrap-3-released/" },
@@ -463,8 +463,8 @@ function statusText(era, w) {
   const lw = layoutWidth(era, w);
   const src = sourceFor(era, w);
   if (era.mobileSrc) {
-    if (src === era.mobileSrc) return `<strong>Redirected to the m-dot site</strong> because the browser looked like a phone.`;
-    if (lw > w) return `<strong>Desktop site, shrunk to ${Math.round((w / lw) * 100)}%.</strong> Tablets weren’t sniffed as phones.`;
+    if (src === era.mobileSrc) return `<strong>Redirected to the m-dot site</strong> because the browser looks like a phone.`;
+    if (lw > w) return `<strong>Desktop site, shrunk to ${Math.round((w / lw) * 100)}%.</strong> Tablets aren’t sniffed as phones.`;
     return `<strong>Desktop site.</strong> Narrow below 640px to be sniffed as a phone.`;
   }
   if (lw > w) {
@@ -559,7 +559,6 @@ function renderNotes(animate) {
   const fill = () => {
     $("n-year").textContent = era.label ?? era.year;
     $("n-title").textContent = era.title;
-    $("n-meant-label").textContent = era.label ? "Mobile-first means:" : "Mobile-first meant:";
     $("n-meant").textContent = era.meant;
     $("n-ask").innerHTML = era.ask;
     $("n-how").innerHTML = era.how;

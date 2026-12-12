@@ -1,4 +1,4 @@
-# What “mobile-first” meant, 1998 to today
+# What “mobile-first” means, 1998 to today
 
 **Live: https://joshuasprow.github.io/mobile-first/**
 
