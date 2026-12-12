@@ -9,8 +9,19 @@
 <link rel="stylesheet" href="wire.css" type="text/css" />
 <style type="text/css">
 /* ===== m.quillobar.com: built for the 320px iPhone ===== */
+/* Paint: iUI (2007), copying the iPhone's own screens. Mobile Safari is WebKit,
+   so -webkit-border-radius, text-shadow and multiple backgrounds are fair game;
+   gradients are still PNG strips (CSS gradients arrived in Safari 4, 2009),
+   inlined as data URIs and named after iUI's own files. */
 
-body { margin: 0; }
+body {
+  margin: 0;
+  font-family: Helvetica;   /* iUI's whole font stack */
+  color: #000;
+  background: #c5ccd4 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAcAAAABAQMAAAAoxSaNAAAABlBMVEXFzNTL0tjHbZkGAAAACklEQVQI12PgAwAAEAAPFLl+dgAAAABJRU5ErkJggg==);  /* pinstripes.png: the Settings app's vertical pinstripe */
+}
+p { color: #333; }
+a { color: #324f85; text-decoration: none; }  /* no underlines on a phone */
 #m { width: 320px; }  /* every phone is 320 wide, right? */
 
 /* toolbar, iPhone style */
@@ -18,27 +29,61 @@ body { margin: 0; }
   height: 44px;        /* Apple's 44px tap height */
   line-height: 44px;
   text-align: center;
-  background: #2b2b2e;
-  border-bottom: 1px solid #000;
+  background: #6d84a2 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAsCAMAAACT+SJTAAAAhFBMVEWwvM2uusysucuqt8motsimtMels8ajscShr8OfrsKdrMGbq7+Zqb6XqL2VpryTpLqSo7mQobiOoLeMnrWKnbSIm7OBla+AlK5/k65+k619kq18kax7kKt6j6t5j6p4jql3jal3jKh2i6h1iqd0iqZziaZyiKVxh6RwhqRvhqNuhaNthKK/gHvwAAAARUlEQVQI1wXBBwKBAAAAwAvJSoWWItEw/v8/dwgsLK2E1iIbWzt7B7GjRCpzcnaRK5QqtatG6+au89B7ehmMJrO3j6/fH2uCA7PldN3JAAAAAElFTkSuQmCC) repeat-x;  /* toolbar.png */
+  border-bottom: 1px solid #2d3642;
 }
-#bar .wf-logo { color: #fbfaf7; border-color: #fbfaf7; padding: 0 8px; line-height: 26px; }
+#bar .wf-logo {
+  padding: 0 8px;
+  line-height: 26px;
+  border: 0;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+  text-shadow: rgba(0, 0, 0, 0.4) 0 -1px 0;  /* light from above: shadow cut into the bar */
+}
 
 .block { width: 300px; margin: 10px; }  /* 300 + 10 + 10 = 320 */
 .block .wf-label { margin-bottom: 4px; }
 
 /* search, full width of the block */
-#search .wf-input { width: 230px; height: 32px; }  /* 230 + gap + 60 = 300 */
-#search .wf-btn { width: 60px; height: 32px; padding: 0; vertical-align: middle; }
+#search label { color: #4d4d70; font-weight: bold; text-shadow: #fff 0 1px 0; }
+#search .wf-input {
+  width: 230px; height: 32px;  /* 230 + gap + 60 = 300 */
+  font: 17px Helvetica;
+  border: 1px solid #878787;
+  -webkit-border-radius: 6px;
+}
+/* grayButton */
+#search .wf-btn {
+  width: 60px; height: 32px; padding: 0; vertical-align: middle;
+  font: bold 14px Helvetica;
+  color: #fff;
+  text-shadow: rgba(0, 0, 0, 0.6) 0 -1px 0;
+  background: #4f4f4f url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAiCAMAAACp80MjAAAAVFBMVEV1dXV0dHRzc3NycnJxcXFwcHBvb29ubm5tbW1sbGxra2tqamppaWloaGhnZ2dmZmZPT09OTk5NTU1MTExLS0tKSkpJSUlISEhHR0dGRkZFRUVEREQ9EePRAAAAMklEQVQI1w3ChRGAABAAIOzu1v339A+QSGVyhVIVao1WpzcYTWZLWG1hd4TT5Q6PN3w/LLIB7WCStEIAAAAASUVORK5CYII=) repeat-x 0 50%;  /* grayButton.png */
+  border: 1px solid #3a3a3a;
+  -webkit-border-radius: 6px;
+}
 
 /* hero cut to one line: no room, no bandwidth */
-#hero h1 { font-size: 18px; }
+#hero h1 { font-size: 18px; color: #4d4d70; text-shadow: #fff 0 1px 0; }  /* iUI's group-heading ink */
 #hero p {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;   /* the rest of the sentence is gone */
   margin-bottom: 8px;
 }
-#hero .wf-btn { display: block; text-align: center; padding: 12px 0; }
+/* whiteButton: iUI's big rounded call to action */
+#hero .wf-btn {
+  display: block; text-align: center; padding: 12px 0;
+  font-size: 20px;
+  color: #000;
+  text-shadow: rgba(255, 255, 255, 0.7) 0 1px 0;
+  background: #d9d9d9 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAA8CAMAAACQLyDIAAAATlBMVEX////+/v79/f38/Pz7+/v6+vr5+fn4+Pj39/f29vb19fX09PTm5ubl5eXk5OTj4+Pi4uLh4eHg4ODf39/e3t7d3d3c3Nzb29va2trZ2dkNpUj3AAAAOklEQVQI1x3BBxKAIBAEwVMMiAFBJfz/o05ttxkGjup04qyLrvS6aeDOgycvRt6amPnw5aeFlY3d+g9s5ALRPsTImgAAAABJRU5ErkJggg==) repeat-x 0 50%;  /* whiteButton.png */
+  border: 1px solid #a5a5a5;
+  -webkit-border-radius: 10px;
+}
 
 /* rounded-row list, like the iPhone's Settings app */
 ul.rows {
@@ -46,33 +91,41 @@ ul.rows {
   padding: 0;
   list-style: none;
   background: #fff;
-  border: 1px solid #b9b7b1;
-  -webkit-border-radius: 8px;  /* Safari only, 2008 */
-  -moz-border-radius: 8px;     /* Firefox */
+  border: 1px solid #999;
+  -webkit-border-radius: 10px;  /* Safari only, 2008 */
+  -moz-border-radius: 10px;     /* Firefox */
 }
-ul.rows li { border-top: 1px solid #b9b7b1; }
+ul.rows li { border-top: 1px solid #e0e0e0; }
 ul.rows li.first { border-top: 0; }
 ul.rows a {
   display: block;
   height: 44px;          /* big thumb target */
   line-height: 44px;
   padding: 0 30px 0 12px;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: bold;
+  color: #000;
   text-decoration: none;
-  position: relative;    /* anchor for the chevron (chevron.png in real life) */
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAQAAAC8qkUgAAAAcklEQVQY02XOsQ3CMBQE0Oe4yxAskt4FDYOkRWGGRC6ZgDGsbMAW1AxBESMr8i+fTvcPkG9Zuwh59jKmvTTMsyemxgMuNbBY8z+ZdqOJlo6UjiM9x6PuzKHuZLXUh1voySP0dDfo6Bj/OROR8k5f10b8AAwgJg7lne56AAAAAElFTkSuQmCC) no-repeat 276px 50%;  /* listArrow.png: 298px row - 12px - 10px arrow */
 }
-ul.rows a:after { content: "\203A"; position: absolute; right: 12px; color: #5d5d63; }
+/* the tapped row turns blue, as in iUI's li > a[selected] */
+ul.rows a:active {
+  color: #fff;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAOCAQAAAC8qkUgAAAAN0lEQVQY06XPsQ0AMAgDwd8wg2QSpv70YKpQnpAtAwAeaedVy0E2tnSwH0zi/TNkxprcnBbN7Q9JW5C1DnhOsgAAAABJRU5ErkJggg==) no-repeat 276px 50%, #194fdb url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAsCAMAAACT+SJTAAAAhFBMVEUFjPUFi/UFivQFifQFiPQFh/MEhvMEhfMEhPIEg/IEgvIEgPEEf/EEfvAEffAEfPAEe+8Deu8Dee8DeO4Dd+4Ddu4Dde0DdO0Dc+0DcuwDcewCcOwCb+sCbusCbesCbOoCa+oCaekCaOkCZ+kCZugCZegBZOgBY+cBYucBYecBYOYBX+YxvHX2AAAARUlEQVQI1wXBBwKBAAAAwAvJSoWWItEw/v8/dwgsLK2E1iIbWzt7B7GjRCpzcnaRK5QqtatG6+au89B7ehmMJrO3j6/fH2uCA7PldN3JAAAAAElFTkSuQmCC) repeat-x;  /* listArrowSel.png over selection.png */
+}
+ul.rows li.first a:active { -webkit-border-top-left-radius: 9px; -webkit-border-top-right-radius: 9px; }
+ul.rows li:last-child a:active { -webkit-border-bottom-left-radius: 9px; -webkit-border-bottom-right-radius: 9px; }
 
 /* products: thumbnail floated left of the text */
-ul.items a { height: auto; min-height: 64px; overflow: hidden; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; font-size: 15px; }  /* overflow:hidden contains the float */
-ul.items a:after { top: 30px; line-height: 20px; }
+ul.items a { height: auto; min-height: 64px; overflow: hidden; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; font-size: 17px; }  /* overflow:hidden contains the float */
 ul.items .wf-img { float: left; width: 64px; height: 64px; margin-right: 10px; }
-ul.items .sub { display: block; font-size: 12px; font-weight: normal; color: #5d5d63; }
+ul.items .sub { display: block; font-size: 13px; font-weight: normal; color: #666; }
+ul.items a:active .sub { color: #fff; }
 
 #full { text-align: center; padding: 10px 0; }
-#full a { font-weight: bold; }
+#full a { font-weight: bold; font-size: 17px; text-shadow: #fff 0 1px 0; }
 #foot { text-align: center; }
+#foot .wf-small { color: #4d4d70; text-shadow: #fff 0 1px 0; }
 </style>
 <script type="text/javascript">
 // hide the Safari address bar on load

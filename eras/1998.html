@@ -7,25 +7,32 @@
 <meta name="description" content="Frabjous vintle for the modern plorp.">
 <link rel="stylesheet" href="wire.css">
 <style type="text/css">
-<!-- /* hide styles from Netscape 3 */
-a { text-decoration: none }      /* no underlines, the page looks cleaner */
-a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
+<!--
+/* DEMO PLUMBING, not 1998 design. wire.css (shared by every era) paints body,
+   paragraph and link colours, line-height and a frame round the logo in CSS,
+   and any CSS beats HTML attributes. These lines only hand the page back to
+   the 1998 attributes below; every colour you see is set in the markup. */
+body { background-color: #FFFFFF; color: #000000; line-height: normal; } /* = <body bgcolor text> */
+p { color: inherit; }
+a { color: revert; }                     /* back to <body link vlink alink> */
+.wf-logo { border: 0; padding: 0; }
 -->
 </style>
 </head>
 
-<!-- zero margins: leftmargin/topmargin for IE, marginwidth/marginheight for Netscape -->
-<body bgcolor="#FBFAF7" text="#2B2B2E" link="#2B2B2E" vlink="#5D5D63" alink="#C8361F" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<!-- zero margins: leftmargin/topmargin for IE, marginwidth/marginheight for Netscape.
+     All colour is attributes: no CSS1 colour, no hover (Netscape 4 has none), links stay underlined. -->
+<body bgcolor="#FFFFFF" text="#000000" link="#0033CC" vlink="#800080" alink="#FF0000" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
 
 <!-- OUTER TABLE: 760 wide so it fits an 800x600 monitor with the scrollbar -->
 <table width="760" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#FFFFFF">
 
-<!-- ===== HEADER: logo + 468x60 banner ===== -->
+<!-- ===== HEADER: logo.gif (Arial Black, drop shadow baked in by Photoshop) + 468x60 banner ===== -->
 <tr><td>
   <table width="760" border="0" cellpadding="0" cellspacing="0">
   <tr>
     <td width="292" height="84" valign="middle">
-      &nbsp;&nbsp;&nbsp;<font face="Verdana, Arial, Helvetica, sans-serif" size="5"><a href="#" class="wf-logo">Quillobar</a></font>
+      &nbsp;&nbsp;&nbsp;<a href="#" class="wf-logo"><img src="data:image/gif;base64,R0lGODlhuQAkAPMAAFZEZv5mAd5lHpNRQq5ZNf+GNf6iZQEzmSY7gjJarGyKxP///+Pc38y5uoVzhwAAACH5BAAAAAAALAAAAAC5ACQAAAT/cMlJq7046827/2AojmRpnmiqrhJjGEUgB8XLsJcxzwal74He5LcTqmJAI25pYSCBwMKNuSDyfFClVaZEPa/UcBVKBi+3QWxSXWR9uWLquwwUMNGDw0ExBub3fTt/fF5QAHqEcSlzdHVnApCRg4Ezk3iIi4aYiihojVAEVAp6pICXplCThUCHgJwndAMIeggDdAlMo6WofpiniSZzrcCvIp4BraUAZQO4EmRTEg1QdkOgCQl8v5QyqhQuXzXRFsIHCAUCMuIbDTBQNQ0YcxIG6TRdE4x/uwe2oK7QKExzZG1NQUG+Um1qwWiGgHjkUhEog4/eJzP5oCywh5FCmV0K/6Yw+HjgGZRxA3dUs2iQJUJeLxMdyxLxYpsKM8l0mYNm3ISR1Er55LhjFh8yreKldKgH17anCl3lpEmhYSOI0mwCGWeVKTZgQIEQIEVsAaNZuJDqURr0gNOo2uByCzAprNYAWM3edZhojoABAAIT7db3YjJgSyuRyqG2ZGO2dZrOtSR32+AAAloBuCygMBnA/qAgIIQOyCxSy8S6aiiAAAEBQgWSGeuWsaYDdmckXZAYs2SovWAq3pNbxmlaSEmTOY7g84G8DRAE3pVapZ4bjGjvcvZz9sKqy68/5t32bfC45ycjQqOd1MRe8ea0P/B+x1juCxKUqlU/MqCz/DxXQf9xvgHCQF4APjdeb7DVBlxM6u1xilvxsFfbHPtI+A9uEzgwwGsXNYiLX6VkowB+E5Rh1EYyQESSgrdBZp2DldV4HoakTGHhc+VcNxdtfDixl4h6qSaZBvrssVQN3okX41xEPjgcejGdwt2OCvRICJYzGdAAg5Lh6KMGxyCQgAuG5TgeGlHaCOEvWGZ044ZbRuUAGQU4oJ855RX5EooYxHIDgTuUwqKR8ZDRZnpSdoMIgSsuAGlTAMZDYCv9yTBfdUxdeFtZtu31kqepAFCPor+5OWWEfHA2mqQkIsJIZg6UqUemdO3CWZifetBVIw0mJOqib6rqqIFlQFLGYb82SR//Nac5cFmBI/bqq6jDlSQptsSu2miuUu2VoZCiHtebTUT2mBcHzSYLgGcUDdbtsVR6K5dLn2RYrUq4jorbtHVAwSsra4XgQL82cbXsAfKmyqix4CIGsAyZ7RJfZKERTAou5OKJpmmk7jCMCAnwpyzFBMjSjx/EGAAiJCoz7J95xT6cHgUKADDAyTAnQ5YEbzRYiz1/HTcmbyBiVjRyvewr8ncf6BKgMhyhldeeU5+4Hc78ACP1zxN8DfUCYk/tCgVYN1V2KcSkPbXb2koAN6gdNAA3P7WAezQDdwPiNn5le9011yBdYLfZFF7wN9lZN9G3WwyUHc3cJkSu9cbZ3KAASwLHlXW5WyHJvXXYg5NeuOlsZ9DA51+ti/boke+ZuerYNDW7pKXnl3sYDcRWzO/ABy/CKHQLb/zxwjPgE/LMN+/889BHL/301HcQAQA7" width="185" height="36" border="0" alt="Quillobar"></a>
       <span class="wf-label">logo</span>
     </td>
     <td width="468" valign="middle" align="right">
@@ -36,16 +43,17 @@ a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
   </table>
 </td></tr>
 
-<!-- ===== NAV: one table cell per link; cellspacing=1 over a grey table = 1px borders ===== -->
+<!-- ===== NAV: the #003399 band; cellspacing=1 over a #6699CC table = 1px light rules between cells.
+     White link text is a <font color> inside the <a>, the only way to recolour one link. ===== -->
 <tr><td>
-  <table width="760" border="0" cellpadding="5" cellspacing="1" bgcolor="#B9B7B1">
+  <table width="760" border="0" cellpadding="5" cellspacing="1" bgcolor="#6699CC">
   <tr>
-    <td width="60" bgcolor="#DCD9D1" align="center"><span class="wf-label">nav</span></td>
-    <td width="134" bgcolor="#E9E7E1" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><b>Snorf</b></a></font></td>
-    <td width="134" bgcolor="#E9E7E1" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><b>Plinth</b></a></font></td>
-    <td width="134" bgcolor="#E9E7E1" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><b>Wobbet</b></a></font></td>
-    <td width="134" bgcolor="#E9E7E1" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><b>Garnicle</b></a></font></td>
-    <td width="134" bgcolor="#E9E7E1" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><b>Zumm</b></a></font></td>
+    <td width="60" bgcolor="#003399" align="center"><span class="wf-label">nav</span></td>
+    <td width="134" bgcolor="#003399" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Snorf</b></font></a></font></td>
+    <td width="134" bgcolor="#003399" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Plinth</b></font></a></font></td>
+    <td width="134" bgcolor="#003399" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Wobbet</b></font></a></font></td>
+    <td width="134" bgcolor="#003399" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Garnicle</b></font></a></font></td>
+    <td width="134" bgcolor="#003399" align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Zumm</b></font></a></font></td>
   </tr>
   </table>
 </td></tr>
@@ -55,28 +63,30 @@ a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
   <table width="760" border="0" cellpadding="0" cellspacing="0">
   <tr>
 
-    <!-- LEFT SIDEBAR -->
-    <td width="160" valign="top" bgcolor="#E9E7E1">
+    <!-- LEFT SIDEBAR: the eToys lavender nav column -->
+    <td width="160" valign="top" bgcolor="#CCCCFF">
       <table width="160" border="0" cellpadding="8" cellspacing="0">
       <tr><td>
         <span class="wf-label">sidebar</span><br><br>
 
-        <!-- search -->
+        <!-- search: a plain sunken field and the OS's own grey button -->
         <form action="#" method="get" onsubmit="return false">
         <font face="Verdana, Arial, Helvetica, sans-serif" size="1"><b>Find a flump</b></font><br>
-        <input type="text" name="q" size="10" maxlength="40"><input type="submit" value="Go">
+        <input type="text" name="q" size="10" maxlength="40"><input type="submit" value=" Go ">
         </form>
       </td></tr>
 
-      <!-- sidebar heading: a dark cell with white text -->
-      <tr><td bgcolor="#2B2B2E"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#FFFFFF"><b>Latest blather</b></font></td></tr>
+      <!-- sidebar heading: a band-coloured cell with white text -->
+      <tr><td bgcolor="#003399"><font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#FFFFFF"><b>Latest blather</b></font></td></tr>
 
       <tr><td>
-        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#5D5D63">Mar 3</font><br>
-        <font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><u>Plorp season opens early</u></a></font><br><br>
-        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#5D5D63">Feb 18</font><br>
-        <font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><u>New wimble depot in Ostrafax</u></a></font><br><br>
-        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#5D5D63">Feb 2</font><br>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000">Mar 3</font><br>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><u>Plorp season opens early</u></a></font>
+        <hr size="1" noshade color="#6699CC">
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000">Feb 18</font><br>
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><u>New wimble depot in Ostrafax</u></a></font>
+        <hr size="1" noshade color="#6699CC">
+        <font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#000000">Feb 2</font><br>
         <font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><u>Ask a tinesmith: glorming 101</u></a></font>
       </td></tr>
 
@@ -96,12 +106,22 @@ a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
       <tr><td colspan="2"><br><span class="wf-label">hero</span><br><br></td></tr>
       <tr>
         <td width="370" valign="top">
-          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="5" color="#2B2B2E"><b>Frabjous vintle for the modern plorp</b></font></p>
+          <!-- promo box: a 2px orange frame is an orange table with cellpadding=2
+               round a pale-yellow one. No CSS borders in 1998. -->
+          <table width="100%" border="0" cellpadding="2" cellspacing="0" bgcolor="#FF6600">
+          <tr><td>
+          <table width="100%" border="0" cellpadding="8" cellspacing="0" bgcolor="#FFFFCC">
+          <tr><td>
+          <p><font face="Verdana, Arial, Helvetica, sans-serif" size="5" color="#003399"><b>Frabjous vintle for the modern plorp</b></font></p>
           <p><font face="Verdana, Arial, Helvetica, sans-serif" size="2">Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</font></p>
 
-          <!-- a "button" is a one-cell table -->
-          <table border="0" cellpadding="8" cellspacing="0" bgcolor="#2B2B2E">
+          <!-- a "button" is a one-cell table; border=2 gives the raised 3D edge -->
+          <table border="2" cellpadding="6" cellspacing="0" bgcolor="#990000">
           <tr><td><font face="Verdana, Arial, Helvetica, sans-serif" size="2"><a href="#"><font color="#FFFFFF"><b>Snorkle now</b></font></a></font></td></tr>
+          </table>
+          </td></tr>
+          </table>
+          </td></tr>
           </table>
         </td>
         <td width="220" valign="top" align="right">
@@ -111,28 +131,28 @@ a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
       </table>
 
       <br>
-      <hr size="1" noshade>
+      <hr size="1" noshade color="#6699CC">
       <span class="wf-label">items</span><br><br>
 
-      <!-- three items: 180 | 25 | 180 | 25 | 180 = 590 -->
+      <!-- three items: 180 | 25 | 180 | 25 | 180 = 590. Names in sale red, blurbs in Times like CDnow's teasers -->
       <table width="590" border="0" cellpadding="0" cellspacing="0">
       <tr>
         <td width="180" valign="top">
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="180" height="120" border="0" class="wf-img" alt="Vorpal tines">
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="3"><b>Vorpal tines</b></font><br>
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="2">Twelve tines, each lovingly glormed by a certified tinesmith.</font>
+          <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#990000"><b>Vorpal tines</b></font><br>
+          <font face="Times New Roman, Times" size="2">Twelve tines, each lovingly glormed by a certified tinesmith.</font>
         </td>
         <td width="25"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="25" height="1" border="0" alt=""></td>
         <td width="180" valign="top">
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="180" height="120" border="0" class="wf-img" alt="Glimmer sprocket">
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="3"><b>Glimmer sprocket</b></font><br>
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="2">Spins at nine frobs per second without a single squonk.</font>
+          <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#990000"><b>Glimmer sprocket</b></font><br>
+          <font face="Times New Roman, Times" size="2">Spins at nine frobs per second without a single squonk.</font>
         </td>
         <td width="25"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="25" height="1" border="0" alt=""></td>
         <td width="180" valign="top">
           <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="180" height="120" border="0" class="wf-img" alt="Dweeble kit">
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="3"><b>Dweeble kit</b></font><br>
-          <font face="Verdana, Arial, Helvetica, sans-serif" size="2">Everything a beginner needs to dweeble on day one, quibbets included.</font>
+          <font face="Verdana, Arial, Helvetica, sans-serif" size="2" color="#990000"><b>Dweeble kit</b></font><br>
+          <font face="Times New Roman, Times" size="2">Everything a beginner needs to dweeble on day one, quibbets included.</font>
         </td>
       </tr>
       </table>
@@ -151,33 +171,33 @@ a:hover { color: #C8361F }       /* IE4 only; Netscape 4 ignores it */
 
 <!-- ===== FOOTER ===== -->
 <tr><td>
-  <table width="760" border="0" cellpadding="10" cellspacing="0" bgcolor="#DCD9D1">
-  <tr><td align="left"><span class="wf-label">footer</span></td></tr>
+  <table width="760" border="0" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+  <tr><td align="left"><hr size="1" noshade color="#6699CC"><span class="wf-label">footer</span></td></tr>
   <tr><td>
     <center>
-    <font face="Verdana, Arial, Helvetica, sans-serif" size="1">&copy; Quillobar Plc &middot; Flibber &middot; Gribble &middot; Wump</font>
+    <font face="Verdana, Arial, Helvetica, sans-serif" size="1">&copy; Quillobar Plc &nbsp;|&nbsp; Flibber &nbsp;|&nbsp; Gribble &nbsp;|&nbsp; Wump</font>
     <br><br>
 
     <table border="0" cellpadding="0" cellspacing="0">
     <tr>
       <!-- badge -->
       <td valign="middle">
-        <table border="1" cellpadding="3" cellspacing="0" bgcolor="#E9E7E1">
-        <tr><td align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1">Best viewed in<br><b>Netscape Navigator 4</b><br>at 800&times;600</font></td></tr>
+        <table border="1" cellpadding="3" cellspacing="0" bgcolor="#003399">
+        <tr><td align="center"><font face="Verdana, Arial, Helvetica, sans-serif" size="1" color="#FFFFFF">Best viewed in<br><font color="#FFFF00"><b>Netscape Navigator 4</b></font><br>at 800&times;600</font></td></tr>
         </table>
       </td>
       <td width="30">&nbsp;</td>
-      <!-- hit counter -->
+      <!-- hit counter: green LED digits on black, a CGI-generated GIF on the real thing -->
       <td valign="middle" align="center">
         <font face="Verdana, Arial, Helvetica, sans-serif" size="1">You are visitor number</font><br>
-        <table border="0" cellpadding="2" cellspacing="1" bgcolor="#5D5D63">
+        <table border="0" cellpadding="2" cellspacing="1" bgcolor="#999999">
         <tr>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>0</b></font></td>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>0</b></font></td>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>4</b></font></td>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>2</b></font></td>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>1</b></font></td>
-          <td bgcolor="#2B2B2E"><font face="Courier New, Courier" size="2" color="#FFFFFF"><b>7</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>0</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>0</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>4</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>2</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>1</b></font></td>
+          <td bgcolor="#000000"><font face="Courier New, Courier" size="2" color="#00FF00"><b>7</b></font></td>
         </tr>
         </table>
       </td>

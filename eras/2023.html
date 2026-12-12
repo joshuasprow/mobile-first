@@ -108,8 +108,8 @@ p { max-inline-size: 60ch; }
 
 /* sidebar bits */
 .news { margin: 0 0 var(--space-s); padding: 0; list-style: none; }
-.news li { padding-block: 0.4rem; border-block-end: 1px dotted var(--wf-line); }
-.news .date { display: block; font-size: var(--step--1); color: var(--wf-ink-2); }
+.news li { padding-block: 0.4rem; border-block-end: 1px solid rgba(255, 255, 255, .08); }  /* hairline */
+.news .date { display: block; font-size: var(--step--1); color: #8A8F98; }
 .sidebar > h2 { margin-block-start: var(--space-m); }
 .featured-tag { margin-block-end: 0.5rem; font-weight: bold; }
 .wf-ad {
@@ -121,6 +121,163 @@ p { max-inline-size: 60ch; }
 
 .footer { margin-block-end: var(--space-m); }
 .footer p { margin: 0; }
+
+/* ==== 2023 paint: the dark "Linear look". All CSS: custom properties, gradients,
+   background-clip text, backdrop-filter. No images, no textures, no bevels. ==== */
+
+/* Inter, self-hosted (one variable file, latin subset; every weight from 100 to 900) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;            /* native scrollbars and controls go dark too */
+  --bg: #000212;
+  --card: #0F1011;
+  --text: #F7F8F8;
+  --muted: #8A8F98;
+  --hairline: rgba(255, 255, 255, .08);
+  --accent: #5E6AD2;
+  --link: #828FFF;               /* Linear's lighter indigo: #5E6AD2 is under 4.5:1 on #0F1011 */
+  --cta: linear-gradient(92deg, #455EB5 0%, #5643CC 50%, #673FD7 100%);
+}
+
+body {
+  /* the faint indigo glow behind the hero: a radial gradient, no image */
+  background:
+    radial-gradient(ellipse 60rem 32rem at 50% -6rem, rgba(94, 106, 210, .30), rgba(94, 106, 210, 0) 70%) no-repeat,
+    var(--bg);
+  color: var(--text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { color: var(--text); font-weight: 590; letter-spacing: -0.02em; line-height: 1.1; }
+p { color: var(--muted); }
+a { color: var(--text); text-decoration: none; transition: color .16s; }
+a:hover { color: #fff; }
+::selection { background: rgba(94, 106, 210, .55); color: #fff; }
+
+/* every region and card: near-black panel, hairline border, big radius */
+.wf-box {
+  background: rgba(255, 255, 255, .015);
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+}
+
+/* sticky header: translucent, blurred, one hairline (glass lives only here in 2023) */
+/* the shell scrolls to [data-focus] on load; leave room for the sticky header */
+[data-focus] { scroll-margin-top: 8.5rem; }
+
+body > .wrap > header.region {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(0, 2, 18, .64);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+/* hero: no box, just the glow, gradient headline and a lead paragraph */
+.hero { background: none; border-color: transparent; }
+.hero h1 {
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  /* white to 40% white, clipped to the letters */
+  background: linear-gradient(to right bottom, #F7F8F8 30%, rgba(247, 248, 248, .4));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-block-end: .06em;      /* room for descenders inside the clip box */
+}
+.hero p { font-size: 1.125em; color: var(--muted); }
+
+/* bento cards: #0F1011, 16px radius, a lit top edge (border-box gradient under a padding-box fill) */
+.card {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)) border-box;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  transition: box-shadow .2s;
+}
+.card:hover { box-shadow: 0 1px 40px rgba(80, 63, 205, .35); }
+.card .more { color: var(--link); font-weight: 510; }
+.card .more:hover { color: #fff; }
+
+/* logo: a gradient disc and the word, no box */
+.wf-logo {
+  border: 0;
+  padding: 4px 0;
+  color: var(--text);
+  font-weight: 590;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.wf-logo::before {
+  content: "";
+  display: inline-block;
+  width: 1em; height: 1em;
+  margin-right: .5em;
+  vertical-align: -.15em;
+  border-radius: 50%;
+  background: var(--cta);
+}
+
+/* nav: plain 14px text links, grey until hovered */
+.wf-nav a {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 510;
+  transition: color .16s;
+}
+.wf-nav a:hover { color: var(--text); }
+
+/* pill buttons: the CTA wears the accent gradient and glows on hover */
+.wf-btn {
+  background: var(--cta);
+  color: #fff;
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-size: .9375rem;
+  font-weight: 510;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: box-shadow .2s;
+}
+.wf-btn:hover { color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 1px 40px rgba(80, 63, 205, .5); }
+/* the search button is the ghost style: 1px border, no fill */
+.search .wf-btn { background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; padding: 8px 18px; }
+.search .wf-btn:hover { background: rgba(255, 255, 255, .08); }
+.wf-btn:focus-visible, .wf-input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+
+.search label { color: var(--muted); }
+.wf-input {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 8px;
+  padding: 0 .75em;
+  color: var(--text);
+  font: inherit;
+}
+
+.featured-tag { color: var(--muted); font-size: var(--step--1); font-weight: 510; letter-spacing: .02em; }
+
+/* footer: no panel, a top hairline and small grey 14px text */
+.footer { background: none; border-width: 1px 0 0; border-radius: 0; }
+.wf-small { font-size: .875rem; color: var(--muted); }
 </style>
 </head>
 <body>

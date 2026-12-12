@@ -8,8 +8,21 @@
 <link rel="alternate" type="application/rss+xml" title="Quillobar: Latest blather" href="/blather.rss" />
 <style type="text/css">
 /* ===== Quillobar 2008 desktop: 960 grid, floats, clearfix ===== */
+/* Paint: Web 2.0. IE6/7 have no border-radius, box-shadow, text-shadow or CSS
+   gradients, so every gradient, gloss, dot and rounded corner here is a
+   background IMAGE. They are inlined as data URIs so the demo needs no files;
+   the comment beside each one names the file a 2008 site would have shipped. */
 
-body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
+body {
+  font-size: 12px;   /* 12px Lucida Grande, the Mac-designer house style of 2008 */
+  font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #fff url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAGQCAMAAABYhvrpAAAAqFBMVEXo7O/p7O/p7e/p7fDq7fDq7vDq7vHr7vHr7/Hs7/Hs7/Ls8PLt8PLt8PPt8fPu8fPv8fTv8vTw8vTw8/Tw8/Xx8/Xx9PXx9Pby9Pby9fbz9fbz9ff09vf09vj19vj19/j29/j29/n2+Pn3+Pn3+Pr3+fr4+fr4+vr5+vv6+vv6+/v6+/z7+/z7/Pz7/P38/P38/f39/f39/f79/v7+/v7+/v/+//////8qfDH+AAAAfUlEQVQoz3XBVRLCUAwF0OJuxbVoW9xh/zuDj0wmN+/lnCAAGZr9zxnzsCAWYUktqxVaddbEOmyITdgyt8WOMeRd2lP7ngM6FEfqGE7g1HNmnPMFjNSluKJrz426pTseGxPP1LmHB35UT+LZeaFX9abe4UN8wpfzzT/0K/8ABVEq90695eAAAAAASUVORK5CYII=) repeat-x 0 0;  /* bg-fade.png: #e8ecef fading to white */
+}
+p { color: #333; }
+h1, h2, h3 { font-family: Arial, Helvetica, sans-serif; font-weight: bold; color: #1d2f5a; }
+a { color: #0066cc; }           /* underlined in body copy */
+a:hover { color: #ff6600; }
 
 #wrap {
   width: 960px;        /* designed for 1024x768 monitors */
@@ -27,23 +40,66 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
 }
 * html .clearfix { height: 1%; }  /* IE6: trigger hasLayout */
 
-/* --- header --- */
-#header { padding: 14px 0 10px; }
+/* --- header: the big blue band --- */
+#header {
+  padding: 14px 16px 10px;  /* side padding keeps the logo off the band's edge */
+  color: #fff;
+  background: #1d2f5a url(data:image/png;base64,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) no-repeat 0 0;  /* header-bg.png: 960px wide, #3b5998 to #1d2f5a, top corners rounded and the "beta" starburst drawn into the image */
+}
 #logo { float: left; margin-top: 10px; }
-#logo .wf-logo { font-size: 22px; }
+#logo .wf-logo {
+  font: bold 30px Arial, Helvetica, sans-serif;  /* "nice big text" */
+  letter-spacing: -1px;    /* tight Helvetica-style logotype */
+  text-transform: lowercase;
+  color: #fff;
+  border: 0;
+  padding: 0;
+}
 #toolbox { float: right; width: 320px; text-align: right; }
-#toplinks { margin: 0 0 6px; }
-#toplinks a { margin-left: 8px; }
+#toplinks { margin: 0 0 6px; color: #fff; }
+#toplinks a { margin-left: 8px; color: #fff; text-decoration: none; }
+#toplinks a:hover { text-decoration: underline; }
 #mobilelink { font-weight: bold; }  /* the m-dot site, one tap away */
-#search label { margin-right: 4px; }
-#search .wf-input { width: 150px; }
-#search .wf-btn { padding: 4px 8px; vertical-align: middle; }
+#search label { margin-right: 4px; color: #fff; }
+#search .wf-input {
+  width: 150px;
+  border: 1px solid;
+  border-color: #6f6f6f #c3c3c3 #dddddd #6f6f6f;  /* inset field, faked with dark-top/left borders */
+}
+#search .wf-btn {
+  padding: 4px 8px;
+  vertical-align: middle;
+  font: bold 12px Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #d2d2d2 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAcCAMAAACXgyX+AAAAUVBMVEX////+/v79/f38/Pz6+vr5+fn4+Pj39/f29vb19fXz8/Py8vLx8fHw8PDe3t7d3d3c3Nzb29va2trZ2dnY2NjX19fW1tbV1dXU1NTT09PS0tKsAvLOAAAAMElEQVQI1w3CBxJAMAAAsJilZlHr/w/lEhRKlVqjFXR60WA0mS1WyWZ3/LLT5fZ4PxsZAXQUTmpuAAAAAElFTkSuQmCC) repeat-x 0 50%;  /* btn-grey.png: glassy grey, lighter top half */
+  border: 1px solid #142142;
+}
+#search .wf-btn:hover { color: #0066cc; }
 
-/* --- nav: floated list items --- */
-#nav { margin: 0 0 10px; padding: 0; list-style: none; border-bottom: 2px solid #2b2b2e; }
-#nav li { float: left; margin-right: 2px; }
-#nav li a { display: block; padding: 6px 18px; }  /* fixed tab padding */
+/* --- nav: floated list items, "sliding doors" tabs (ALA, 2003) ---
+   tab-left.png is the 6px left edge on the li, tab-right.png is a 400px-wide
+   right edge on the a. Each is a sprite: normal, hover, current stacked 40px apart. */
+#nav {
+  margin: 0 0 10px;
+  padding: 8px 16px 0;     /* the band continues under the header */
+  list-style: none;
+  background: #1d2f5a;
+}
+#nav li { float: left; margin-right: 2px; padding-left: 6px; background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAB4EAYAAACBdF+6AAABhklEQVRYw+1VQUrDQBT9U7JMlkYKIoIH6MKd2fcEmYXL5ga9QrOyBxBc111P4A1ceAJBoVQCbmqNBG0WeS6SKBRK5wUiKczffBLm8f9//80bpfV4PJ9LFX5S5lmVhxeyFQ40Ion9Zfn51q/+92VHOAglQjwrxDAc0YhkMjw1BkBjhNj0eNWSMADRiLgKmqyAEBEmZEtcBS0sS2QF0cKyhEiYoRGSexB6D/SmQ4x4lqih6U2H5B4aaIlUK0JhWaJv3L+wxC2OvQ/8jWOdr4kvUUM3MwHaKskbx4mPlbcKkquv2yOgNZZUmmZZntef+99p9VFkg/zvnT7Z35KLQKbm77RaH3/ebW7Mh1bv5+nL5oxgCa4EuDZnyYGLS2EBmLZawWsyA9sSWyFouYIn9B7abomntXXxeS2LTz0Xr9/rB8aXXOmY+NTTYLFYrTjXOHzxNXKNjjmfC3YGVnxe15xPAACos5+U+f4RO6I+uIRh9Mo6xDv9W8owesS4FmABFmABFmABhwT4AYxRdguU9QghAAAAAElFTkSuQmCC) no-repeat 0 0; }  /* tab-left.png */
+#nav li a {
+  display: block;
+  padding: 6px 18px 6px 12px;  /* fixed tab padding: 12 + the li's 6 = 18 */
+  font: bold 13px Arial, Helvetica, sans-serif;
+  color: #fff;
+  border: 0;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAB4EAYAAACMT3jUAAAEH0lEQVR42u3dMW5cVRQG4DvoVGimRJZsCiQWkIbK7rOCeQWFC09Jly2QChaARB267MAroPAKkECKsJBwERKDBXGRQ3GzhMw/kv19zdPrbvvrv+fc1bI8e/byZfcAAAD4qC6v5vf8ZH5vjquX3o3nhz4YAADw8Dz9an7//PB/9Hv1duxaAAEAAPbuxaix9G58e+iDAAAAD9/Tz6uXvtCAAAAACdXbYQYEAACIqLG0GRAAACCietGAAAAAGdXb3rUhdAAAIGBuwdKAAAAAAdXLsAULAACIqN5qQAAAgIwai5fQAQCAjGovoQMAACFzC5YGBAAACKjhHRAAACCk2kvoAABASPW2LzQgAABAwtyCZQgdAAAImFuwNCAAAEBA9dY7IAAAQEYNDQgAABAyt2CZAQEAAAKqt8MWLAAAIKKGd0AAAIAQW7AAAIAYW7AAAICYuQXLEDoAABBQvWhAAACAjOqtGRAAACCjxtIXGhAAACChehkaEAAAIGJewTKEDgAABNQwhA4AAIR4iBAAAIip3rYGBAAAiKixjAsNCAAAkFC99K4NoQMAAAGrsz++/vfHz7oPfRAAAODhswULAACIWd3e3t3d32tAAACAj+3yan7PT+b35nj19v3dk/vnAggAALBvR9ert5/+8839RgABAAD27fJ69ebo75/e/SCAAAAA+7f668vb3959IYAAAAD7V70eZ/3doY8BAAA8BtXrPh0CCAAAEFC97tP+/tDHAAAAHgMNCAAAEFO9MQMCAABkzAbEFSwAACBgzoBoQAAAgIDqdZ9pQAAAgAQNCAAAEFO9GbZgAQAAEa5gAQAAMa5gAQAAMdbwAgAAMdVrDxECAAAZswERQAAAgIDqTZ+2K1gAAECABgQAAIhZ/fr++r83P3cf+iAAAMDDV2M9bMECAAAivAMCAADEeAkdAACIWf3y5NWr16/NgAAAAPtXvR62YAEAABGuYAEAADGG0AEAgJj5EKEGBAAACKjejDMNCAAAkDAbEAEEAAAImDMgrmABAAABGhAAACCmet1mQAAAgIj5EKErWAAAQED1xjsgAABAhpfQAQCAGC+hAwAAMav+4NAHAQAAHprLq/k9P5nfm2MBBAAACDm6/uTQRwAAAB6LF65gAQAAORoQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYgQQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYgQQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYgQQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYgQQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYgQQAAAgRgABAABiBBAAACBGAAEAAGIEEAAAIEYAAQAAYv4HNgQ1qgdW2BsAAAAASUVORK5CYII=) no-repeat 100% 0;  /* tab-right.png */
+}
+#nav li:hover { background-position: 0 -40px; }  /* IE7+ (IE6 needs the whatever:hover .htc) */
+#nav li:hover a { background-position: 100% -40px; color: #1d2f5a; }
+#nav li:first-child { background-position: 0 -80px; }  /* current tab: white, joins the page */
+#nav li:first-child a { background-position: 100% -80px; color: #1d2f5a; }
 #nav .wf-label { float: right; margin-top: 6px; }
+#nav li.wf-label { padding: 1px 5px; background: var(--wf-fill-2); }  /* wireframe tag: keep wire.css's look, not a tab */
 
 /* --- hero carousel (jQuery Cycle would rotate it) --- */
 #carousel {
@@ -61,9 +117,17 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
   width: 380px;
   padding: 16px 20px;
   background: #fff;
-  border: 1px solid #b9b7b1;
+  border: 1px solid #ccc;
 }
-#hero h1 { font-size: 24px; }
+#hero h1 { font-size: 24px; letter-spacing: -1px; }
+#hero .wf-btn {
+  font: bold 19px Arial, Helvetica, sans-serif;  /* big glossy call to action */
+  color: #fff;
+  background: #427a10 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAwCAMAAADn7eCzAAAAkFBMVEVkox9koh9joh9joR5ioR5ioB5hoB5hnx1hnh1gnh1gnR1fnR1fnBxenBxemxxdmxxdmhxdmRtcmRtcmBtbmBtblxpalxpalhpMhxRMhhRLhhRLhRNKhRNKhBNJhBNJgxNJghNIghJIgRJHgRJHgBJGgBJGfxJFfxFFfhFFfRFEfRFEfBFDfBFDexBCexBCehC036YnAAAASklEQVQI1wXBBwJCAAAAwIu0tDUkaZCk1P9/5w4DgdBQZGRsYmomNrewtLK2sZXY2Ts4Sp1kznIXhaubu4dS5an20nhrfXx1fv49i+gEaS4xg0sAAAAASUVORK5CYII=) repeat-x 0 50%;  /* btn-green.png: glass gloss, lighter top half */
+  border: 1px solid;
+  border-color: #73b42b #2f5a0a #2f5a0a #73b42b;  /* bevel: light top/left, dark bottom/right */
+}
+#hero .wf-btn:hover { color: #fff; text-decoration: underline; }
 .arrow {
   position: absolute;
   top: 125px;
@@ -72,10 +136,12 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
   line-height: 50px;
   text-align: center;
   font-size: 28px;
+  font-family: Arial, Helvetica, sans-serif;
   text-decoration: none;
-  background: #2b2b2e;
-  color: #fbfaf7;
+  background: #111 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAyCAMAAACqJUG4AAAAaVBMVEVKSkpJSUlISEhHR0dGRkZFRUVERERDQ0NCQkJBQUFAQEA/Pz8+Pj49PT08PDw7Ozs6OjoiIiIhISEgICAfHx8eHh4dHR0cHBwbGxsaGhoZGRkYGBgXFxcWFhYVFRUUFBQTExMSEhIREREhg6IAAAAAQElEQVQI1w3CBxKCAADAsLKXDGULCPj/R9JLgEAhkWISpWTKKVRS6UWthlYdbz7qGRg1MWth1ZeNXQc/nVzc+j9rRQNG0jSTfAAAAABJRU5ErkJggg==) repeat-x 0 0;  /* arrow-bg.png: dark glass */
+  color: #fff;
 }
+.arrow:hover { color: #73b42b; }
 #prev { left: 0; }
 #next { right: 0; }
 #dots { position: absolute; bottom: 12px; left: 440px; width: 80px; text-align: center; }
@@ -84,10 +150,9 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
   width: 10px;
   height: 10px;
   margin: 0 3px;
-  border: 1px solid #2b2b2e;
-  background: #fff;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAUCAMAAACDMFxkAAAAIVBMVEX///+AgIBubm5mZmagoKD7+/tIhBZCfRM/ehJTkBxztCuN8uVGAAAAAXRSTlMAQObYZgAAAE1JREFUCNdNjUkSACEIA0FQif9/8CBYU+lTH7KIJKrSDHO3UeYz8es2C8uct7qyUoBrNMYXIms92QHELsNJcD1OEZlDKxYrBbhGY//FByX3A1XnnqXcAAAAAElFTkSuQmCC) no-repeat 0 0;  /* dots.png: round dot sprite, off then on */
 }
-#dots span.on { background: #2b2b2e; }
+#dots span.on { background-position: 0 -10px; }
 
 /* --- two columns: content left, sidebar right --- */
 #content { float: left; width: 620px; }
@@ -97,25 +162,38 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
 .item { float: left; width: 200px; margin-right: 10px; display: inline; }  /* display:inline fixes the IE6 double-margin bug */
 .item.last { margin-right: 0; }
 .item .wf-img { width: 200px; height: 130px; margin-bottom: 8px; }
+.item h3 { font-size: 15px; color: #3b5998; }
 
-#sidebar .module { margin-bottom: 16px; padding: 10px; }
-#sidebar h2 { font-size: 15px; }
+/* sidebar boxes: 1px grey border and a gradient title bar.
+   (Rounded versions needed four corner GIFs and extra divs; plain corners here.) */
+#sidebar .module { margin-bottom: 16px; padding: 10px; background: #fff; border: 1px solid #ccc; }
+#sidebar h2 {
+  font-size: 15px;
+  margin: -10px -10px 8px;  /* title bar runs edge to edge of the box */
+  padding: 6px 10px;
+  background: #e2e7ee url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAeCAMAAADaS4T1AAAAUVBMVEX6+/z5+vz4+vv4+fv3+Pr2+Pr19/n09vnz9fjy9Pfx8/fw8/bv8vbu8fXt8PTs7/Tr7/Pq7vPp7fLo7PHn6/Hm6vDl6vDk6e/k6O/j6O7i5+4VRD7lAAAAMElEQVQI1w3ChRGAMBAAsOBOcdt/UP4SZHKFUqXWaEOnNxhNYZYsVlvYHU6X2+P1/R68AYfUZK15AAAAAElFTkSuQmCC) repeat-x 0 0;  /* module-head.png */
+  border-bottom: 1px solid #ccc;
+}
 #rss {
   float: right;
   font-size: 10px;
   font-weight: bold;
+  font-family: Verdana, Arial, sans-serif;
   padding: 1px 4px;
-  background: #2b2b2e;
-  color: #fbfaf7;
+  background: #c44d00;  /* the orange feed button */
+  border: 1px solid;
+  border-color: #ff8a3d #7a3000 #7a3000 #ff8a3d;  /* bevel */
+  color: #fff;
   text-decoration: none;
 }
 #blather { margin: 0; padding: 0; list-style: none; }
-#blather li { padding: 6px 0; border-top: 1px dotted #b9b7b1; }
-#blather .date { display: block; color: #5d5d63; font-size: 10px; }
+#blather li { padding: 6px 0; border-top: 1px dotted #ccc; }
+#blather .date { display: block; color: #666; font-size: 10px; }
 
-#flash { width: 300px; height: 250px; margin-bottom: 16px; position: relative; }
+/* the Flash movie's black stage */
+#flash { width: 300px; height: 250px; margin-bottom: 16px; position: relative; background: #111; border: 1px solid #000; }
 #flash .wf-label { position: absolute; top: 6px; left: 6px; }
-#flash p { padding-top: 100px; text-align: center; font-size: 11px; }
+#flash p { padding-top: 100px; text-align: center; font-size: 11px; color: #ccc; }
 #flash .play {
   display: block;
   width: 0;
@@ -123,18 +201,20 @@ body { font-size: 12px; } /* 12px Verdana, the house style of 2008 */
   margin: 0 auto 8px;
   border-top: 14px solid transparent;
   border-bottom: 14px solid transparent;
-  border-left: 22px solid #5d5d63;
+  border-left: 22px solid #fff;
 }
 
 #ad { width: 300px; height: 100px; line-height: 100px; }
 
-/* --- footer clears both columns --- */
+/* --- footer clears both columns: a grey band of small print --- */
 #footer {
   clear: both;
   margin-top: 20px;
-  padding: 12px 0 24px;
-  border-top: 2px solid #2b2b2e;
+  padding: 12px 10px 24px;
+  background: #eef0f2;
+  border-top: 1px solid #ccc;
 }
+#footer .wf-small { color: #555; }
 </style>
 </head>
 <body>

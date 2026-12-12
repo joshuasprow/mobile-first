@@ -79,6 +79,199 @@ aside li { padding: 0.5rem 0; border-bottom: 1px dotted var(--wf-line); }
 aside li a { display: block; }
 .ad { width: 100%; max-width: 18.75rem; height: 15.625rem; display: flex; align-items: center; justify-content: center; } /* 300×250 at most; a fixed width would blow the grid track out */
 
+/* ==========================================================
+   Skin: Bootstrap 4 (beta, August 2017) with Material cards.
+   Flat colour, 4px corners, soft shadows; gradients only as
+   the photo overlay. No gloss, no textures, no clamp().
+   ========================================================== */
+
+/* Montserrat, the headline face of 2017. Self-hosted latin woff2;
+   the file is today's variable cut, declared here as the two
+   static weights a 2017 Google Fonts link would have served. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/montserrat-latin.woff2") format("woff2");
+}
+
+/* Bootstrap 4 shipped its palette as :root custom properties */
+:root {
+  --blue: #007bff;
+  --gray: #6c757d;
+  --gray-dark: #343a40;
+  --light: #f8f9fa;
+}
+
+body {
+  background-color: var(--light);
+  color: #212529;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+h1, h2, h3 {
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
+}
+p { color: inherit; }
+/* links: Bootstrap's #007bff is 3.98:1 on white, under the 4.5:1 floor,
+   so text links take its active shade; #007bff stays on accents */
+a { color: #0069d9; text-decoration: none; }
+a:hover { color: #0056b3; text-decoration: underline; }
+.wf-small { font-size: 0.8125rem; color: var(--gray); }
+
+/* regions drop the wireframe outline */
+.wf-box { border: 0; background-color: transparent; }
+
+/* navbar-dark bg-dark. A 2017 page put the navbar outside .container;
+   this frozen grid keeps header, nav and search inside .page, so each
+   paints the bar itself: a .75rem box-shadow spread fills the grid
+   gaps and page padding, and copies offset ±25vw and ±50vw carry it
+   to the viewport edges past the 75rem max-width. Shadows add no
+   scrollable overflow. The footer uses the same trick below. */
+.site-header, .site-nav, .search, .site-footer {
+  background-color: var(--gray-dark);
+  box-shadow:
+    0 0 0 0.75rem #343a40,
+    -25vw 0 0 0.75rem #343a40, 25vw 0 0 0.75rem #343a40,
+    -50vw 0 0 0.75rem #343a40, 50vw 0 0 0.75rem #343a40;
+}
+main { padding-top: 1.25rem; } /* daylight between the bar and the hero */
+
+.wf-logo {
+  border: 0;
+  padding: 0.3125rem 0;
+  color: #fff;
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+.wf-logo:hover { color: #fff; text-decoration: none; }
+
+/* .navbar-toggler: outlined, light on dark */
+.menu-toggle.wf-btn {
+  background-color: transparent;
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-weight: 400;
+}
+.menu-toggle.wf-btn:hover,
+.menu-toggle.wf-btn[aria-expanded="true"] { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+
+/* nav links: uppercase 14px with 1px tracking; first one is "active" */
+.site-nav ul a {
+  background-color: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.875rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.15s ease-in-out;
+}
+.site-nav ul a:hover { color: #fff; text-decoration: none; }
+.site-nav li:first-child a { color: #fff; box-shadow: inset 0 -2px 0 var(--blue); border-radius: 0; }
+
+/* form-inline search in the navbar: an input-group with an outline-light button */
+.search label { color: rgba(255, 255, 255, 0.75); }
+.wf-input {
+  background-color: #fff;
+  color: #495057;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem 0 0 0.25rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+.wf-input:focus {
+  outline: 0;
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.wf-btn {
+  font-weight: 400;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+.wf-btn:focus { outline: 0; box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.5); }
+.search .wf-btn {
+  background-color: transparent;
+  color: var(--light);
+  border: 1px solid var(--light);
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+.search .wf-btn:hover { background-color: var(--light); color: #212529; }
+
+/* hero: a "photo" under a rgba(0,0,0,.5) overlay, painted on the
+   container behind the copy (the placeholder stays a placeholder) */
+.hero.wf-box {
+  padding: 2rem 1rem;
+  border-radius: 0.3rem;
+  color: #fff;
+  background-color: #2d3134;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    linear-gradient(135deg, #4b6584, #6b5b7b);
+}
+.hero-copy { text-align: center; }
+.hero h1 { font-size: 2.25rem; }
+.hero p { font-size: 1.25rem; font-weight: 300; color: rgba(255, 255, 255, 0.85); }
+/* ghost button: 2px white outline, fills white on hover */
+.hero .wf-btn {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hero .wf-btn:hover { background-color: #fff; color: #212529; text-decoration: none; }
+
+/* items: Material z-depth-1 cards that lift on hover */
+.item {
+  background-color: #fff;
+  border-radius: 0.25rem;
+  box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.25s;
+}
+.item:hover { box-shadow: 0 8px 17px 2px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12), 0 5px 5px -3px rgba(0, 0, 0, 0.2); }
+.item h2 { font-size: 1.25rem; padding: 0.25rem 1rem 0; }
+.item p { color: var(--gray); padding: 0 1rem 1rem; margin: 0; }
+
+/* aside: a Bootstrap .card */
+aside.wf-box {
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+}
+aside h2 { font-size: 1.25rem; }
+aside li { border-bottom: 1px solid #dee2e6; }
+
+/* footer: dark band; its shadow copies drop .75rem instead of
+   spreading up, so the band starts at the footer, not in the gap */
+.site-footer {
+  padding: 1.5rem 0 0.75rem;
+  box-shadow:
+    0 0.75rem 0 0.75rem #343a40,
+    -25vw 0.75rem 0 0.75rem #343a40, 25vw 0.75rem 0 0.75rem #343a40,
+    -50vw 0.75rem 0 0.75rem #343a40, 50vw 0.75rem 0 0.75rem #343a40;
+}
+.site-footer .wf-small { color: #adb5bd; }
+
 /* 700px and up: nav comes out from behind the hamburger and sits inline */
 @media (min-width: 700px) {
   .page {
@@ -103,6 +296,13 @@ aside li a { display: block; }
   .hero { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 0 1.5rem; align-items: start; }
   .hero .wf-label { grid-column: 1 / -1; justify-self: start; }
   .hero .wf-img { grid-column: 2; grid-row: 2; height: 14rem; margin: 0; }
+
+  /* skin: grid items paint one after another, so the nav's shadow
+     copies would cover the logo; the header goes on top and keeps
+     only its spread (the nav's copies reach the left edge for it) */
+  .site-header { position: relative; z-index: 1; box-shadow: 0 0 0 0.75rem #343a40; }
+  .hero.wf-box { padding: 3rem 2rem; }
+  .hero h1 { font-size: 2.5rem; }
 }
 
 /* 1100px and up: the aside gets its own area beside main */
@@ -116,6 +316,11 @@ aside li a { display: block; }
       "footer footer footer";
   }
   aside { align-self: start; }
+
+  /* skin: hero display type once the hero has room; the aside card
+     clears the navbar the way main's padding does */
+  .hero h1 { font-size: 3.5rem; }
+  aside { margin-top: 1.25rem; }
 }
 </style>
 </head>

@@ -5,25 +5,38 @@
 <title>Quillobar :: Frabjous vintle for the modern plorp</title>
 <link rel="stylesheet" type="text/css" href="wire.css" />
 <style type="text/css">
+/* Every gradient, rounded corner and gloss on this page is a background IMAGE:
+   no border-radius, box-shadow, text-shadow or CSS gradients in 2005 (IE6 rules).
+   The images are inlined as data URIs so the demo runs from file://; each comment
+   names the file it stands for. */
+
 /* ---- base: px, because IE6 can't resize px and we like it that way ---- */
 body {
-  background: #dcd9d1;
-  font: 12px/1.5 Verdana, Arial, Helvetica, sans-serif;
+  /* images/bg-fade.png: 1x400 sky-blue fade, tiled across the top (Basecamp) */
+  background: #e8f0f8 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAGQCAIAAADgOp2MAAAAi0lEQVQ4y7WUUQ6AMAhDed7/Qp7Da3gIvzROmJQ5P5ZsgbRdS7B12xczaw7nHXO1pn4d2jdRT4bh+WQMAg0ZBhqH6yHj6OhgwI8Hn+4HdR4xtxAjzI0cg7/9oKtRxpiSm+DFF51Sboi5Cf8dye02l6XdMD033jEK8+V3UEUn8g7KcpMx6HuhzHJQPwBA1gXvbem/NAAAAABJRU5ErkJggg==) repeat-x 0 0;
+  color: #333;
+  font: 12px/1.5 "Lucida Grande", Verdana, Arial, Helvetica, sans-serif;
   text-align: center;            /* IE5 won't centre with auto margins */
 }
-h2 { font-size: 22px; }
-h3 { font-size: 14px; }
+p { color: #333; }
+h2 { font: bold 16px/1.3 "Trebuchet MS", Verdana, sans-serif; color: #330; }
+h3 { font: bold 14px/1.3 "Trebuchet MS", Verdana, sans-serif; color: #330; }
 ul { list-style: none; margin: 0; padding: 0; }
+
+/* links: underlined, Flickr blue; hover in the body copy is a solid blue block with white text */
+a { color: #0063dc; }
+a:visited { color: #2e67c7; }
+#content a:hover, #sidebar a:hover { color: #fff; background-color: #0063dc; text-decoration: none; }
 
 /* ---- the wrapper: 960px fixed, centred ---- */
 #wrapper {
   width: 960px;
   margin: 0 auto;
   text-align: left;              /* undo the IE5 centring hack */
-  /* faux columns: a 960x1 GIF tiled down the page paints the sidebar grey
+  /* faux columns: a 960x1 GIF tiled down the page paints the sidebar
      to the bottom, because floats can't be equal height.
-     (images/faux-columns.gif, inlined here so the demo runs from file://) */
-  background: #fbfaf7 url(data:image/gif;base64,R0lGODdhwAMBAIEAAPv697m3senn4QAAACwAAAAAwAMBAAAIRwABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihzpMYCAkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJk2dAADs=) repeat-y 0 0;
+     (images/faux-columns.gif: white | 1px #d5dadf rule | pale blue-grey) */
+  background: #fff url(data:image/gif;base64,R0lGODlhwAMBAPECANXa3/P2+f///wAAACH5BAAAAAAALAAAAADAAwEAAAIrlI+py+0Po5y02ouz3rz7D4biSJbmKQLByrbuC8fyTNf2jef6zvf+DwQWAAA7) repeat-y 0 0;
 }
 
 /* ---- clearfix (positioniseverything.net): contain floats without extra markup ---- */
@@ -31,7 +44,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 * html .clearfix { height: 1%; }  /* Holly hack: IE6 only */
 
 /* ---- header ---- */
-#header { position: relative; background: #fbfaf7; padding: 15px; }
+/* images/beta.gif: the obligatory orange "BETA" tag, tucked under the logo's right edge */
+#header { position: relative; background: #fff url(data:image/gif;base64,R0lGODlhHgANAPMAAP9mAP99Jv+GNf+QRf+pcP+5iv/Pr//EnP/n2P/9/P/cxAAAAAAAAAAAAAAAAAAAACH5BAAAAAAALAAAAAAeAA0AAARTEMhJq7046827/9OQjEogjgmCJgMwBplIEIkgD4OdHIM5FjEUIiBAKSQJgsSAYAZzO5kA5lK6CiIBpkgQ8ZICbRVwGh22Rh8KqWSGDQmQfE6vVyIAOw==) no-repeat 175px 79px; padding: 15px; }
 #logo { float: left; margin: 0; }
 #logo a {
   display: block;
@@ -43,18 +57,56 @@ ul { list-style: none; margin: 0; padding: 0; }
 #logo-tag { position: absolute; left: 15px; top: 80px; }
 #leaderboard { float: right; width: 728px; height: 90px; line-height: 90px; }
 
-/* ---- nav: floated list items ---- */
-#nav { background: #2b2b2e; padding: 8px 15px; }
+/* ---- nav: floated list items as "sliding doors" tabs (A List Apart, 2003) ---- */
+/* images/nav-bg.png: the sage strip, darkening to a 1px rule along the bottom */
+#nav { background: #dae0d2 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoEAIAAADgRNtjAAAATUlEQVQY02O4devBg0uXmBgYGBgYGJj+X/v///8COO/6////FzL9z2Zo+B8AEySX+sn+69ePQ5SaAqW+b/7x4ysTlQxDpQ7fO+W1PwQAfGggjYdQ+AcAAAAASUVORK5CYII=) repeat-x 0 100%; padding: 8px 15px 0; }
 #nav .wf-label { float: left; margin: 4px 10px 0 0; }
 #nav li {
   float: left;
   display: inline;               /* IE6 double-margin float bug */
   margin-right: 4px;
+  /* images/tab-left.png: the left door, 11px; top half normal, bottom half current */
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAABQEAYAAACfdVNRAAADsklEQVRYw+3XYUzUdRzH8TdwyEZgx8GxWSDQrkWuZc7R2kG1ai1nmg+uoe2olTRczk1Xa+mUWrM2xrBZdtSBgg+QdWezpDn+oJXNLHVzxJbGgQZrQe7AaM0OQuLTgwNcFh15vydt9314u3vte5//7/f9/35JxKi6ZXvTqtc5786+xV7t3OVBY8rT+bJkbWAHnrSuuX5nu/6D2tqGhu3bUx/JeS8rnJvbfGXkqdHccNh7KpI/7o8sBtePBX8UbwXbzynvpE7O3VDSdeBjGe+mk5nRe1GvUKuqwr61b6y01u8Ah9fe6zwU6//9Q8fZT2Z9kvtl8+j4xO+nI/7CvudfLWdLGtgabSULjoIAZc4fTqpzNU5Wr3AumapS09Ty8LlnH/AUb1oDjkJ70Fk1f+hvHTu22cecX3kWjZ0Yf+a3SnD4b+7KeRFAXmXEAet7pU21lw3ftmfxD3ccB22kIh7wGryaKi1P67btS2mynQS54+t0FqafQXqAABY+0Pvy6iET8EAUVpB21QN38rUsU3AICNDBaZBbG7XUCKwheoAuXZIPtFIL1WoyCouj1IMucFh5BmGCWIRAm+TVHgOw+hlUCFiFpc+AVn2sdJNRBBVdbm/h1esmo/icEfmmN8i4GXiIEBAkxFnQR/i12XAUagNK9aYGTUYxs6Xd8qrCBDyzKgaxuAu0np16wUjHikbxDS75QL9qs5mxOUB0Szeog1ZgpxyUG+l4dgidiS43jug+U3APKEA79aADpgf9eVkcAZVqUrebjOI4lvygLezXPkOwom8Qi7WAW15lm4GHpsfmWflApWpSrakoeoCAOukGbcPMw1O/BgmBfmKXfKB0VWiryY4PY1EPNFLzX85oseGgLAZAbr2kOM5sf4EVAgUY1knQMXl1wQw8ND02e/CBVtMpj8kovsOSD1Sjp3XGBNwf3XkKqp1vAbeSjJ7dCGDRAXLToicMwJqBS6aj2C0z5+OZt7QC6qMeVKRhHYgfTor1BfP3PCtrQe6DzVdGVoxOhL/wnorcM/5BpARcRQXLik+AzZHSm7phHh3P3vOOpRdl3t97US9TQ2Vh37qDjx+qvAQOv31hzr9cGOespocP7n+7s+Ve36ctj9bkS1dXXf1lok03XNQt3buguty5JNqxdPm50cvhqRsHZyo5O9/+mnO3Z9FNJekfZraAo8nucMZ8pLErWRHdqnNlwy5Hgau4LX7wGhxdNt22vJS61BaDsDkqASfgBJyAE3ACTsAJOAEn4P89/CdQoXiCob1tZgAAAABJRU5ErkJggg==) no-repeat 0 0;
+  padding-left: 11px;
 }
-#nav li a { display: block; width: 76px; text-align: center; }
-#search { float: right; color: #fbfaf7; }
+#nav li a {
+  display: block;
+  width: 76px;                   /* 11 + 76 + 11 = 98px, the tab width the wireframe had */
+  text-align: center;
+  /* images/tab-right.png: the right door, wide enough for any label */
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAABQEAYAAACbrEEpAAAEFElEQVR42u3dX2iVdRzH8c/Tjunmn9yYiygaiVqwixlUuu3CmwgpVhd1EdsRs9xqYThyG0UU6BwrRuHITVc5jRj5nG3exOxILSqXBBEkhHkxSlMxztmOJ7cdcDtnvy7O1o0Xo3y+HBzv1/Vz8bt68/z+PY93xO+/r3NVvxMALMDr0X4N3ij3CrwrXtnImvFLyb3xxsGrTWd3TrdG4uduen740JkTQwWOwABYUDqWeXOmThotu7j6fI809XvqpYk9UvGhwlhJSd+msYZrJbHYjsKWlvr6traZU95s0+zJ2bsJDID/LvFpcm28WvL3nazu7ZC8djV7hy+sn9yV0sTkhlIvc2K2MLOOwAD4/9J16SXTv0if7I7MHvhTWhZeWlHQ0LfZS/+V2ZXeSGAA3LrE5WRN/Kh07JvBXw8OSCFVuVq3ItfDArAYFOkuFb8mLa/Ir1nxqhRylQoTGABBWnvs/u8fjEkhV8kbDIBghT7Muyc0TWAAWHhFUXVJIVWp1q3M9WgALCbuN1W47uwbDGswAILlq1tdTJEAWIi4atclhVyVCAyAQLntekbdvMEAsHBQA+qSvKnyVOZ6hJO8AIIzkvfzsuEUUyQABtzrLqoOpkgALPiKZhd5K3mDARCwDpWqM3vZkXMwAALlvnVvOXaRAJjw564KuEquCgAIWK8e5RwMABNuqzpd19wajAgMgCC97Z7UFnaRAFjw9ZTjsiMAC65Wn2fXYPgmL4CgRdz2+V2kMLtIAAK1Ry9kF3mZIgEImIsoyhQJgI2Imt0+dpEAWGh38yd5uYsEIFjOV9S9y18FAFio00auCgCwEXHv81cBACbcO4rOfa6Bf1MDCJivJ7JvMGxTAwjaNn3GQTsAJlzE1fDBKQA2fIXnT/KyBgMgWI3//lWAKRKAYDnfNapbCn394w+PffnIQK7HA+A24PVovwZvlHsF3hWvbGTN+KXk3njj4NWmszunWyPxczc9Pzx+JjXUzK9jASwsfTnTNBOWRhMXR88/LU39lHpuIiwVRwvvLNnSt2ls67Xp2Hc7Clta6uvb2mZOeW5OrgcO4PaTeDGZiDvpeHjo+d5SyXtPLfr4wvrJx1N/TJzeUEpgANyydHX675kvpI92+89+0CDlty/dln+0bzOBARCYxMvJ62Mh6ci6fv/AG1Io1wMCsHgU9axeVZyWln9VcHzlvdIduR4QgMVn3QOlDz90msAAMBAqymtdcpjAADBEYACYITAAzBAYAGYIDAAzBAaAGQIDwAyBAWCGwAAwQ2AAmCEwAMwQGABmCAwAMwQGgBkCA8AMgQFghsAAMENgAJghMADMEBgAZggMADMEBoAZAgPADIEBYIbAADBDYACYITAAzBAYAGYIDAAzBAaAGQIDwAyBAWDmH5ZZpVVcju9yAAAAAElFTkSuQmCC) no-repeat 100% 0;
+  border: 0;
+  padding: 6px 11px 5px 0;
+  font: bold 12px/18px "Trebuchet MS", Verdana, sans-serif;
+  color: #333;
+  text-decoration: none;
+}
+#nav li a:hover { color: #0063dc; }
+/* the current tab: white doors, 1px taller so it covers the strip's bottom rule
+   and bleeds into the page */
+#nav #current { background-position: 0 -40px; }
+#nav #current a { background-position: 100% -40px; padding-bottom: 6px; color: #000; }
+#search { float: right; margin-top: 1px; color: #333; }
 #search label { font-size: 11px; font-weight: bold; margin-right: 4px; }
-#search .wf-input { width: 140px; font: 12px Verdana, Arial, sans-serif; }
+/* the Go button: dark, with a 1px light/dark border faking the bevel */
+#search input {
+  font: bold 11px Verdana, Arial, sans-serif;
+  color: #fff;
+  background: #555;
+  border: 1px solid;
+  border-color: #999 #222 #222 #999;
+  padding: 3px 6px;
+  vertical-align: middle;
+}
+/* the field: Windows XP's blue-grey 1px box, big 16px text like Flickr's search */
+#search .wf-input {
+  width: 140px;
+  font: 16px "Lucida Grande", Verdana, Arial, sans-serif;
+  color: #333;
+  background: #fff;
+  border: 1px solid #7f9db9;
+  padding: 0 3px;
+}
 
 /* ---- the two floated columns: 640 + 20 gutter + 300 = 960 ---- */
 #content {
@@ -68,8 +120,27 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* hero */
-#hero { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #b9b7b1; }
+#hero { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid #ccc; }
 #hero-img { float: right; width: 240px; height: 160px; margin: 0 0 10px 20px; }
+#hero p { font-size: 13px; }
+/* call-to-action box: pale orange, brown 1px edge; overflow:hidden keeps it beside the float */
+#hero .cta {
+  overflow: hidden;
+  background: #ffcc66;
+  border: 1px solid #996600;
+  padding: 12px;
+  margin-top: 15px;
+}
+/* the button: images/btn-gloss.png (1x44, lighter top half over a darker bottom half) */
+#hero .wf-btn {
+  background: #0052b8 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAsEAIAAAB71Zl1AAAAeUlEQVQY02Owt+/pef2aiYGBgYGBAY36tfS3xb9nMN6/4H9z/n9i+rfy/zmGKuwafi/7bfnvKdP/lf/P/cehBEr99P/F9jeO6T9uwxgYGJKT79zBkPs74fc1JgaG/wl/+3HZAFWCXW7/TzkE7x82lf8S/uA2+sBPOQCmEzqNgQxVVAAAAABJRU5ErkJggg==) repeat-x 0 0;
+  border: 1px solid;
+  border-color: #6aa6f0 #003a8c #003a8c #6aa6f0;
+  color: #fff;
+  font: bold 20px/30px "Trebuchet MS", Verdana, sans-serif;
+  padding: 6px 18px;
+}
+#hero .wf-btn:hover { color: #fff; background-color: #0052b8; }
 
 /* three items, floated side by side */
 .item {
@@ -81,23 +152,32 @@ ul { list-style: none; margin: 0; padding: 0; }
 .last { margin-right: 0; }       /* no :last-child in IE6 */
 .item .wf-img { height: 120px; margin-bottom: 10px; }
 
-/* sidebar */
-#sidebar .module { padding: 15px 20px; }
-.blather li { margin-bottom: 10px; }
-.blather .date { display: block; font-size: 11px; color: #5d5d63; }
+/* sidebar: a white 1px #ccc panel on the faux column */
+#sidebar .module {
+  padding: 15px 20px;
+  margin: 20px 0 15px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+#sidebar h3 { padding-bottom: 4px; border-bottom: 1px solid #dfe3e3; }
+/* images/check.gif: the green tick bullet */
+.blather li { margin-bottom: 10px; padding-left: 16px; background: url(data:image/gif;base64,R0lGODlhCgAKAPMAAAAAAE6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHgAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAAAKAAoAAAQnEMgpx6E0KSyN2hjxFdYgCR8CHJ+JfAIwfErxEdNMG5iecLKDaRIBADs=) no-repeat 0 4px; }
+.blather .date { display: block; font-size: 11px; color: #666; }
 #mpu { width: 300px; height: 250px; line-height: 250px; }
 .tag { margin-bottom: 10px; }
 
 /* ---- footer: clear both floats ---- */
 #footer {
   clear: both;
-  background: #dcd9d1;
-  border-top: 1px solid #b9b7b1;
+  background: #fff;
+  border-top: 1px solid #ccc;
   padding: 15px;
   text-align: center;
 }
 #footer .wf-label { float: left; }
-.w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; margin: 8px 2px 0; border: 1px solid #5d5d63; background: #fbfaf7; }
+#footer .wf-small { font-size: 10px; color: #666; }
+/* 80x15 "valid" buttons, the antipixel kind */
+.w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; margin: 8px 2px 0; border: 1px solid #666; background: #f0f0f0; color: #333; }
 </style>
 </head>
 <body>
@@ -112,7 +192,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   <div id="nav" class="wf-nav clearfix">
     <span class="wf-label">nav</span>
     <ul>
-      <li><a href="#">Snorf</a></li>
+      <li id="current"><a href="#">Snorf</a></li>
       <li><a href="#">Plinth</a></li>
       <li><a href="#">Wobbet</a></li>
       <li><a href="#">Garnicle</a></li>
@@ -133,7 +213,7 @@ ul { list-style: none; margin: 0; padding: 0; }
       <div id="hero-img" class="wf-img"></div>
       <h2>Frabjous vintle for the modern plorp</h2>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
-      <p><a href="#" class="wf-btn">Snorkle now</a></p>
+      <p class="cta"><a href="#" class="wf-btn">Snorkle now</a></p>
     </div>
 
     <div class="items clearfix">
@@ -170,7 +250,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
   <div id="footer">
     <span class="wf-label">footer</span>
-    <p class="wf-small">&copy; Quillobar Plc &middot; Flibber &middot; Gribble &middot; Wump</p>
+    <p class="wf-small">&copy; Quillobar Plc | Flibber | Gribble | Wump</p>
     <span class="w3c">W3C XHTML 1.0</span>
     <span class="w3c">W3C CSS</span>
   </div>

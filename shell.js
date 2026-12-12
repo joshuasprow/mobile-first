@@ -648,7 +648,8 @@ els.view.addEventListener("load", () => {
     const win = els.view.contentWindow;
     win.addEventListener("keydown", onKey);
     const focus = win.document.querySelector("[data-focus]");
-    if (focus && state.w >= 700) win.scrollTo(0, focus.getBoundingClientRect().top + win.scrollY - 12);
+    const margin = focus ? parseFloat(win.getComputedStyle(focus).scrollMarginTop) || 0 : 0;
+    if (focus && state.w >= 700) win.scrollTo(0, focus.getBoundingClientRect().top + win.scrollY - 12 - margin);
   } catch {}
 });
 

@@ -18,10 +18,9 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 
 #header { padding: 10px 0; overflow: hidden; }
 #header .wf-label { display: block; margin-bottom: 6px; width: 4.5em; }
-.wf-logo { font-size: 18px; }
 
 /* the skip link: menu lives at the bottom of the source, this jumps to it */
-#menu-link { float: right; display: block; padding: 10px 14px; margin-top: -4px; background: #e9e7e1; border: 1px solid #b9b7b1; text-decoration: none; font-weight: bold; }
+#menu-link { float: right; display: block; padding: 10px 14px; margin-top: -4px; text-decoration: none; font-weight: bold; }
 
 #search { clear: both; padding-top: 10px; }
 #search label { display: block; font-weight: bold; margin-bottom: 4px; }
@@ -40,7 +39,7 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 .item img { display: block; width: 100%; margin-bottom: 8px; }
 
 #sidebar ul { list-style: none; margin: 0 0 14px; padding: 0; }
-#sidebar li { padding: 8px 0; border-bottom: 1px dotted #b9b7b1; }
+#sidebar li { padding: 8px 0; border-bottom: 1px solid #e5e5e5; }
 #sidebar li a { display: block; } /* whole row is tappable */
 #ad { width: 300px; max-width: 100%; height: 250px; line-height: 250px; }
 
@@ -52,6 +51,219 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 #top-link { display: block; margin-top: 8px; padding: 8px 0; }
 
 #footer { clear: both; padding: 14px 0 20px; }
+
+/* ==========================================================
+   Skin: the Bootstrap 1.4 look (Twitter, late 2011).
+   Every effect is CSS3 with -webkit-/-moz- prefixes over a
+   solid colour; IE got a DXImageTransform filter. No images,
+   no custom properties, no flexbox.
+   ========================================================== */
+
+/* Open Sans was new on Google Web Fonts in 2011 and went into
+   headings everywhere. Self-hosted here as latin woff2 (a 2014
+   format) because the demo loads nothing from a CDN; in 2011 it
+   was a <link> to fonts.googleapis.com serving woff. */
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/open-sans-700-latin.woff2") format("woff2");
+}
+
+body {
+  background-color: #fff;
+  color: #404040;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 18px;
+}
+h1, h2, h3 { font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; color: #404040; }
+h1 { font-size: 30px; line-height: 36px; letter-spacing: -1px; }
+h2 { font-size: 18px; line-height: 24px; }
+p { color: #404040; }
+a { color: #0069d6; text-decoration: none; }
+a:hover { color: #00438a; text-decoration: underline; }
+.wf-small { color: #6e6e6e; } /* Bootstrap's #bfbfbf small print is 1.8:1; darkened to pass 4.5:1 */
+
+/* the topbar, small screens: the header itself is the dark bar.
+   A 10px box-shadow spread paints it into #page's side gutters,
+   so the bar runs edge to edge without touching the layout. */
+#header {
+  background-color: #222;
+  -webkit-box-shadow: 0 0 0 10px #222;
+  -moz-box-shadow: 0 0 0 10px #222;
+  box-shadow: 0 0 0 10px #222;
+  margin-bottom: 30px; /* daylight between the bar and the hero */
+}
+.wf-logo {
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 200; /* Helvetica Neue Light: Bootstrap's .brand */
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+.wf-logo:hover { color: #fff; text-decoration: none; }
+
+/* "Menu ↓": a dark topbar button */
+#menu-link {
+  color: #fff;
+  background-color: #333;
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#444), to(#222));
+  background-image: -webkit-linear-gradient(#444, #222);
+  background-image: -moz-linear-gradient(#444, #222);
+  background-image: linear-gradient(#444, #222);
+  border: 1px solid #111;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 rgba(255, 255, 255, 0.075);
+  -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 1px 0 rgba(255, 255, 255, 0.075);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+#menu-link:hover { color: #fff; background-color: #222; background-image: none; text-decoration: none; }
+
+/* the topbar search: translucent dark field that turns white on focus */
+#search label { color: #bfbfbf; font-weight: normal; }
+#search .wf-input {
+  background-color: #444;
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  border: 1px solid #111;
+  -webkit-border-radius: 4px 0 0 4px;
+  -moz-border-radius: 4px 0 0 4px;
+  border-radius: 4px 0 0 4px;
+  -webkit-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.25);
+  -moz-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.25);
+  -webkit-transition: none;
+  -moz-transition: none;
+  transition: none;
+}
+#search .wf-input:focus {
+  outline: 0;
+  background-color: #fff;
+  color: #404040;
+  text-shadow: 0 1px 0 #fff;
+  -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
+  -moz-box-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.15);
+}
+#search .wf-btn {
+  -webkit-border-radius: 0 4px 4px 0;
+  -moz-border-radius: 0 4px 4px 0;
+  border-radius: 0 4px 4px 0;
+  border-color: #111;
+}
+
+/* form fields outside the topbar: inset shadow, blue glow on focus */
+.wf-input {
+  color: #404040;
+  border: 1px solid #ccc;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  border-radius: 3px;
+  -webkit-box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  -webkit-transition: border linear 0.2s, box-shadow linear 0.2s;
+  -moz-transition: border linear 0.2s, box-shadow linear 0.2s;
+  transition: border linear 0.2s, box-shadow linear 0.2s;
+}
+.wf-input:focus {
+  outline: 0;
+  border-color: rgba(82, 168, 236, 0.8);
+  -webkit-box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 8px rgba(82, 168, 236, 0.6);
+  -moz-box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 8px rgba(82, 168, 236, 0.6);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 8px rgba(82, 168, 236, 0.6);
+}
+
+/* .btn: white-to-#e6e6e6 gloss, 4px corners, letterpress text.
+   The stacked bottom-nav links wear it too on small screens. */
+.wf-btn, #nav ul a {
+  cursor: pointer;
+  color: #333;
+  font-weight: normal;
+  background-color: #e6e6e6;
+  background-repeat: no-repeat;
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#fff), color-stop(25%, #fff), to(#e6e6e6));
+  background-image: -webkit-linear-gradient(#fff, #fff 25%, #e6e6e6);
+  background-image: -moz-linear-gradient(#fff, #fff 25%, #e6e6e6);
+  background-image: linear-gradient(#fff, #fff 25%, #e6e6e6);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#e6e6e6', GradientType=0);
+  border: 1px solid #ccc;
+  border-bottom-color: #bbb;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+  -moz-box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+  -webkit-transition: 0.1s linear all;
+  -moz-transition: 0.1s linear all;
+  transition: 0.1s linear all;
+}
+/* hover slides the no-repeat gradient up 15px, Bootstrap's trick */
+.wf-btn:hover, #nav ul a:hover { color: #333; background-position: 0 -15px; text-decoration: none; }
+.wf-btn:focus, #nav ul a:focus { outline: 1px dotted #666; }
+.wf-btn:active, #nav ul a:active {
+  -webkit-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.05);
+  -moz-box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* regions lose the wireframe outline; hero, sidebar and nav get wells */
+.wf-box { border: 0; background: none; }
+
+/* .hero-unit: #f5f5f5, 6px corners */
+#hero {
+  padding: 20px;
+  background-color: #f5f5f5;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  border-radius: 6px;
+}
+#hero p { font-size: 18px; line-height: 27px; font-weight: 200; }
+/* .btn.primary.large. Bootstrap's gradient starts at #049cdb, where
+   white text is 3.1:1; it starts at #0478d0 here so the label clears 4.5:1. */
+#hero .wf-btn {
+  color: #fff;
+  font-size: 15px;
+  line-height: normal;
+  background-color: #0064cd;
+  background-image: -webkit-gradient(linear, 0 0, 0 100%, from(#0478d0), to(#0064cd));
+  background-image: -webkit-linear-gradient(#0478d0, #0064cd);
+  background-image: -moz-linear-gradient(#0478d0, #0064cd);
+  background-image: linear-gradient(#0478d0, #0064cd);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0478d0', endColorstr='#0064cd', GradientType=0);
+  border-color: #0064cd #0064cd #003f81;
+  border-color: rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.1) rgba(0, 0, 0, 0.25);
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  border-radius: 6px;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+#hero .wf-btn:hover { color: #fff; }
+
+/* .well */
+#sidebar, #nav {
+  background-color: #f5f5f5;
+  border: 1px solid #eee;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+  -moz-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+#nav ul a { color: #404040; }
+
+/* footer: hairline rule, small grey print */
+#footer { border-top: 1px solid #eee; }
 
 /* ---------- 600px and up: additive ---------- */
 @media (min-width: 600px) {
@@ -81,6 +293,49 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
   .item { float: left; width: 48%; margin-right: 4%; }
   .item:nth-child(2n+1) { margin-right: 4%; clear: left; } /* odd ones start a new row */
   .item:nth-child(2n+2) { margin-right: 0; }
+
+  /* skin: the topbar. #header and #nav are separate boxes 10px apart
+     (layout is frozen), so one full-width bar is painted on <body>:
+     header 82px + gap 10px + nav 46px = 138px, then a 1px dark edge
+     and a 3px soft drop shadow (Bootstrap's 0 1px 3px), as hard
+     colour stops. No-keyword gradients parse in 2011 and today. */
+  body {
+    background-color: #fff;
+    background-image: -webkit-linear-gradient(#333, #222 138px, #111 138px, #111 139px, #cfcfcf 139px, #fff 142px);
+    background-image: -moz-linear-gradient(#333, #222 138px, #111 138px, #111 139px, #cfcfcf 139px, #fff 142px);
+    background-image: linear-gradient(#333, #222 138px, #111 138px, #111 139px, #cfcfcf 139px, #fff 142px);
+  }
+  #header {
+    background: none;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+  }
+
+  /* nav sits in the bar: light-grey text, white on hover, first link "active" */
+  #nav {
+    background: none;
+    border: 0;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+  }
+  #nav ul a {
+    color: #bfbfbf;
+    background: none;
+    filter: none;
+    border: 0;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+  }
+  #nav ul a:hover { color: #fff; background-color: #333; background-color: rgba(255, 255, 255, 0.05); }
+  #nav ul a:focus { outline: 1px dotted #bfbfbf; }
+  #nav li:first-child a { color: #fff; background-color: #222; background-color: rgba(0, 0, 0, 0.5); }
+
+  #hero { padding: 40px; }
+  #hero h1 { font-size: 40px; line-height: 44px; }
 }
 
 /* ---------- 900px and up: additive ---------- */

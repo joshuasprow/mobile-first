@@ -113,8 +113,8 @@ p { max-width: 60ch; }                           /* readable line length, any wi
 .item p { margin: 0; }
 
 .news { margin: 0 0 var(--space-s); padding: 0; list-style: none; }
-.news li { padding-block: var(--space-2xs); border-block-end: 1px dotted var(--wf-line); }
-.news .date { display: block; font-size: var(--step--1); color: var(--wf-ink-2); }
+.news li { padding-block: var(--space-2xs); border-block-end: 1px solid #e5e7eb; }  /* gray-200 divider */
+.news .date { display: block; font-size: var(--step--1); color: #6b7280; }             /* gray-500 */
 .wf-ad {
   inline-size: min(100%, 300px);  /* a 300×250 slot that shrinks if it must */
   aspect-ratio: 300 / 250;
@@ -124,6 +124,110 @@ p { max-width: 60ch; }                           /* readable line length, any wi
 
 .footer { margin-block-end: var(--space-l); }
 .footer p { margin: 0; }
+
+/* ==== 2020 paint: Tailwind v2 coolGray + indigo. All CSS, no images, no oklch, no :has(). ====
+   Light theme only: a dark theme would need a prefers-color-scheme media query,
+   and this page has none to keep (its query list is frozen at "none"). */
+body {
+  background: #f9fafb;                       /* gray-50 page */
+  color: #374151;                            /* gray-700 body text */
+  /* the 2020 system font stack (css-tricks); no web font to download */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { color: #111827; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-weight: 800; letter-spacing: -0.025em; }
+p { color: #374151; }
+::selection { background: #c7d2fe; color: #111827; }  /* indigo-200 */
+
+/* links: indigo, no underline until hover (visited left unstyled, as most sites did) */
+a { color: #4f46e5; text-decoration: none; transition: color .15s; }
+a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* regions become white cards: 1px gray-200 border, 12px radius, Tailwind's shadow */
+.wf-box {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06);  /* shadow */
+}
+/* the hero gets the one allowed gradient: indigo-50 to violet-50 */
+.wrap > section.region { background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%); border-color: #e0e7ff; }
+
+/* product cards: 8px radius, lift on hover (shadow-lg) */
+.item { border-radius: 8px; transition: box-shadow .15s, transform .15s; }
+.item:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -2px rgba(0, 0, 0, .05); transform: translateY(-2px); }
+
+/* logo: a wordmark with a rounded indigo mark, not a boxed word */
+.wf-logo {
+  border: 0;
+  padding: 4px 0;
+  color: #111827;
+  font-size: 1.25em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: none;
+}
+.wf-logo::before {
+  content: "";
+  display: inline-block;
+  width: .9em; height: .9em;
+  margin-right: .4em;
+  vertical-align: -.1em;
+  border-radius: 6px;
+  background: #4f46e5;
+}
+.wf-logo:hover { color: #111827; text-decoration: none; }
+
+/* nav: pill tabs, the current one indigo-50 with indigo-700 text */
+.wf-nav a {
+  background: transparent;
+  border: 0;
+  border-radius: 9999px;
+  padding: 6px 12px;
+  color: #4b5563;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: background-color .15s, color .15s;
+}
+.wf-nav a:hover { background: #f3f4f6; color: #111827; text-decoration: none; }
+.wf-nav li:first-child a { background: #eef2ff; color: #4338ca; }
+
+/* buttons: solid indigo-600, white 600-weight text, 8px radius, shadow-sm */
+.wf-btn {
+  background: #4f46e5;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+  cursor: pointer;
+  transition: background-color .15s;
+}
+.wf-btn:hover { background: #4338ca; color: #fff; text-decoration: none; }
+.wf-btn:focus { outline: none; box-shadow: 0 0 0 3px rgba(99, 102, 241, .5); }
+/* the search button is the secondary style: white with a gray border */
+.search .wf-btn { background: #fff; color: #374151; border: 1px solid #d1d5db; padding: 8px 16px; }
+.search .wf-btn:hover { background: #f9fafb; }
+
+/* inputs: gray-300 border, 6px radius, indigo focus ring instead of an outline */
+.search label { color: #374151; font-weight: 500; }
+.wf-input {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 .75em;
+  font: inherit;
+  color: #111827;
+  background: #fff;
+}
+.wf-input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99, 102, 241, .5); }
+
+/* footer: the dark gray-900 band with small gray-400 text */
+.footer { background: #111827; border-color: #111827; }
+.wf-small { font-size: .875rem; color: #9ca3af; }
 </style>
 </head>
 <body>

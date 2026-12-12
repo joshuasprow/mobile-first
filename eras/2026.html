@@ -14,7 +14,29 @@
   can do and what the PERSON prefers: pointer, hover, colour scheme, motion.
 */
 :root {
-  color-scheme: light dark;   /* scrollbars and form controls follow the scheme too */
+  color-scheme: light dark;   /* scrollbars, form controls AND every light-dark() below follow the scheme */
+
+  /* the palette: each token carries its light and its dark value, so there is no dark-mode override block */
+  --bg: light-dark(#FAF8F5, #141317);            /* warm off-white / warm near-black, never #fff or #000 */
+  --surface: light-dark(#FFFFFF, #1F1E24);       /* cards */
+  --text: light-dark(#1C1B1F, #ECE9E4);
+  --muted: light-dark(#6B6870, #A6A2AB);
+  --line: light-dark(#E5E1DB, #36343C);
+  --accent: light-dark(oklch(50% 0.1 195), oklch(80% 0.09 195));   /* teal, one bold accent */
+  --accent-hover: oklch(from var(--accent) calc(l * .85) c h);     /* relative colour: 15% darker, same hue */
+  --on-accent: light-dark(#FFFFFF, #141317);
+  --header: light-dark(rgb(250 248 245 / .72), rgb(20 19 23 / .72));
+  --shadow: 0 1px 2px light-dark(rgb(28 27 31 / .05), rgb(0 0 0 / .3)),
+            0 8px 24px -12px light-dark(rgb(28 27 31 / .14), rgb(0 0 0 / .55));
+  --shadow-lift: 0 2px 4px light-dark(rgb(28 27 31 / .05), rgb(0 0 0 / .3)),
+                 0 16px 32px -12px light-dark(rgb(28 27 31 / .2), rgb(0 0 0 / .6));
+
+  /* the wireframe annotations (.wf-img, .wf-ad, .wf-label) keep wire.css's paint;
+     these were the old prefers-color-scheme swap, now light-dark() tokens */
+  --wf-ink-2: light-dark(#5d5d63, #a9a7a1);
+  --wf-line: light-dark(#b9b7b1, #5a5960);
+  --wf-fill: light-dark(#e9e7e1, #26262b);
+  --wf-fill-2: light-dark(#dcd9d1, #34343b);
 }
 
 /*
@@ -47,7 +69,7 @@ h1 { font-size: var(--step-4); max-inline-size: 18ch; }
 h2 { font-size: var(--step-2); }
 .wf-label { display: table; margin-block-end: 0.5rem; }
 
-:focus-visible { outline: 2px solid var(--wf-red); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---- the page shell: a container, not a width ---- */
 body > .page {
@@ -76,7 +98,7 @@ body > .page {
   inline-size: 0.6em;
   block-size: 0.6em;
   border-radius: 50%;
-  background: var(--wf-red);
+  background: var(--accent);
   animation: pulse 1.6s ease-in-out infinite;
 }
 @keyframes pulse { 50% { opacity: 0.2; } }
@@ -86,17 +108,19 @@ body > .page {
   align-items: center;
   gap: 0.5rem;
   margin: 0; padding: 0; list-style: none;
-  font-family: "Courier New", Courier, monospace;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: var(--step--1);
 }
 .caps-head { flex: 0 0 auto; }
 .caps-list li:not(.caps-head) {
-  border: 1px solid var(--wf-line);
-  background: var(--wf-fill);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
   padding-block: 0.15rem;
   padding-inline: 0.5rem;
 }
-.caps-list li:not(.caps-head)::after { font-weight: bold; color: var(--wf-red); }
+.caps-list li:not(.caps-head)::after { font-weight: bold; color: var(--accent); }
 /* defaults if the browser answers none of the questions below */
 .cap-pointer::after { content: "?"; }
 .cap-hover::after   { content: "?"; }
@@ -121,18 +145,19 @@ body > .page {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
   flex: 0 1 24rem;
   padding: 0.25rem;
-  border: 1px dashed transparent;
+  border: 1px solid transparent;
+  border-radius: 16px;
 }
 .search label { font-size: var(--step--1); }
-.search .wf-input { flex: 1 1 8rem; min-inline-size: 0; block-size: 2.25em; color: var(--wf-ink); font: inherit; padding-inline: 0.4em; }
+.search .wf-input { flex: 1 1 8rem; min-inline-size: 0; block-size: 2.25em; color: var(--text); font: inherit; padding-inline: 0.75em; }
 
 /* :has() — the FORM reacts to its input: outlined while typing, Go lights up once there's a query */
-.search:has(.wf-input:focus-visible) { border-color: var(--wf-red); }
-.search:has(.wf-input:focus-visible) label { color: var(--wf-red); }
-.search:has(.wf-input:not(:placeholder-shown)) .wf-btn { background: var(--wf-red); color: #fff; }
+.search:has(.wf-input:focus-visible) { border-color: var(--accent); }
+.search:has(.wf-input:focus-visible) label { color: var(--accent); }
+.search:has(.wf-input:not(:placeholder-shown)) .wf-btn { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 
 /* a whole card rings when the link inside it has keyboard focus */
-.card:has(a:focus-visible) { border-style: solid; border-color: var(--wf-red); }
+.card:has(a:focus-visible) { border-style: solid; border-color: var(--accent); }
 
 .hero .wf-btn { margin-block-start: 0.25rem; }
 
@@ -186,8 +211,8 @@ body > .page {
 
 /* sidebar bits */
 .news { margin-block: 0 var(--space-s); margin-inline: 0; padding: 0; list-style: none; }
-.news li { padding-block: 0.4rem; border-block-end: 1px dotted var(--wf-line); }
-.news .date { display: block; font-size: var(--step--1); color: var(--wf-ink-2); }
+.news li { padding-block: 0.4rem; border-block-end: 1px solid var(--line); }
+.news .date { display: block; font-size: var(--step--1); color: var(--muted); }
 .sidebar > h2 { margin-block-start: var(--space-m); }
 .featured-tag { margin-block-end: 0.5rem; font-weight: bold; }
 .wf-ad {
@@ -198,6 +223,128 @@ body > .page {
 }
 
 .wf-nav a, .wf-btn { transition: background-color 0.15s ease, color 0.15s ease; }
+
+/* =====================================================================
+   2026 paint: warm editorial. Every colour is a light-dark() token from :root,
+   every effect is CSS (no images): oklch, color-mix, relative colour, backdrop-filter.
+   ===================================================================== */
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  accent-color: var(--accent);           /* native checkboxes, radios, ranges pick up the teal */
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { color: var(--text); font-weight: 750; letter-spacing: -0.02em; line-height: 1.1; }
+h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; }
+p { color: var(--muted); }
+::selection { background: color-mix(in oklch, var(--accent) 30%, transparent); color: var(--text); }
+
+/* links stay underlined: accent underline, set off .2em, thicker on hover (see hover: hover) */
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
+}
+.news a { color: var(--text); }
+.card .more { font-weight: 600; }
+
+/* regions: quiet outlines on the warm page */
+.wf-box { background: transparent; border: 1px solid var(--line); border-radius: 24px; }
+
+/* frosted sticky header: the one floating layer that gets glass */
+.page > header.region {
+  position: sticky;
+  inset-block-start: max(0.5rem, env(safe-area-inset-top));
+  z-index: 10;
+  background: var(--header);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.caps { border-radius: 20px; }
+
+/* hero: a white panel with at most a subtle oklch tint toward the accent */
+.hero {
+  background: linear-gradient(in oklch 160deg, color-mix(in oklch, var(--accent) 10%, var(--surface)), var(--surface) 65%);
+  box-shadow: var(--shadow);
+}
+.hero p { color: var(--text); font-size: 1.125em; }
+
+/* cards: white/raised, 20px radius, layered low-opacity shadow */
+.card { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); }
+
+/* logo: a heavy wordmark with an accent full stop */
+.wf-logo {
+  border: 0;
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 1.375em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: none;
+  text-decoration: none;
+}
+.wf-logo::after {
+  content: "";
+  display: inline-block;
+  inline-size: 0.28em;
+  block-size: 0.28em;
+  margin-inline-start: 0.08em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* nav: plain text links, a soft accent pill behind the current page */
+.wf-nav a {
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.4em 0.9em;
+  color: var(--text);
+  font-size: 0.9375em;
+  font-weight: 550;
+  text-decoration: none;
+}
+.wf-nav li:first-child a { background: color-mix(in oklch, var(--accent) 14%, transparent); }
+
+/* buttons: accent-filled pills, never under 44px tall */
+.wf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: 1.4em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Go waits as an outlined pill; :has() above fills it once there is a query */
+.search .wf-btn { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+.wf-input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-block-size: 44px;
+}
+
+.featured-tag { color: var(--accent); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* footer: no panel, a top rule and quiet muted text */
+.footer { background: none; border-width: 1px 0 0; border-radius: 0; }
+.wf-small { font-size: 0.875rem; color: var(--muted); }
 
 /* =====================================================================
    The device questions. None of them is "how wide are you?"
@@ -233,9 +380,10 @@ body > .page {
 /* hover only where hovering exists; a phone never gets stuck in a hover state */
 @media (hover: hover) {
   .cap-hover::after { content: "yes"; }
-  .wf-nav a:hover { background: var(--wf-fill-2); text-decoration: underline; }
-  .wf-btn:hover { background: var(--wf-red); color: #fff; }
-  .card:hover { translate: 0 -3px; box-shadow: 0 6px 0 -2px var(--wf-fill-2); }
+  .wf-nav a:hover { background: color-mix(in oklch, var(--text) 8%, transparent); text-decoration: underline; text-decoration-color: var(--accent); }
+  .wf-btn:hover { background: var(--accent-hover); color: var(--on-accent); box-shadow: none; }
+  a:hover { color: var(--accent-hover); text-decoration-thickness: 2px; }
+  .card:hover { translate: 0 -3px; box-shadow: var(--shadow-lift); }
 }
 @media (hover: none) {
   .cap-hover::after { content: "no"; }
@@ -251,20 +399,9 @@ body > .page {
   .card:hover { translate: none; }
 }
 
-/* dark wireframe: swap the shared paint, the layout never notices */
+/* dark: the colours already switched through light-dark(); only the readout is left to set */
 @media (prefers-color-scheme: dark) {
   .cap-scheme::after { content: "dark"; }
-  :root {
-    --wf-paper: #17171a;
-    --wf-ink: #e8e6e1;
-    --wf-ink-2: #a9a7a1;
-    --wf-line: #5a5960;
-    --wf-fill: #26262b;
-    --wf-fill-2: #34343b;
-    --wf-red: #ff6a4d;
-  }
-  .wf-box { background: rgba(255, 255, 255, 0.03); }
-  .wf-input { background: var(--wf-fill); }
 }
 </style>
 </head>
