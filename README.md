@@ -11,10 +11,11 @@ An interactive walk through nine eras of building websites for small screens. It
 - **Share a view:** the address records the era and the width, e.g. [`#2011&w=375`](https://joshuasprow.github.io/mobile-first/#2011&w=375).
 - **Timeline milestones** link to their sources, and each era's notes end with a list of sources.
 - **Light or dark:** the page follows the system setting when it loads. The button at the top right switches until the next reload. The example page keeps its own period look either way.
+- **One more page:** 1998 has a secret. Click the kind of thing people clicked for no reason back then.
 
 ## Period styling
 
-Each example page is dressed like a typical site of its year, using only what that year's browsers support. Image and ad placeholders and the small region labels stay grey wireframe, as does everything around the frame.
+Each example page is dressed like a typical site of its year, using only what that year's browsers support. Everything around the frame stays grey wireframe. The small region tags are the designer's markup on the specimen: Redline text and outline on a paper chip, so they read on every era's page.
 
 | Era | Look | Period technique |
 |---|---|---|
@@ -27,6 +28,8 @@ Each example page is dressed like a typical site of its year, using only what th
 | 2020 | Tailwind 2: light indigo, pill nav, soft shadows | System font stack |
 | 2023 | Linear-style dark: gradient headline, frosted sticky header | `background-clip: text`, `backdrop-filter` |
 | Today | Warm editorial, light and dark, teal accent; one-row header with the menu in a popover | `light-dark()`, `oklch()`, popover with anchor positioning, `@starting-style`, header container query, scroll-driven header shadow |
+
+Images and ads are period stand-ins too. Up to 2008 a picture shows how that year's browser drew an image that hadn't loaded: Netscape 4's bevelled box, IE's red X, Safari's blue question mark on the m-dot site. From 2010 it shows what developers used while building: placehold.it size boxes, a placekitten-style cat in 2011, blurred colour placeholders (blur-up, BlurHash, ThumbHash), and today a pale tile with styled alt text. Ads move from a 1998 animated-banner look through text ad units and a missing-plug-in box to reserved slots marked "Advertisement" or "Sponsored". Every glyph, banner and brand is drawn new for this demo.
 
 The palettes and type come from period stylesheets and captures, among them [eToys (1998)](https://web.archive.org/web/19981205id_/http://www.etoys.com/), [CDnow (1998)](https://web.archive.org/web/19981203id_/http://www.cdnow.com/), [Flickr's CSS (2005)](https://web.archive.org/web/20051001020842id_/http://flickr.com/css/home.css), [Sliding Doors (A List Apart)](https://alistapart.com/article/slidingdoors/), [iUI](https://raw.githubusercontent.com/iui/iUI/master/web-app/iui/iui.css), [Marcotte's responsive example site](https://alistapart.github.io/code-samples/responsive-web-design/ex/ex-site-FINAL.html), [Bootstrap 1.4](https://web.archive.org/web/20111122041217id_/http://twitter.github.com/bootstrap/1.4.0/bootstrap.css), [Bootstrap 4.0's variables](https://raw.githubusercontent.com/twbs/bootstrap/v4.0.0/scss/_variables.scss), [Tailwind 2's colours](https://raw.githubusercontent.com/tailwindlabs/tailwindcss/v2.0.0/colors.js), [Linear (2023)](https://web.archive.org/web/20230610230521/https://linear.app/) and [web.dev on Baseline colour themes](https://web.dev/articles/baseline-in-action-color-theme). Where a period colour failed WCAG AA contrast, the page uses a darker or lighter shade of it.
 

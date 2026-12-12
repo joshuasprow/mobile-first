@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quillobar (2011: mobile first)</title>
-<link rel="stylesheet" href="wire.css">
+<link rel="stylesheet" href="wire.css?v=2">
 <style>
 /* ==========================================================
    Quillobar, 2011. Mobile first (Wroblewski / Rieger).
@@ -56,8 +56,9 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 /* ==========================================================
    Skin: the Bootstrap 1.4 look (Twitter, late 2011).
    Every effect is CSS3 with -webkit-/-moz- prefixes over a
-   solid colour; IE got a DXImageTransform filter. No images,
-   no custom properties, no flexbox.
+   solid colour; IE got a DXImageTransform filter. No images in
+   the chrome (the kittens and the ad are content), no custom
+   properties, no flexbox.
    ========================================================== */
 
 /* Open Sans was new on Google Web Fonts in 2011 and went into
@@ -266,6 +267,44 @@ a:hover { color: #00438a; text-decoration: underline; }
 /* footer: hairline rule, small grey print */
 #footer { border-top: 1px solid #eee; }
 
+/* image stand-ins: in 2011 these were <img src="http://placekitten.com/g/600/320">,
+   the grey kitten that came out that March. The demo loads nothing
+   remote, so each <img> is a transparent box of the requested size and
+   the stand-in is painted under it: flat grey, our own sitting cat
+   scaled to the box, and the size the developer asked for, which stays
+   11px however narrow the column gets. */
+.wf-img {
+  border-color: #ccc; /* the 1px border stays (layout is frozen), flat like the box */
+  background-color: #ccc;
+  background-repeat: no-repeat;
+  background-position: 50% 88%, 50% 36%;
+  -webkit-background-size: auto, auto 58%;
+  -moz-background-size: auto, auto 58%;
+  background-size: auto, auto 58%;
+}
+/* caption layer on top, cat under it; #4d4d4d on #ccc is 5.3:1 */
+#hero .wf-img { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16'%3E%3Ctext x='40' y='12' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-weight='bold' font-size='11' fill='%234d4d4d'%3E600%C3%97320%3C/text%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='110' viewBox='14 2 98 110'%3E%3Cpath fill='%23999' d='M29 24 Q26 12 27 4 Q34 8 41 16 Q47 14 53 16 Q60 8 67 5 Q68 13 66 24 Q70 32 66 40 Q63 45 60 47 Q76 54 83 72 Q93 80 92 96 Q91 108 80 108 L34 108 Q28 108 29 103 Q31 96 31 86 Q29 72 31 60 Q32 54 35 49 Q27 45 26 36 Q26 29 29 24 Z'/%3E%3Cpath fill='none' stroke='%23999' stroke-width='7' stroke-linecap='round' d='M82 104 Q102 106 106 90 Q110 74 100 70 Q94 68 94 74'/%3E%3Cg fill='none' stroke='%23999' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M30 37 L17 34 M30 40 L17 41 M63 37 L76 34 M63 40 L76 41'/%3E%3C/g%3E%3Cg fill='%23adadad'%3E%3Cpath d='M30 20 Q29 13 30 9 Q35 12 38 16 Z'/%3E%3Cpath d='M64 20 Q65 13 64 9 Q59 12 56 16 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ccc' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M47 108 Q47 98 45 90'/%3E%3C/g%3E%3Cg fill='%23ccc'%3E%3Cellipse cx='38.5' cy='31' rx='2.8' ry='3.6'/%3E%3Cellipse cx='54.5' cy='31' rx='2.8' ry='3.6'/%3E%3Cpath d='M44.6 37.5 L48.4 37.5 L46.5 39.8 Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.item .wf-img { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16'%3E%3Ctext x='40' y='12' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-weight='bold' font-size='11' fill='%234d4d4d'%3E400%C3%97260%3C/text%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='110' viewBox='14 2 98 110'%3E%3Cpath fill='%23999' d='M29 24 Q26 12 27 4 Q34 8 41 16 Q47 14 53 16 Q60 8 67 5 Q68 13 66 24 Q70 32 66 40 Q63 45 60 47 Q76 54 83 72 Q93 80 92 96 Q91 108 80 108 L34 108 Q28 108 29 103 Q31 96 31 86 Q29 72 31 60 Q32 54 35 49 Q27 45 26 36 Q26 29 29 24 Z'/%3E%3Cpath fill='none' stroke='%23999' stroke-width='7' stroke-linecap='round' d='M82 104 Q102 106 106 90 Q110 74 100 70 Q94 68 94 74'/%3E%3Cg fill='none' stroke='%23999' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M30 37 L17 34 M30 40 L17 41 M63 37 L76 34 M63 40 L76 41'/%3E%3C/g%3E%3Cg fill='%23adadad'%3E%3Cpath d='M30 20 Q29 13 30 9 Q35 12 38 16 Z'/%3E%3Cpath d='M64 20 Q65 13 64 9 Q59 12 56 16 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ccc' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M47 108 Q47 98 45 90'/%3E%3C/g%3E%3Cg fill='%23ccc'%3E%3Cellipse cx='38.5' cy='31' rx='2.8' ry='3.6'/%3E%3Cellipse cx='54.5' cy='31' rx='2.8' ry='3.6'/%3E%3Cpath d='M44.6 37.5 L48.4 37.5 L46.5 39.8 Z'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* the 300×250: an image creative in a link, with the 10px caps
+   "Advertisement" line sitting in the gap above the slot. Below 900px
+   the slot narrows to the well; the creative keeps its 300px and is
+   cropped on the right, as an ad iframe would crop it. */
+#ad { position: relative; background: #0a3d6e; border: 0; }
+#ad:before {
+  content: "Advertisement";
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  font: 10px/10px "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6e6e6e; /* 4.8:1 on the #f5f5f5 well */
+}
+#ad a { display: block; height: 250px; overflow: hidden; }
+#ad img { display: block; max-width: none; }
+
 /* ---------- 600px and up: additive ---------- */
 @media (min-width: 600px) {
   #page { padding: 0 20px; }
@@ -386,7 +425,7 @@ a:hover { color: #00438a; text-decoration: underline; }
   <div id="main">
     <div id="hero" class="region wf-box">
       <span class="wf-label">hero</span>
-      <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='320'/%3E" width="600" height="320" alt="">
+      <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='320'/%3E" width="600" height="320" alt="Quillobar hero">
       <h1>Frabjous vintle for the modern plorp</h1>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <a class="wf-btn" href="#">Snorkle now</a>
@@ -396,17 +435,17 @@ a:hover { color: #00438a; text-decoration: underline; }
       <span class="wf-label">items</span>
       <div id="items">
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Vorpal tines">
           <h2>Vorpal tines</h2>
           <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
         </div>
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Glimmer sprocket">
           <h2>Glimmer sprocket</h2>
           <p>Spins at nine frobs per second without a single squonk.</p>
         </div>
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="">
+          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Dweeble kit">
           <h2>Dweeble kit</h2>
           <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
         </div>
@@ -422,7 +461,7 @@ a:hover { color: #00438a; text-decoration: underline; }
       <li><a href="#">New wimble depot in Ostrafax</a> <span class="wf-small">Feb 18</span></li>
       <li><a href="#">Ask a tinesmith: glorming 101</a> <span class="wf-small">Feb 2</span></li>
     </ul>
-    <div id="ad" class="wf-ad">ad 300×250</div>
+    <div id="ad" class="wf-ad"><a href="#"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='250' viewBox='0 0 300 250'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231c6fb5'/%3E%3Cstop offset='1' stop-color='%230a3d6e'/%3E%3C/linearGradient%3E%3CradialGradient id='g' cx='.68' cy='.62' r='.42'%3E%3Cstop offset='0' stop-color='%235fb4ec' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%235fb4ec' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd24d'/%3E%3Cstop offset='.5' stop-color='%23ffbe1a'/%3E%3Cstop offset='.51' stop-color='%23ffaa00'/%3E%3Cstop offset='1' stop-color='%23ff9500'/%3E%3C/linearGradient%3E%3ClinearGradient id='v' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232fa35a'/%3E%3Cstop offset='.45' stop-color='%237fe0a0'/%3E%3Cstop offset='1' stop-color='%2323824a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='300' height='250' fill='url(%23s)'/%3E%3Crect width='300' height='250' fill='url(%23g)'/%3E%3Cg fill='%23fff' fill-opacity='.07'%3E%3Cpath d='M188 136 L300 60 L300 110 Z'/%3E%3Cpath d='M188 136 L300 170 L300 220 Z'/%3E%3Cpath d='M188 136 L240 250 L190 250 Z'/%3E%3Cpath d='M188 136 L230 0 L270 0 Z'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.35'%3E%3Ccircle cx='150' cy='150' r='4'/%3E%3Ccircle cx='222' cy='70' r='3'/%3E%3Ccircle cx='226' cy='172' r='5'/%3E%3Ccircle cx='140' cy='168' r='2.5'/%3E%3Ccircle cx='212' cy='38' r='2'/%3E%3C/g%3E%3Cg transform='translate(-30 30) rotate(12 216 108)'%3E%3Crect x='208' y='34' width='16' height='12' rx='2' fill='%23e8402a'/%3E%3Cpath d='M210 46 L222 46 L224 62 Q240 72 240 92 L240 168 Q240 176 232 176 L200 176 Q192 176 192 168 L192 92 Q192 72 208 62 Z' fill='url(%23v)'/%3E%3Crect x='193' y='104' width='46' height='40' fill='%23fff'/%3E%3Ctext x='216' y='122' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='9' fill='%230a3d6e' text-anchor='middle'%3ESNOR%3C/text%3E%3Ctext x='216' y='135' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='9' fill='%230a3d6e' text-anchor='middle'%3EKELADE%3C/text%3E%3Cpath d='M200 78 Q204 70 210 68' stroke='%23fff' stroke-opacity='.7' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3Ctext x='18' y='56' font-family='Arial Black, Arial, Helvetica, sans-serif' font-weight='900' font-size='28' fill='%23fff' letter-spacing='-1'%3ESnorkelade!%3C/text%3E%3Ctext x='18' y='84' font-family='Helvetica Neue, Helvetica, Arial, sans-serif' font-weight='bold' font-size='15' fill='%23fff'%3EThe fizz that%3C/text%3E%3Ctext x='18' y='103' font-family='Helvetica Neue, Helvetica, Arial, sans-serif' font-weight='bold' font-size='15' fill='%23fff'%3Ewimbles back.%3C/text%3E%3Ctext x='18' y='132' font-family='Helvetica Neue, Helvetica, Arial, sans-serif' font-size='12' fill='%23fff'%3ENow in Plorpberry.%3C/text%3E%3Crect x='18' y='188' width='132' height='36' rx='18' fill='url(%23b)' stroke='%23c46a00'/%3E%3Crect x='24' y='191' width='120' height='14' rx='7' fill='%23fff' fill-opacity='.35'/%3E%3Ctext x='84' y='211' font-family='Helvetica Neue, Helvetica, Arial, sans-serif' font-weight='bold' font-size='14' fill='%233a1d00' text-anchor='middle'%3EGrab a crate %E2%80%BA%3C/text%3E%3C/svg%3E" width="300" height="250" alt="Advertisement: Snorkelade! The fizz that wimbles back. Now in Plorpberry. Grab a crate"></a></div>
   </div>
 
   <div id="nav" class="wf-box">

@@ -438,7 +438,7 @@
     "rules": [
       {
         "name": "The One Redline Rule",
-        "body": "Red marks a measurement or the current position: a breakpoint, the handle, the active stop, the pressed width. It is never decoration, never a background area, never a heading colour.",
+        "body": "Red marks a measurement, the current position or an annotation: a breakpoint, the handle, the active stop, the pressed width, a region tag on the specimen. It is never decoration, never a background area, never a heading colour.",
         "section": "colors"
       },
       {
@@ -459,7 +459,7 @@
     ],
     "dos": [
       "keep the shell wireframe; only the example page inside the frame wears a period look.",
-      "reserve Redline for measurement and current position (The One Redline Rule).",
+      "reserve Redline for measurement, current position and annotation (The One Redline Rule).",
       "set every measurement and code sample in Martian Mono, and everything else in Atkinson or Bricolage.",
       "define every colour as a light/dark pair, and drop structural rules to the muted rule colours in dark mode.",
       "keep controls at least 24px tall, and larger on coarse pointers (26px pills, a 30px drag handle)."

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quillobar (2017: flexbox + grid)</title>
-<link rel="stylesheet" href="wire.css">
+<link rel="stylesheet" href="wire.css?v=2">
 <style>
 /* ==========================================================
    Quillobar, 2017. Mobile first with Flexbox + CSS Grid.
@@ -252,6 +252,35 @@ main { padding-top: 1.25rem; } /* daylight between the bar and the hero */
 .item h2 { font-size: 1.25rem; padding: 0.25rem 1rem 0; }
 .item p { color: var(--gray); padding: 0 1rem 1rem; margin: 0; }
 
+/* image placeholders: blur-up (Medium and Facebook, 2015; SQIP, Dec 2017).
+   Each box shows a tiny blurred-shapes SVG in the photo's own colours
+   until the full image arrives; the colour sits underneath in case the
+   SVG is slow too. Stretched to the box: blurred, nobody can tell. */
+.wf-img {
+  border: 0;
+  border-radius: 0.25rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.item .wf-img { border-radius: 0.25rem 0.25rem 0 0; } /* the card's top corners */
+.hero .wf-img {
+  background-color: #9cc4e0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect width='160' height='100' fill='%239cc4e0'/%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23c9e2f2' d='M-10-10h180v55l-60 8-60-12-70 6z'/%3E%3Cellipse fill='%23fbf1d6' cx='122' cy='22' rx='22' ry='16'/%3E%3Cpath fill='%236f9fc6' fill-opacity='.8' d='M-10 30 40 44 30 80-10 90z'/%3E%3Cpath fill='%23efe0b8' d='M-10 70 60 58 170 66v44H-10z'/%3E%3Cellipse fill='%23d9c08a' cx='84' cy='74' rx='30' ry='12'/%3E%3C/g%3E%3C/svg%3E");
+}
+.item:nth-child(1) .wf-img {
+  background-color: #3e8e84;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect width='160' height='100' fill='%233e8e84'/%3E%3Cg filter='url(%23b)'%3E%3Cellipse fill='%2386ccb0' cx='38' cy='24' rx='40' ry='22'/%3E%3Cpath fill='%231f5c58' d='M90 50 170 30v80H70z'/%3E%3Cellipse fill='%23b4e3c9' cx='82' cy='50' rx='18' ry='9'/%3E%3Cpath fill='%232a7366' d='M-10 70 50 66 60 110H-10z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.item:nth-child(2) .wf-img {
+  background-color: #b5762e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect width='160' height='100' fill='%23b5762e'/%3E%3Cg filter='url(%23b)'%3E%3Ccircle fill='%23f2bc5c' cx='80' cy='48' r='30'/%3E%3Ccircle fill='%238a5424' cx='80' cy='48' r='10'/%3E%3Cpath fill='%235e3a1c' d='M-10 76 40 84 30 110H-10zM130 80l40-10v40h-50z'/%3E%3Cellipse fill='%23f3d798' cx='58' cy='30' rx='16' ry='9'/%3E%3C/g%3E%3C/svg%3E");
+}
+.item:nth-child(3) .wf-img {
+  background-color: #b06c8a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Crect width='160' height='100' fill='%23b06c8a'/%3E%3Cg filter='url(%23b)'%3E%3Cellipse fill='%23e8aabd' cx='118' cy='26' rx='40' ry='24'/%3E%3Cpath fill='%236b3456' d='M-10 50 50 72 40 110H-10z'/%3E%3Cellipse fill='%23d48ba5' cx='78' cy='58' rx='26' ry='16'/%3E%3Crect fill='%23f3c9d4' x='64' y='40' width='26' height='14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
 /* aside: a Bootstrap .card */
 aside.wf-box {
   background-color: #fff;
@@ -261,6 +290,33 @@ aside.wf-box {
 }
 aside h2 { font-size: 1.25rem; }
 aside li { border-bottom: 1px solid #dee2e6; }
+
+/* the ad slot, reserved before the ad script answers: a white frame,
+   the "Advertisement" line, and a grey loading sheen. The sheen
+   would sweep; it stays still here, because prefers-reduced-motion
+   only reached Safari this year and nothing else could ask. */
+.ad.wf-ad {
+  position: relative;
+  padding: 1.75rem 0.75rem 0.75rem;
+  background-color: #fff;
+  background-image: linear-gradient(100deg, #e9ecef 30%, #f6f7f9 48%, #e9ecef 66%);
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  background-size: 100% 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 0.25rem;
+}
+.ad.wf-ad::before {
+  content: "Advertisement";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  right: 0;
+  font: 0.625rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6c757d; /* 4.7:1 on white */
+}
 
 /* footer: dark band; its shadow copies drop .75rem instead of
    spreading up, so the band starts at the footer, not in the gap */
@@ -361,7 +417,7 @@ aside li { border-bottom: 1px solid #dee2e6; }
   <main>
     <section class="hero region wf-box">
       <span class="wf-label">hero</span>
-      <div class="wf-img" role="img" aria-label="hero image"></div>
+      <div class="wf-img" role="img" aria-label="Quillobar hero"></div>
       <div class="hero-copy">
         <h1>Frabjous vintle for the modern plorp</h1>
         <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
@@ -399,7 +455,7 @@ aside li { border-bottom: 1px solid #dee2e6; }
       <li><a href="#">New wimble depot in Ostrafax</a> <time class="wf-small">Feb 18</time></li>
       <li><a href="#">Ask a tinesmith: glorming 101</a> <time class="wf-small">Feb 2</time></li>
     </ul>
-    <div class="ad wf-ad">ad 300×250</div>
+    <div class="ad wf-ad" role="img" aria-label="Advertisement (still loading)"></div>
   </aside>
 
   <footer class="site-footer">

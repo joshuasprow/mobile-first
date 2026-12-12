@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Quillobar :: Frabjous vintle for the modern plorp</title>
-<link rel="stylesheet" type="text/css" href="wire.css" />
+<link rel="stylesheet" type="text/css" href="wire.css?v=2" />
 <style type="text/css">
 /* Every gradient, rounded corner and gloss on this page is a background IMAGE:
    no border-radius, box-shadow, text-shadow or CSS gradients in 2005 (IE6 rules).
@@ -171,6 +171,43 @@ a:visited { color: #2e67c7; }
 #mpu { width: 300px; height: 250px; line-height: 250px; }
 .tag { margin-bottom: 10px; }
 
+/* ---- placeholders: the photos aren't in yet ----
+   Dreamweaver MX's Insert > Image Placeholder leaves an <img> with no src on a grey
+   #ccc background, so the browser shows a broken image on grey: IE6's red X with the
+   alt text beside it. images/broken.gif is our own 16x16 red X, not Microsoft's. */
+.wf-img {
+  background: #ccc url(data:image/gif;base64,R0lGODlhEAAQAPEDAAAAAMwAAICAgP///yH5BAEAAAAALAAAAAAQABAAAAI1hI9pwu2+hpxUiljzBUKGQH0WNoglOHLhh6bdWm2vx1LyZJrDfcI71sK5MhoS0fVIMhRMRAEAOw==) no-repeat 2px 2px;
+  border: 1px solid #999;
+  overflow: hidden;
+  color: #000;
+  font: 11px/16px Verdana, Arial, sans-serif;
+}
+.wf-img .alt { display: block; padding: 2px 4px 0 21px; }
+
+/* ---- ads: the "Ads by Gooble" contextual text unit. It arrived in an iframe,
+   so the site's link colours and hover blocks never reached it. ---- */
+.wf-ad {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #000;
+  font: 11px Verdana, Arial, sans-serif;
+  text-align: left;
+}
+.gooble { line-height: 13px; padding: 5px 8px; }
+#mpu .gooble { padding: 10px 12px; }
+.gooble .by { font-size: 10px; color: #666; margin-bottom: 4px; }
+#leaderboard a, #mpu a, #mpu a:hover {
+  font-size: 12px;
+  font-weight: bold;
+  color: #00c;
+  background: transparent;
+  text-decoration: underline;
+}
+.gooble .url { color: #008000; }
+#leaderboard .ad { float: left; display: inline; width: 226px; margin-right: 16px; }
+#leaderboard .last { margin-right: 0; }
+#mpu .ad { margin-bottom: 15px; }
+
 /* ---- footer: clear both floats ---- */
 #footer {
   clear: both;
@@ -191,7 +228,15 @@ a:visited { color: #2e67c7; }
   <div id="header" class="clearfix">
     <h1 id="logo"><a href="#" class="wf-logo wf-img" title="Quillobar home">Quillobar</a></h1>
     <span id="logo-tag" class="wf-label">h1 &middot; logo.gif</span>
-    <div id="leaderboard" class="wf-ad">ad 728&times;90</div>
+    <!-- role/aria-label here and on the placeholders are demo plumbing: 2005 had no ARIA -->
+    <div id="leaderboard" class="wf-ad" role="complementary" aria-label="Advertisement">
+      <div class="gooble">
+        <div class="by">Ads by Gooble</div>
+        <div class="ad"><a href="#">Pre-snoozled Flumps</a><br />Hand-whittled and ready to wimble. Free delivery to Ostrafax.<br /><span class="url">www.flumpdepot.example</span></div>
+        <div class="ad"><a href="#">Cheap Gorbin Tuning</a><br />Is your gorbin squonking? Certified tinesmiths near you.<br /><span class="url">www.gorbinworld.example</span></div>
+        <div class="ad last"><a href="#">Wimble Supplies 50% Off</a><br />Quibbets, dweeble kits and plorp gear. Compare prices now.<br /><span class="url">www.wimblewarehouse.example</span></div>
+      </div>
+    </div>
   </div>
 
   <div id="nav" class="wf-nav clearfix">
@@ -215,7 +260,7 @@ a:visited { color: #2e67c7; }
   <div id="content">
     <div id="hero" class="clearfix">
       <div class="tag"><span class="wf-label">content &middot; float left 640px</span></div>
-      <div id="hero-img" class="wf-img"></div>
+      <div id="hero-img" class="wf-img" role="img" aria-label="Quillobar hero"><span class="alt">Quillobar hero</span></div>
       <h2>Frabjous vintle for the modern plorp</h2>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <p class="cta"><a href="#" class="wf-btn">Snorkle now</a></p>
@@ -223,17 +268,17 @@ a:visited { color: #2e67c7; }
 
     <div class="items clearfix">
       <div class="item">
-        <div class="wf-img"></div>
+        <div class="wf-img" role="img" aria-label="Vorpal tines"><span class="alt">Vorpal tines</span></div>
         <h3>Vorpal tines</h3>
         <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
       </div>
       <div class="item">
-        <div class="wf-img"></div>
+        <div class="wf-img" role="img" aria-label="Glimmer sprocket"><span class="alt">Glimmer sprocket</span></div>
         <h3>Glimmer sprocket</h3>
         <p>Spins at nine frobs per second without a single squonk.</p>
       </div>
       <div class="item last">
-        <div class="wf-img"></div>
+        <div class="wf-img" role="img" aria-label="Dweeble kit"><span class="alt">Dweeble kit</span></div>
         <h3>Dweeble kit</h3>
         <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
       </div>
@@ -250,7 +295,14 @@ a:visited { color: #2e67c7; }
         <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
       </ul>
     </div>
-    <div id="mpu" class="wf-ad">ad 300&times;250</div>
+    <div id="mpu" class="wf-ad" role="complementary" aria-label="Sidebar advertisement">
+      <div class="gooble">
+        <div class="by">Ads by Gooble</div>
+        <div class="ad"><a href="#">Vorpal Tines Wholesale</a><br />Twelve-tine sets from 4 grots. Glormed to order, shipped same day.<br /><span class="url">www.tinesmith-direct.example</span></div>
+        <div class="ad"><a href="#">Snoozle Your Flump</a><br />The plorp expert's guide to snoozling. Free download, no squonk.<br /><span class="url">www.snoozlepedia.example</span></div>
+        <div class="ad"><a href="#">Glimmer Sprockets</a><br />Nine frobs per second or your grots back. Order online today.<br /><span class="url">www.sprocketbarn.example</span></div>
+      </div>
+    </div>
   </div>
 
   <div id="footer">

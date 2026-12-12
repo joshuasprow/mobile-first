@@ -5,7 +5,7 @@
 <!-- viewport-fit=cover: draw under the notch and the home bar, then pad back with env() -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quillobar · 2026 · ask the device, not the width</title>
-<link rel="stylesheet" href="wire.css">
+<link rel="stylesheet" href="wire.css?v=2">
 <style>
 /*
   2026: the viewport width is one input among many.
@@ -431,6 +431,93 @@ a {
 .footer { background: none; border-width: 1px 0 0; border-radius: 0; }
 .wf-small { font-size: 0.875rem; color: var(--muted); }
 
+/* image placeholders: a pale tile of each photo's dominant colour, held in the card's
+   aspect-ratio box, light or dark with the scheme. If the photo never comes, the tile IS
+   the failure state: a small torn-photo glyph and the alt text, set in the site font. */
+.card .wf-img {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklch, var(--dom) 20%, var(--line));
+  border-radius: 12px;
+  background: light-dark(color-mix(in oklch, var(--dom) 16%, #FFFFFF), color-mix(in oklch, var(--dom) 30%, #1F1E24));
+  color: light-dark(color-mix(in oklch, var(--dom) 45%, #1C1B1F), color-mix(in oklch, var(--dom) 22%, #ECE9E4));
+  font-size: var(--step--1);
+}
+.card .wf-img::before {          /* the glyph: an original torn photo frame, painted in currentColor */
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.625rem;
+  inset-block-end: 0.6rem;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round' stroke-linecap='round'><path d='M2 8.2V3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v3.7l-2.4 1.4-2.4-1.4-2.4 1.4-2.4-1.4z'/><path d='M2 11.2l2.4-1.4 2.4 1.4 2.4-1.4 2.4 1.4L14 10.2v2.3a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12.5z'/><circle cx='10.6' cy='4.6' r='1'/></svg>") center / contain no-repeat;
+}
+.card .wf-img::after {           /* the alt text, the same words the screen reader hears */
+  content: attr(aria-label);
+  position: absolute;
+  inset-inline: 2rem 0.625rem;
+  inset-block-end: 0.5rem;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dom-tines    { --dom: #40937b; }   /* teal-green */
+.dom-sprocket { --dom: #845623; }   /* amber-brown */
+.dom-kit      { --dom: #7a3f62; }   /* rose-plum */
+
+/* the ad: a sponsored tile in the feed, dressed as a card, its 300×250 box reserved */
+.wf-ad {
+  --dom: oklch(62% 0.12 85);      /* the advertiser's ochre */
+  position: relative;
+  place-items: stretch;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  overflow: hidden;              /* an aspect-ratio box only holds its height if it may clip */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--step-0);
+  text-align: start;
+}
+.ad-art {
+  position: relative;
+  margin-block-end: 0.375rem;
+  border-radius: 12px;
+  background: light-dark(color-mix(in oklch, var(--dom) 18%, #FFFFFF), color-mix(in oklch, var(--dom) 28%, #1F1E24));
+  color: light-dark(color-mix(in oklch, var(--dom) 70%, #1C1B1F), color-mix(in oklch, var(--dom) 70%, #ECE9E4));
+}
+.ad-art::after {                 /* an original wimble case, drawn for the advertiser */
+  content: "";
+  position: absolute;
+  inset: 30% 32% 16%;
+  background: currentColor;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 40' fill='none' stroke='black' stroke-width='2.5' stroke-linejoin='round'><rect x='4' y='10' width='40' height='26' rx='6'/><path d='M17 10V6.5A3 3 0 0 1 20 3.5h8a3 3 0 0 1 3 3V10M4 21h15M29 21h15'/><rect x='19' y='17.5' width='10' height='7' rx='2'/></svg>") center / contain no-repeat;
+}
+.ad-label {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.25rem;
+  padding-block: 0.15rem;
+  padding-inline: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.ad-title { color: var(--text); font-weight: 700; line-height: 1.25; text-decoration: none; }
+.ad-by { color: var(--muted); font-size: var(--step--1); }
+
 /* =====================================================================
    The device questions. None of them is "how wide are you?"
    ===================================================================== */
@@ -546,7 +633,7 @@ a {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img dom-tines" role="img" aria-label="Vorpal tines"></div>
             <div>
               <h3>Vorpal tines</h3>
               <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
@@ -557,7 +644,7 @@ a {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img dom-sprocket" role="img" aria-label="Glimmer sprocket"></div>
             <div>
               <h3>Glimmer sprocket</h3>
               <p>Spins at nine frobs per second without a single squonk.</p>
@@ -568,7 +655,7 @@ a {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img dom-kit" role="img" aria-label="Dweeble kit"></div>
             <div>
               <h3>Dweeble kit</h3>
               <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
@@ -585,7 +672,7 @@ a {
       <div class="card-slot">
         <article class="card wf-box">
           <span class="wf-label">same component</span>
-          <div class="wf-img" role="img" aria-label="image"></div>
+          <div class="wf-img dom-sprocket" role="img" aria-label="Glimmer sprocket"></div>
           <div>
             <h3>Glimmer sprocket</h3>
             <p>Spins at nine frobs per second without a single squonk.</p>
@@ -599,7 +686,12 @@ a {
         <li><span class="date">Feb 18</span><a href="#">New wimble depot in Ostrafax</a></li>
         <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
       </ul>
-      <div class="wf-ad">ad 300×250</div>
+      <div class="wf-ad" role="group" aria-label="Sponsored">
+        <span class="ad-art"></span>
+        <span class="ad-label" aria-hidden="true">Sponsored</span>
+        <a class="ad-title" href="#">Snoozle-proof wimble cases</a>
+        <span class="ad-by">Flumpvertising</span>
+      </div>
     </aside>
 
   </div>

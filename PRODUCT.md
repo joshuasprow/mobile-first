@@ -35,7 +35,7 @@ The demo pairs two things with equal weight:
 ## Capabilities and Constraints
 
 - **Nine eras:** 1998 tables, 2005 fixed-width floats, 2008 m-dot site, 2010 desktop-down responsive design, 2011 mobile-first, 2017 flexbox/grid, 2020 fluid `clamp()`, 2023 container queries, and Today (capability queries).
-- **Period technique:** each era's example page is built with its period's actual layout technique and dressed in its period's typical look (palette, type, components). Every look is made only with what that period could do. Image and ad placeholders and region labels stay wireframe.
+- **Period technique:** each era's example page is built with its period's actual layout technique and dressed in its period's typical look (palette, type, components). Every look is made only with what that period could do. Images and ads are period stand-ins (a browser's missing-image look up to 2008, developers' placeholders from 2010), all drawn new; region tags are Redline annotations on a paper chip. A hidden 1996 parody page ("Plorp Jam") opens from the 1998 hit counter.
 - **Example content:** the same fictional shop, "Quillobar", with nonsense copy in every era.
 - **The page around the examples** (stage, ruler, notes, timeline) is a wireframe-style instrument. It follows the system light or dark setting on load and has a toggle that lasts until reload. The example pages keep their own looks.
 - **Notes and sources:** each era's notes give what stakeholders ask for, how it's built, what happens on a phone, the key lines of code, and linked sources. Timeline milestones link to their sources.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quillobar · 2023 · container queries</title>
-<link rel="stylesheet" href="wire.css">
+<link rel="stylesheet" href="wire.css?v=2">
 <style>
 /*
   2023: container queries on top of mobile-first.
@@ -349,6 +349,70 @@ body > .wrap > header.region > .wf-label {
 /* footer: no panel, a top hairline and small grey 14px text */
 .footer { background: none; border-width: 1px 0 0; border-radius: 0; }
 .wf-small { font-size: .875rem; color: var(--muted); }
+
+/* image placeholders: a ThumbHash (Evan Wallace, March 2023) of each photo, drawn in CSS.
+   It keeps more detail than 2020's BlurHash (6 columns where that had 4), smooths the
+   rows into each other on eased masks, and fills whichever aspect-ratio box the card
+   picked (16:9 stacked, 4:3 side by side). Dimmed for the dark page so a placeholder
+   never glows brighter than the photo will: the photo's colours at ~62% lightness. */
+.card .wf-img {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: linear-gradient(to right, var(--th-2));
+}
+.card .wf-img::before,
+.card .wf-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card .wf-img::before {
+  background: linear-gradient(to right, var(--th-1));
+  -webkit-mask-image: linear-gradient(#000 16.67%, rgba(0, 0, 0, .84) 25%, rgba(0, 0, 0, .5) 33.33%, rgba(0, 0, 0, .16) 41.67%, transparent 50%);
+  mask-image: linear-gradient(#000 16.67%, rgba(0, 0, 0, .84) 25%, rgba(0, 0, 0, .5) 33.33%, rgba(0, 0, 0, .16) 41.67%, transparent 50%);
+}
+.card .wf-img::after {
+  background: linear-gradient(to right, var(--th-3));
+  -webkit-mask-image: linear-gradient(transparent 50%, rgba(0, 0, 0, .16) 58.33%, rgba(0, 0, 0, .5) 66.67%, rgba(0, 0, 0, .84) 75%, #000 83.33%);
+  mask-image: linear-gradient(transparent 50%, rgba(0, 0, 0, .16) 58.33%, rgba(0, 0, 0, .5) 66.67%, rgba(0, 0, 0, .84) 75%, #000 83.33%);
+}
+/* the cells, one row per property; stops sit on the six column centres */
+.th-tines {     /* teal and green */
+  --th-1: #1b4744 8.33%, #234f43 25%, #2c5743 41.67%, #285443 58.33%, #1c4744 75%, #1b4744 91.67%;
+  --th-2: #25524e 8.33%, #326049 25%, #3a6946 41.67%, #396747 58.33%, #25534e 75%, #25524e 91.67%;
+  --th-3: #2e5e58 8.33%, #31604d 25%, #346143 41.67%, #336144 58.33%, #2e5e56 75%, #2e5e58 91.67%;
+}
+.th-sprocket {  /* amber on brown */
+  --th-1: #432b17 8.33%, #442c18 25%, #61421c 41.67%, #66461d 58.33%, #4b3119 75%, #432b17 91.67%;
+  --th-2: #392413 8.33%, #563b1a 25%, #8a621f 41.67%, #6c4b1d 58.33%, #73511e 75%, #392413 91.67%;
+  --th-3: #301e10 8.33%, #342111 25%, #5d4019 41.67%, #65461a 58.33%, #3f2a13 75%, #301e10 91.67%;
+}
+.th-kit {       /* rose on plum */
+  --th-1: #3b1e34 8.33%, #3b1e34 25%, #3b1e34 41.67%, #3b1e34 58.33%, #47273d 75%, #3b1e34 91.67%;
+  --th-2: #32192d 8.33%, #632d44 25%, #81344e 41.67%, #81344e 58.33%, #662e45 75%, #32192d 91.67%;
+  --th-3: #2a1426 8.33%, #58273c 25%, #742d46 41.67%, #742d46 58.33%, #5b283d 75%, #2a1426 91.67%;
+}
+
+/* the ad: the slot keeps its 300×250 ratio before anything loads (no layout shift),
+   a dark skeleton under a quiet "Sponsored" label */
+.wf-ad {
+  place-items: stretch;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0.625rem;
+  padding: 0.875rem;
+  overflow: hidden;              /* an aspect-ratio box only holds its height if it may clip */
+  background: rgba(255, 255, 255, .015);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  font-family: inherit;
+  text-align: start;
+}
+.ad-label { font-size: .75rem; font-weight: 510; line-height: 1; letter-spacing: .02em; color: var(--muted); }
+.sk { display: block; background: rgba(255, 255, 255, .06); border-radius: 10px; }
+.sk-line { block-size: 0.625rem; border-radius: 9999px; }
+.sk-short { inline-size: 55%; }
 </style>
 </head>
 <body>
@@ -396,7 +460,7 @@ body > .wrap > header.region > .wf-label {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img th-tines" role="img" aria-label="Vorpal tines"></div>
             <div>
               <h3>Vorpal tines</h3>
               <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
@@ -407,7 +471,7 @@ body > .wrap > header.region > .wf-label {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img th-sprocket" role="img" aria-label="Glimmer sprocket"></div>
             <div>
               <h3>Glimmer sprocket</h3>
               <p>Spins at nine frobs per second without a single squonk.</p>
@@ -418,7 +482,7 @@ body > .wrap > header.region > .wf-label {
         <div class="card-slot">
           <article class="card wf-box">
             <span class="wf-label">same component</span>
-            <div class="wf-img" role="img" aria-label="image"></div>
+            <div class="wf-img th-kit" role="img" aria-label="Dweeble kit"></div>
             <div>
               <h3>Dweeble kit</h3>
               <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
@@ -435,7 +499,7 @@ body > .wrap > header.region > .wf-label {
       <div class="card-slot">
         <article class="card wf-box">
           <span class="wf-label">same component</span>
-          <div class="wf-img" role="img" aria-label="image"></div>
+          <div class="wf-img th-sprocket" role="img" aria-label="Glimmer sprocket"></div>
           <div>
             <h3>Glimmer sprocket</h3>
             <p>Spins at nine frobs per second without a single squonk.</p>
@@ -449,7 +513,12 @@ body > .wrap > header.region > .wf-label {
         <li><span class="date">Feb 18</span><a href="#">New wimble depot in Ostrafax</a></li>
         <li><span class="date">Feb 2</span><a href="#">Ask a tinesmith: glorming 101</a></li>
       </ul>
-      <div class="wf-ad">ad 300×250</div>
+      <div class="wf-ad" role="img" aria-label="Sponsored">
+        <span class="ad-label">Sponsored</span>
+        <span class="sk"></span>
+        <span class="sk sk-line"></span>
+        <span class="sk sk-line sk-short"></span>
+      </div>
     </aside>
 
   </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Quillobar: Frabjous vintle for the modern plorp</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="wire.css">
+<link rel="stylesheet" href="wire.css?v=2">
 <style>
 /* ===== Quillobar 2010: responsive web design, desktop first =====
    Fluid grid: target ÷ context = result.
@@ -133,6 +133,25 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
 #nav a:hover { color: #fff; background: #890101; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25); }
 
 #leader { margin: 14px auto; max-width: 728px; height: 90px; line-height: 90px; }  /* shrinks with max-width */
+/* display ads: the network serves one image creative per slot, with a small
+   "Ad" mark in its corner. The creative is SVG over a gradient tile, so a slot
+   narrower than 728 scales the art down instead of cutting it off. */
+#leader, #ad {
+  position: relative;  /* anchor for the size tag and the Ad mark */
+  border: 0;
+}
+#leader { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 728 90'%3E %3Cg transform='translate(24 30) scale(1)'%3E%3Crect width='44' height='44' rx='8' fill='%23ffd24a'/%3E %3Cpath d='M10 17 22 11 34 17 34 31 22 37 10 31Z M10 17 22 23 34 17 M22 23V37' fill='none' stroke='%23164a56' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/g%3E %3Ctext x='84' y='52' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='26' fill='%23fff'%3ESnazzlebox%3C/text%3E %3Ctext x='84' y='74' font-family='Arial, Helvetica, sans-serif' font-size='15' fill='%23d7f0f4'%3ESell your flumps online in an afternoon.%3C/text%3E %3Crect x='540' y='27' width='164' height='38' rx='6' fill='%23ffd24a'/%3E %3Ctext x='622' y='51' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='15' fill='%232b2100'%3EStart free trial %E2%80%BA%3C/text%3E%3C/svg%3E") no-repeat 50% 50%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='100' preserveAspectRatio='none' viewBox='0 0 10 100'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324707f'/%3E%3Cstop offset='1' stop-color='%23164a56'/%3E%3C/linearGradient%3E%3Crect width='10' height='100' fill='url(%23g)'/%3E%3C/svg%3E") no-repeat 0 0; }  /* snazzlebox-728x90 */
+#leader .wf-label, #ad .wf-label { position: absolute; top: 6px; left: 6px; }
+.ad-mark {
+  position: absolute; top: 0; right: 0;
+  padding: 0 4px;
+  font: 10px/14px Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #fff;
+  -moz-border-radius: 0 0 0 3px;
+  -webkit-border-bottom-left-radius: 3px;
+  border-radius: 0 0 0 3px;
+}
 
 /* hero: text left, picture right */
 #hero {
@@ -177,6 +196,10 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
 }
 .item.first { margin-left: 0; }
 .item .wf-img { height: 130px; margin-bottom: 8px; }
+/* stand-in pictures until the product shots arrive: placehold.it (2010), a
+   flat grey image with the size the template asked for printed on it */
+#hero .wf-img { border: 0; background: #ccc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='44'%3E %3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='32' fill='%23555'%3E460%C3%97220%3C/text%3E%3C/svg%3E") no-repeat 50% 50%; }  /* placehold.it/460x220 */
+#main .wf-img { border: 0; background: #ccc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30'%3E %3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='20' fill='%23555'%3E200%C3%97130%3C/text%3E%3C/svg%3E") no-repeat 50% 50%; }  /* placehold.it/200x130 */
 .item h3 { font-size: 1.142857143em; }  /* 16 ÷ 14 */
 
 /* sidebar boxes: white panels, small radius, soft shadow */
@@ -195,7 +218,12 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
 #blather { margin: 0; padding: 0; list-style: none; }
 #blather li { padding: 6px 0; border-top: 1px dotted #ccc; }
 #blather .date { display: block; font-size: 0.857142857em; font-style: italic; color: #6f6f6f; }  /* 12 ÷ 14 */
-#ad { height: 250px; line-height: 250px; }
+#ad { height: 250px; line-height: 250px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 250'%3E %3Cg transform='translate(24 40) scale(1.0909090909090908)'%3E%3Crect width='44' height='44' rx='8' fill='%23ffd24a'/%3E %3Cpath d='M10 17 22 11 34 17 34 31 22 37 10 31Z M10 17 22 23 34 17 M22 23V37' fill='none' stroke='%23164a56' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/g%3E %3Ctext x='84' y='74' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='28' fill='%23fff'%3ESnazzlebox%3C/text%3E %3Ctext x='24' y='130' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='22' fill='%23fff'%3ESell your flumps%3C/text%3E %3Ctext x='24' y='156' font-family='Arial, Helvetica, sans-serif' font-size='18' fill='%23d7f0f4'%3Eonline in an afternoon.%3C/text%3E %3Crect x='24' y='180' width='180' height='42' rx='6' fill='%23ffd24a'/%3E %3Ctext x='114' y='207' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='17' fill='%232b2100'%3EStart free trial %E2%80%BA%3C/text%3E%3C/svg%3E") no-repeat 50% 50%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='100' preserveAspectRatio='none' viewBox='0 0 10 100'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324707f'/%3E%3Cstop offset='1' stop-color='%23164a56'/%3E%3C/linearGradient%3E%3Crect width='10' height='100' fill='url(%23g)'/%3E%3C/svg%3E") no-repeat 0 0; }  /* snazzlebox-300x250 */
+#leader, #ad {  /* after both backgrounds: the shorthand resets the size */
+  -moz-background-size: auto, 100% 100%;
+  -webkit-background-size: auto, 100% 100%;
+  background-size: auto, 100% 100%;
+}
 
 /* dark footer, small centred type */
 #footer {
@@ -288,7 +316,7 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
     </div>
   </div>
 
-  <div id="leader" class="wf-ad">ad 728×90</div>
+  <div id="leader" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="wf-label">ad 728×90</span><span class="ad-mark">Ad</span></div>
 
   <div id="hero">
     <div id="hero-text">
@@ -297,24 +325,24 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <a class="wf-btn" href="#">Snorkle now</a>
     </div>
-    <div class="wf-img"></div>
+    <div class="wf-img" role="img" aria-label="Quillobar hero"></div>
   </div>
 
   <div id="main">
     <p><span class="wf-label">content 620 ÷ 940</span></p>
     <h2 class="wf-sr">Our flumps</h2>
     <div class="item first">
-      <div class="wf-img"></div>
+      <div class="wf-img" role="img" aria-label="Vorpal tines"></div>
       <h3>Vorpal tines</h3>
       <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
     </div>
     <div class="item">
-      <div class="wf-img"></div>
+      <div class="wf-img" role="img" aria-label="Glimmer sprocket"></div>
       <h3>Glimmer sprocket</h3>
       <p>Spins at nine frobs per second without a single squonk.</p>
     </div>
     <div class="item">
-      <div class="wf-img"></div>
+      <div class="wf-img" role="img" aria-label="Dweeble kit"></div>
       <h3>Dweeble kit</h3>
       <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
     </div>
@@ -330,7 +358,7 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
         <li><a href="#">Ask a tinesmith: glorming 101</a><span class="date">Feb 2</span></li>
       </ul>
     </div>
-    <div id="ad" class="wf-ad">ad 300×250</div>
+    <div id="ad" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="wf-label">ad 300×250</span><span class="ad-mark">Ad</span></div>
   </div>
 
   <div id="footer">
