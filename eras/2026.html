@@ -214,6 +214,7 @@ body > .page {
     display: flex;             /* beats the UA's [popover]:not(:popover-open) { display: none } */
     position: static;
     flex: 1 1 auto;
+    min-inline-size: 0;
     align-items: center;
     gap: 1rem;
     inline-size: auto;
@@ -227,7 +228,7 @@ body > .page {
   .menu .wf-nav { display: flex; flex-wrap: nowrap; gap: 0.25rem; }
   .search { flex-wrap: nowrap; }
   .search label { flex-basis: auto; }
-  .search { margin: 0 0 0 auto; flex: 0 1 22rem; }
+  .search { margin: 0 0 0 auto; flex: 0 1 26rem; min-inline-size: 0; }  /* a flex item won't shrink below its content without min-inline-size: 0 */
 }
 
 /* :has() — the FORM reacts to its input: outlined while typing, Go lights up once there's a query */
@@ -279,7 +280,7 @@ body > .page {
 /* the card's own breakpoint: 28rem of CONTAINER, wherever the card lives */
 @container (min-width: 28rem) {
   .card {
-    grid-template-columns: 40% 1fr;    /* image left, text right */
+    grid-template-columns: 10rem 1fr;  /* image left, text right */
     align-items: start;
     column-gap: 1rem;
   }
@@ -449,7 +450,7 @@ a {
     min-block-size: 44px;
     min-inline-size: 44px;
   }
-  .card .more, .news a {
+  .wf-logo, .card .more, .news a {
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;

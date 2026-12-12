@@ -200,7 +200,7 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
 /* dark footer, small centred type */
 #footer {
   clear: both;
-  padding: 12px 0 24px;
+  padding: 12px 10px 24px;
   text-align: center;
   background: #292929;
   border-top: 1px solid #111;
@@ -231,16 +231,9 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
     width: auto;             /* undo the fluid column width */
   }
   #sidebar { overflow: hidden; margin-top: 10px; }
-  #sidebar .module {
-    float: left;             /* news and ad side by side under the content */
-    width: 48.936170213%;    /* 460 ÷ 940 */
-  }
-  #ad {
-    float: right;
-    width: 48.936170213%;    /* 460 ÷ 940 */
-    height: 180px;
-    line-height: 180px;
-  }
+  #sidebar .module { float: none; width: auto; }  /* stack the sidebar under the content */
+  #ad { float: none; width: 300px; height: 250px; line-height: 250px; margin: 0 auto 20px; }  /* the real 300x250 creative never shrinks */
+  #inner { margin: 0 2.604166667%; }  /* 20 ÷ 768 */
   #logo, #search { width: 48.936170213%; }  /* 460 ÷ 940 */
 }
 
@@ -253,7 +246,17 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
   }
   #search { margin-top: 10px; }
   #search .wf-input { width: 60%; }
-  #nav a { margin: 0 0 4px 0; }  /* undo tab spacing; let them wrap */
+  #inner { margin: 0 3.125%; }  /* 10 ÷ 320 */
+  #nav { overflow: hidden; }   /* contain the floats */
+  #nav .wf-label { display: table; margin-bottom: 4px; }  /* own line, still shrink-wrapped */
+  #nav a {
+    float: left;
+    width: 48.936170213%;      /* 2-up: 460 ÷ 940 */
+    margin: 0 0 2.127659574% 2.127659574%;  /* 20 ÷ 940 */
+    padding: 0; line-height: 44px;  /* 44px thumb target */
+    text-align: center;
+  }
+  #nav a:nth-child(even) { margin-left: 0; clear: left; }  /* 1st, 3rd, 5th link start a row */
   #hero-text, #hero .wf-img {
     float: none;             /* undo desktop float */
     width: auto;
@@ -290,7 +293,7 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
   <div id="hero">
     <div id="hero-text">
       <span class="wf-label">hero</span>
-      <h1>Frabjous vintle for the modern plorp</h1>
+      <h1>Frabjous vintle for the modern&nbsp;plorp</h1>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <a class="wf-btn" href="#">Snorkle now</a>
     </div>

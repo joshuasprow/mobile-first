@@ -28,7 +28,7 @@ img { max-width: 100%; }
   grid-gap: 0.75rem; /* "gap" without the prefix comes later */
   max-width: 75rem;
   margin: 0 auto;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem; /* Bootstrap 4's 15px gutter */
 }
 .site-header { grid-area: header; }
 .site-nav    { grid-area: nav; }
@@ -75,8 +75,9 @@ main > * + * { margin-top: 0.75rem; }
 .item .wf-img { height: 8rem; margin-bottom: 0.5rem; }
 
 aside ul { list-style: none; margin: 0 0 1rem; padding: 0; }
-aside li { padding: 0.5rem 0; border-bottom: 1px dotted var(--wf-line); }
-aside li a { display: block; }
+aside li { padding: 0; border-bottom: 1px dotted var(--wf-line); }
+aside li a { display: block; padding: 0.625rem 0; } /* the whole 44px row is the target */
+aside li time { display: block; margin-top: -0.375rem; padding-bottom: 0.5rem; }
 .ad { width: 100%; max-width: 18.75rem; height: 15.625rem; display: flex; align-items: center; justify-content: center; } /* 300×250 at most; a fixed width would blow the grid track out */
 
 /* ==========================================================
@@ -275,7 +276,7 @@ aside li { border-bottom: 1px solid #dee2e6; }
 /* 700px and up: nav comes out from behind the hamburger and sits inline */
 @media (min-width: 700px) {
   .page {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr); /* minmax(0,…): the track may shrink below the nav */
     grid-template-areas:
       "header nav"
       "search search"
@@ -286,7 +287,7 @@ aside li { border-bottom: 1px solid #dee2e6; }
   .menu-toggle { display: none; }
   .site-nav, .site-nav.is-open { display: flex; align-items: center; justify-content: flex-end; }
   .site-nav .wf-label { margin-right: auto; }
-  .site-nav ul { flex-direction: row; }
+  .site-nav ul { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
   .site-nav li + li { margin: 0 0 0 0.375rem; } /* no flex gap yet: margins */
   .site-nav ul a { padding: 0.375rem 0.75rem; font-size: 0.875rem; }
   .search { justify-content: flex-end; }
@@ -296,6 +297,11 @@ aside li { border-bottom: 1px solid #dee2e6; }
   .hero { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 0 1.5rem; align-items: start; }
   .hero .wf-label { grid-column: 1 / -1; justify-self: start; }
   .hero .wf-img { grid-column: 2; grid-row: 2; height: 14rem; margin: 0; }
+
+  /* aside card: links beside the ad while it spans the page */
+  aside { display: grid; grid-template-columns: 1fr 18.75rem; grid-template-rows: auto auto 1fr; grid-gap: 0 1.5rem; }
+  aside > .ad { grid-column: 2; grid-row: 1 / 4; }
+  aside > .wf-label { justify-self: start; }
 
   /* skin: grid items paint one after another, so the nav's shadow
      copies would cover the logo; the header goes on top and keeps
@@ -308,14 +314,15 @@ aside li { border-bottom: 1px solid #dee2e6; }
 /* 1100px and up: the aside gets its own area beside main */
 @media (min-width: 1100px) {
   .page {
-    grid-template-columns: auto 1fr 18rem;
+    grid-template-columns: auto minmax(0, 1fr) 18rem;
     grid-template-areas:
       "header nav    nav"
       "search search search"
       "main   main   aside"
       "footer footer footer";
   }
-  aside { align-self: start; }
+  aside { align-self: start; display: block; }
+  .hero { grid-template-columns: 3fr 2fr; } /* the headline column keeps its width as main narrows */
 
   /* skin: hero display type once the hero has room; the aside card
      clears the navbar the way main's padding does */

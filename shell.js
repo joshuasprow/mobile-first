@@ -167,14 +167,14 @@ if (/iPhone|iPod|Android|BlackBerry/
     ],
     meant: "Small and large are two ends of one continuous range, not separate layouts.",
     ask: "“Why does the heading jump between sizes?”",
-    how: "<code>clamp()</code>, supported in every major browser by spring 2020, lets type and spacing grow smoothly between a minimum and a maximum. Layouts wrap on their own when content runs out of room. This page has no layout media queries at all.",
+    how: "<code>clamp()</code>, supported in every major browser by spring 2020, lets type and spacing grow smoothly between a minimum and a maximum. Layouts wrap on their own when content runs out of room, and the nav keeps to one line that scrolls sideways. This page has no layout media queries at all.",
     phone: "There’s no “mobile version” anymore. Drag slowly and the heading grows pixel by pixel instead of snapping at breakpoints. The sidebar drops below the main content when it runs out of room, not at a fixed number.",
     code: `/* 16px at 320px → 18px at 1280px */
 --step-0: clamp(1rem, 0.9583rem + 0.2083vw, 1.125rem);
 --step-4: clamp(2.0736rem, 1.5796rem + 2.4699vw, 3.5556rem);
 
-.wrapper { width: min(100% - 2rem, 72rem); }
-.with-sidebar > aside { flex-basis: 20rem; flex-grow: 1; }`,
+.wrap { width: min(100% - 2rem, 72rem); }
+.with-sidebar .sidebar { flex-basis: 20rem; flex-grow: 1; }`,
     sources: [
       ["clamp(), min() and max() support (Can I use)", "https://caniuse.com/css-math-functions"],
       ["Utopia fluid type and space scales", "https://utopia.fyi/"],
@@ -189,7 +189,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     rules: [{ kind: "min", at: 760, label: "min 760" }],
     meant: "Every component starts small and grows with whatever space it’s given, wherever it’s placed.",
     ask: "“The card should look right wherever we put it.”",
-    how: "Container queries reach every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component.",
+    how: "Container queries reach every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component. On phones the header folds its nav and search behind a Menu button toggled by a few lines of script; 2023 browsers don’t all have <code>popover</code> yet.",
     phone: "Try 600 then 768: the screen gets wider but the cards switch back to stacked, because the sidebar arrives and their column gets narrower. At wide sizes the same card sits side by side in the main column and stacked in the sidebar.",
     code: `.card-slot { container-type: inline-size; }
 

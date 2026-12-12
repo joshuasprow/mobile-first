@@ -40,84 +40,135 @@ h2 { font-size: var(--step-2); }
 h3 { font-size: var(--step-1); }
 p { max-width: 60ch; }                           /* readable line length, any width */
 .wf-label { display: table; margin-block-end: var(--space-2xs); }
+/* region tags sit on the border instead of taking a row (top/left/transform: logical
+   inset properties are 2021 in Safari) */
+.region { position: relative; }
+.region > .wf-label:first-child {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  margin: 0;
+  max-width: calc(100% - 2rem);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
-/* the one container: full width minus a gutter, capped at 72rem. No query. */
+/* the one container: full width minus a gutter, capped at 72rem. No query.
+   margin: 0 auto, not margin-inline: Safari only learns the logical shorthands in 14.1 (2021). */
 .wrap {
   width: min(100% - 2rem, 72rem);
-  margin-inline: auto;
+  margin: 0 auto;
 }
 
 .region { padding: var(--space-s); margin-block-start: var(--space-s); }
 
-/* header: logo, nav and search wrap onto new lines when they run out of room */
+/* No flex gap in 2020: Safari gets it only in 14.1 (April 2021). Spacing is the
+   Every Layout trick instead: a negative margin on the wrapper, half the space on each child. */
+
+/* header: a Cluster. Logo, nav and search share a row when they fit and wrap when they don't */
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-s);
+  margin: calc(var(--space-s) / -2);
 }
+.masthead > * { margin: calc(var(--space-s) / 2); }
+.wf-logo { flex: none; }
+.site-nav {
+  flex: 1 1 auto;      /* basis = the row's natural width: drops to its own line when it can't fit */
+  min-width: 0;        /* ...and once alone and still too wide, it shrinks and scrolls */
+  position: relative;
+}
+/* nav: one row of tabs that scrolls sideways when it runs out of room (a "scroll track") */
 .wf-nav {
-  display: flex;
-  flex-wrap: wrap;            /* tabs wrap instead of overflowing */
-  gap: var(--space-2xs);
-  margin: 0; padding: 0; list-style: none;
+  display: flex;                        /* no wrap: always one row */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;    /* momentum scrolling on iOS 12 */
+  scroll-snap-type: x proximity;
+  margin: 0; padding: 0 0 4px; list-style: none;
 }
+.wf-nav li { flex: none; scroll-snap-align: start; }
+.wf-nav li + li { margin-left: var(--space-2xs); }
+.wf-nav li:last-child { padding-right: 2rem; }   /* room so the last tab scrolls clear of the fade */
+.site-nav::after {                                /* static "more this way" fade (background-attachment: local does nothing in Safari 13) */
+  content: "";
+  position: absolute;
+  right: 0; bottom: 4px;
+  width: 2rem;
+  height: calc(22px + .875rem * 1.6);             /* = one tab */
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff);
+}
+/* search: the label may wrap above, the input and its button never part */
 .search {
+  flex: 1 1 16rem;            /* shares spare room with the nav; alone on a line, fills it */
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2xs);
-  flex: 1 1 16rem;            /* grow into spare room, drop below at ~16rem */
-  max-width: 26rem;
 }
-.search label { font-size: var(--step--1); }
-.search .wf-input { flex: 1 1 8rem; min-width: 0; height: 2.25em; }
+.search label { font-size: var(--step--1); margin-right: var(--space-2xs); }
+.search-field { display: flex; flex: 1 1 12rem; min-width: 0; }
+.search .wf-input { flex: 1 1 8rem; width: 8rem; min-width: 0; height: 2.75em; }  /* 44px: a thumb's worth */
+.search .wf-btn { margin-left: var(--space-2xs); }
 
 /* hero: text and picture sit side by side until either would be squeezed */
 .hero {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-m);
+  margin: calc(var(--space-m) / -2);
 }
+.hero > * { margin: calc(var(--space-m) / 2); }
 .hero-text { flex: 1 1 22rem; }  /* basis = the width where it is happy */
-.hero .wf-img { flex: 1 1 16rem; aspect-ratio: 4 / 3; }
+.hero .wf-img { flex: 1 1 16rem; }
+/* no aspect-ratio until 2021: the padding-top hack. A % padding is a % of the box's WIDTH */
+.hero .wf-img::before { content: ""; display: block; padding-top: 75%; }   /* 4:3 */
 
-/* the "sidebar" pattern (Every Layout): wraps by itself, no @media */
-.with-sidebar {
+/* the "sidebar" pattern (Every Layout, 2020 edition): wraps by itself, no @media */
+/* the inner wrapper carries the negative margin that stands in for gap */
+.with-sidebar { margin-block-start: var(--space-s); }
+.with-sidebar > * {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-s);
-  margin-block-start: var(--space-s);
+  margin: calc(var(--space-s) / -2);
 }
-.with-sidebar > .region { margin-block-start: 0; }
-.with-sidebar > .sidebar {
+.with-sidebar > * > * { margin: calc(var(--space-s) / 2); }
+.with-sidebar .sidebar {
   flex-basis: 20rem;          /* the sidebar's ideal width */
   flex-grow: 1;
+  min-width: 0;               /* the 300px ad must not hold it wider than 20rem */
 }
-.with-sidebar > .main {
+.with-sidebar .main {
   flex-basis: 0;
   flex-grow: 999;             /* main takes all the spare room… */
-  min-inline-size: 60%;       /* …and when it would drop below 60%, the sidebar wraps under */
+  min-width: calc(60% - var(--space-s) * .6);  /* …and when it would drop below ~60%, the sidebar wraps under */
 }
 
-/* items: as many columns as fit at 16rem+, never wider than the box */
+/* items: the Switcher (Every Layout): all three in a row, or all three stacked, never 2 + 1 */
 .items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--space-s);
+  display: flex;
+  flex-wrap: wrap;
+  margin: calc(var(--space-s) / -2);
+}
+.items > .item {
+  flex-grow: 1;
+  flex-basis: calc((36rem - (100% - var(--space-s))) * 999);  /* the box is under 36rem: huge basis, one per row */
+  margin: calc(var(--space-s) / 2);
 }
 .item { padding: var(--space-xs); }
-.item .wf-img { aspect-ratio: 16 / 10; margin-block-end: var(--space-xs); }
+.item .wf-img { margin-block-end: var(--space-xs); }
+.item .wf-img::before { content: ""; display: block; padding-top: 62.5%; }  /* 16:10 */
 .item p { margin: 0; }
 
 .news { margin: 0 0 var(--space-s); padding: 0; list-style: none; }
-.news li { padding-block: var(--space-2xs); border-block-end: 1px solid #e5e7eb; }  /* gray-200 divider */
+.news li { padding-top: var(--space-2xs); padding-bottom: var(--space-2xs); border-block-end: 1px solid #e5e7eb; }  /* gray-200 divider */
 .news .date { display: block; font-size: var(--step--1); color: #6b7280; }             /* gray-500 */
 .wf-ad {
-  inline-size: min(100%, 300px);  /* a 300×250 slot that shrinks if it must */
-  aspect-ratio: 300 / 250;
+  width: 300px;               /* the IAB 300×250 slot: fixed, as ads were */
+  max-width: 100%;
+  height: 250px;
   display: grid;
   place-items: center;
 }
@@ -185,14 +236,15 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
   background: transparent;
   border: 0;
   border-radius: 9999px;
-  padding: 6px 12px;
+  padding: 11px 14px;        /* 44px tall: a thumb's worth */
   color: #4b5563;
   font-size: .875rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color .15s, color .15s;
 }
 .wf-nav a:hover { background: #f3f4f6; color: #111827; text-decoration: none; }
-.wf-nav li:first-child a { background: #eef2ff; color: #4338ca; }
+.wf-nav [aria-current] { background: #eef2ff; color: #4338ca; }
 
 /* buttons: solid indigo-600, white 600-weight text, 8px radius, shadow-sm */
 .wf-btn {
@@ -235,13 +287,12 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
 <div class="wrap">
 
   <header class="region wf-box">
-    <span class="wf-label">header · wraps on its own</span>
+    <span class="wf-label">header · nav scrolls, no @media</span>
     <div class="masthead">
       <a class="wf-logo" href="#">Quillobar</a>
-      <nav>
-        <span class="wf-label">nav</span>
+      <nav class="site-nav" aria-label="Main">
         <ul class="wf-nav">
-          <li><a href="#">Snorf</a></li>
+          <li><a href="#" aria-current="page">Snorf</a></li>
           <li><a href="#">Plinth</a></li>
           <li><a href="#">Wobbet</a></li>
           <li><a href="#">Garnicle</a></li>
@@ -249,9 +300,11 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
         </ul>
       </nav>
       <form class="search" role="search" onsubmit="return false">
-        <label for="q">Find a flump</label>
-        <input class="wf-input" id="q" type="search">
-        <button class="wf-btn" type="submit">Go</button>
+        <label class="wf-sr" for="q">Find a flump</label>
+        <span class="search-field">
+          <input class="wf-input" id="q" type="search" placeholder="Find a flump">
+          <button class="wf-btn" type="submit">Go</button>
+        </span>
       </form>
     </div>
   </header>
@@ -269,9 +322,10 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
   </section>
 
   <div class="with-sidebar" data-focus>
+   <div class="with-sidebar-inner">
 
     <main class="main region wf-box">
-      <span class="wf-label">main · items auto-fit</span>
+      <span class="wf-label">main · items switcher</span>
       <h2 class="wf-sr">Our flumps</h2>
       <div class="items">
         <article class="item wf-box">
@@ -303,6 +357,7 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
       <div class="wf-ad">ad 300×250</div>
     </aside>
 
+   </div>
   </div>
 
   <footer class="footer region wf-box">

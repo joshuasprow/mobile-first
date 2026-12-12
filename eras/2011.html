@@ -20,11 +20,11 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 #header .wf-label { display: block; margin-bottom: 6px; width: 4.5em; }
 
 /* the skip link: menu lives at the bottom of the source, this jumps to it */
-#menu-link { float: right; display: block; padding: 10px 14px; margin-top: -4px; text-decoration: none; font-weight: bold; }
+#menu-link { float: right; display: block; padding: 12px 14px; margin-top: -4px; text-decoration: none; font-weight: bold; }
 
 #search { clear: both; padding-top: 10px; }
 #search label { display: block; font-weight: bold; margin-bottom: 4px; }
-#search .wf-input { width: 70%; height: 44px; font: inherit; padding: 0 8px; } /* big enough for a thumb */
+#search .wf-input { width: 70%; height: 44px; font: inherit; font-size: 16px; padding: 0 8px; } /* big enough for a thumb; 16px stops iOS focus-zoom */
 #search .wf-btn { height: 44px; }
 
 /* everything stacks: one column, content first */
@@ -39,8 +39,9 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 .item img { display: block; width: 100%; margin-bottom: 8px; }
 
 #sidebar ul { list-style: none; margin: 0 0 14px; padding: 0; }
-#sidebar li { padding: 8px 0; border-bottom: 1px solid #e5e5e5; }
-#sidebar li a { display: block; } /* whole row is tappable */
+#sidebar li { padding: 0; border-bottom: 1px solid #e5e5e5; }
+#sidebar li a { display: block; padding: 13px 0; } /* whole row is tappable, 44px tall */
+#sidebar li .wf-small { display: block; margin-top: -9px; padding-bottom: 8px; }
 #ad { width: 300px; max-width: 100%; height: 250px; line-height: 250px; }
 
 /* the nav: last in the source, big stacked buttons */
@@ -50,7 +51,7 @@ img { max-width: 100%; height: auto; } /* fluid images: never wider than their c
 #nav ul a { display: block; padding: 12px 14px; font-size: 16px; } /* 44px tall: Apple's minimum */
 #top-link { display: block; margin-top: 8px; padding: 8px 0; }
 
-#footer { clear: both; padding: 14px 0 20px; }
+#footer { clear: both; padding: 14px 10px 20px; }
 
 /* ==========================================================
    Skin: the Bootstrap 1.4 look (Twitter, late 2011).
@@ -270,8 +271,11 @@ a:hover { color: #00438a; text-decoration: underline; }
   #page { padding: 0 20px; }
 
   /* fixed-height header leaves room for the nav we pull up from the bottom */
-  #header { height: 72px; padding: 10px 0 0; margin-bottom: 66px; }
-  #menu-link { display: none; } /* nav is on screen now, no need to jump */
+  #header { height: 72px; padding: 10px 0 0; margin-bottom: 86px; } /* 82 + 86 = 138px bar + 30px daylight */
+  /* nav is on screen now: the skip link hides off-screen until focused */
+  #menu-link { position: absolute; left: -999em; }
+  #menu-link:focus { left: auto; right: 20px; top: 40px; }
+  #footer { padding: 14px 0 20px; }
   #search { clear: none; float: right; padding-top: 18px; }
   #search label { display: inline; margin-right: 6px; }
   #search .wf-input { width: 160px; height: 30px; }
@@ -285,7 +289,7 @@ a:hover { color: #00438a; text-decoration: underline; }
   #top-link { display: none; }
 
   #hero { overflow: hidden; } /* contain the float */
-  #hero img { float: right; width: 45%; margin: 0 0 10px 4%; }
+  #hero img { float: right; width: 38%; margin: 0 0 10px 4%; }
   #hero .wf-btn { display: inline-block; }
 
   /* items go two-up */
@@ -293,6 +297,14 @@ a:hover { color: #00438a; text-decoration: underline; }
   .item { float: left; width: 48%; margin-right: 4%; }
   .item:nth-child(2n+1) { margin-right: 4%; clear: left; } /* odd ones start a new row */
   .item:nth-child(2n+2) { margin-right: 0; }
+  /* a lone last item takes the whole row, image beside copy */
+  .item:last-child:nth-child(2n+1) { float: none; width: auto; margin-right: 0; overflow: hidden; }
+  .item:last-child:nth-child(2n+1) img { float: left; width: 48%; margin: 0 4% 0 0; }
+
+  /* sidebar well: links beside the ad */
+  #sidebar { overflow: hidden; }
+  #sidebar ul { float: left; width: 48%; }
+  #ad { float: right; }
 
   /* skin: the topbar. #header and #nav are separate boxes 10px apart
      (layout is frozen), so one full-width bar is painted on <body>:
@@ -350,6 +362,11 @@ a:hover { color: #00438a; text-decoration: underline; }
   /* three items in a row */
   .item, .item:nth-child(2n+1), .item:nth-child(2n+2) { width: 31%; margin-right: 3.5%; clear: none; }
   .item:last-child { margin-right: 0; }
+  .item:last-child:nth-child(2n+1) { float: left; width: 31%; }
+  .item:last-child:nth-child(2n+1) img { float: none; width: 100%; margin: 0 0 8px; }
+
+  #sidebar ul { float: none; width: auto; }
+  #ad { float: none; }
 }
 </style>
 </head>

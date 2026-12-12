@@ -65,27 +65,31 @@ a:visited { color: #2e67c7; }
   float: left;
   display: inline;               /* IE6 double-margin float bug */
   margin-right: 4px;
-  /* images/tab-left.png: the left door, 11px; top half normal, bottom half current */
-  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAABQEAYAAACfdVNRAAADsklEQVRYw+3XYUzUdRzH8TdwyEZgx8GxWSDQrkWuZc7R2kG1ai1nmg+uoe2olTRczk1Xa+mUWrM2xrBZdtSBgg+QdWezpDn+oJXNLHVzxJbGgQZrQe7AaM0OQuLTgwNcFh15vydt9314u3vte5//7/f9/35JxKi6ZXvTqtc5786+xV7t3OVBY8rT+bJkbWAHnrSuuX5nu/6D2tqGhu3bUx/JeS8rnJvbfGXkqdHccNh7KpI/7o8sBtePBX8UbwXbzynvpE7O3VDSdeBjGe+mk5nRe1GvUKuqwr61b6y01u8Ah9fe6zwU6//9Q8fZT2Z9kvtl8+j4xO+nI/7CvudfLWdLGtgabSULjoIAZc4fTqpzNU5Wr3AumapS09Ty8LlnH/AUb1oDjkJ70Fk1f+hvHTu22cecX3kWjZ0Yf+a3SnD4b+7KeRFAXmXEAet7pU21lw3ftmfxD3ccB22kIh7wGryaKi1P67btS2mynQS54+t0FqafQXqAABY+0Pvy6iET8EAUVpB21QN38rUsU3AICNDBaZBbG7XUCKwheoAuXZIPtFIL1WoyCouj1IMucFh5BmGCWIRAm+TVHgOw+hlUCFiFpc+AVn2sdJNRBBVdbm/h1esmo/icEfmmN8i4GXiIEBAkxFnQR/i12XAUagNK9aYGTUYxs6Xd8qrCBDyzKgaxuAu0np16wUjHikbxDS75QL9qs5mxOUB0Szeog1ZgpxyUG+l4dgidiS43jug+U3APKEA79aADpgf9eVkcAZVqUrebjOI4lvygLezXPkOwom8Qi7WAW15lm4GHpsfmWflApWpSrakoeoCAOukGbcPMw1O/BgmBfmKXfKB0VWiryY4PY1EPNFLzX85oseGgLAZAbr2kOM5sf4EVAgUY1knQMXl1wQw8ND02e/CBVtMpj8kovsOSD1Sjp3XGBNwf3XkKqp1vAbeSjJ7dCGDRAXLToicMwJqBS6aj2C0z5+OZt7QC6qMeVKRhHYgfTor1BfP3PCtrQe6DzVdGVoxOhL/wnorcM/5BpARcRQXLik+AzZHSm7phHh3P3vOOpRdl3t97US9TQ2Vh37qDjx+qvAQOv31hzr9cGOespocP7n+7s+Ve36ctj9bkS1dXXf1lok03XNQt3buguty5JNqxdPm50cvhqRsHZyo5O9/+mnO3Z9FNJekfZraAo8nucMZ8pLErWRHdqnNlwy5Hgau4LX7wGhxdNt22vJS61BaDsDkqASfgBJyAE3ACTsAJOAEn4P89/CdQoXiCob1tZgAAAABJRU5ErkJggg==) no-repeat 0 0;
+  /* images/tab-left.png: the left door, 11px; 300px tall so it survives text zoom (Bowman: "at least 300%");
+     top 150px normal, bottom 150px current */
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAEsCAYAAAAVckkcAAABjUlEQVR42u3Zz0oCQRwH8O/mmBBFq+56zCWEfAifoI5SBl0io1NQdA1fIHyCEnyvHkGCTq3rZb8d8k+KmzOgQfTd08B+mP3Ob35z2fGw8HR7nbDsh02SDQKF7+/MZPD0/JgPipX+2/vgIk5i1Kp1mFx+biJvAnd39l4JRq3jK5T8EMseAwDlYqWfjOLo+uwexmyD4FLsdV86Ycp0cNm8zZxxOnPJD5vD5AOl/QAgf8Zk2jg8OMr89DwGCyZnQFrgycAaf0VY+8wEQLrEgF01nGJMF2cdg04x6LgpsI7hkNlhu+kQY1wJyzpPt9ChdHDpDetq0AXbxxgzbqQ3bLuOLpsyG66/dHSPsZljRcLxpMC2n11j2OAtqyMywxAWFhYWFhYWFhYWFhYWFhYWFv732MMv3S4hOj9po+QHyPwTGBQr/eFoGN20HmBMPjtzt9cJ0zQdtE/vVt8ulf2wGSfxSggAWyQbtWrdrs4ECourVtcJCwsL/zFM3S4JCwsLCwsLCwsLCwsLCwsLCwu74U/lC9rgiYdFNgAAAABJRU5ErkJggg==) no-repeat 0 0;
   padding-left: 11px;
 }
 #nav li a {
   display: block;
-  width: 76px;                   /* 11 + 76 + 11 = 98px, the tab width the wireframe had */
-  text-align: center;
-  /* images/tab-right.png: the right door, wide enough for any label */
-  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAABQEAYAAACbrEEpAAAEFElEQVR42u3dX2iVdRzH8c/Tjunmn9yYiygaiVqwixlUuu3CmwgpVhd1EdsRs9xqYThyG0UU6BwrRuHITVc5jRj5nG3exOxILSqXBBEkhHkxSlMxztmOJ7cdcDtnvy7O1o0Xo3y+HBzv1/Vz8bt68/z+PY93xO+/r3NVvxMALMDr0X4N3ij3CrwrXtnImvFLyb3xxsGrTWd3TrdG4uduen740JkTQwWOwABYUDqWeXOmThotu7j6fI809XvqpYk9UvGhwlhJSd+msYZrJbHYjsKWlvr6traZU95s0+zJ2bsJDID/LvFpcm28WvL3nazu7ZC8djV7hy+sn9yV0sTkhlIvc2K2MLOOwAD4/9J16SXTv0if7I7MHvhTWhZeWlHQ0LfZS/+V2ZXeSGAA3LrE5WRN/Kh07JvBXw8OSCFVuVq3ItfDArAYFOkuFb8mLa/Ir1nxqhRylQoTGABBWnvs/u8fjEkhV8kbDIBghT7Muyc0TWAAWHhFUXVJIVWp1q3M9WgALCbuN1W47uwbDGswAILlq1tdTJEAWIi4atclhVyVCAyAQLntekbdvMEAsHBQA+qSvKnyVOZ6hJO8AIIzkvfzsuEUUyQABtzrLqoOpkgALPiKZhd5K3mDARCwDpWqM3vZkXMwAALlvnVvOXaRAJjw564KuEquCgAIWK8e5RwMABNuqzpd19wajAgMgCC97Z7UFnaRAFjw9ZTjsiMAC65Wn2fXYPgmL4CgRdz2+V2kMLtIAAK1Ry9kF3mZIgEImIsoyhQJgI2Imt0+dpEAWGh38yd5uYsEIFjOV9S9y18FAFio00auCgCwEXHv81cBACbcO4rOfa6Bf1MDCJivJ7JvMGxTAwjaNn3GQTsAJlzE1fDBKQA2fIXnT/KyBgMgWI3//lWAKRKAYDnfNapbCn394w+PffnIQK7HA+A24PVovwZvlHsF3hWvbGTN+KXk3njj4NWmszunWyPxczc9Pzx+JjXUzK9jASwsfTnTNBOWRhMXR88/LU39lHpuIiwVRwvvLNnSt2ls67Xp2Hc7Clta6uvb2mZOeW5OrgcO4PaTeDGZiDvpeHjo+d5SyXtPLfr4wvrJx1N/TJzeUEpgANyydHX675kvpI92+89+0CDlty/dln+0bzOBARCYxMvJ62Mh6ci6fv/AG1Io1wMCsHgU9axeVZyWln9VcHzlvdIduR4QgMVn3QOlDz90msAAMBAqymtdcpjAADBEYACYITAAzBAYAGYIDAAzBAaAGQIDwAyBAWCGwAAwQ2AAmCEwAMwQGABmCAwAMwQGgBkCA8AMgQFghsAAMENgAJghMADMEBgAZggMADMEBoAZAgPADIEBYIbAADBDYACYITAAzBAYAGYIDAAzBAaAGQIDwAyBAWDmH5ZZpVVcju9yAAAAAElFTkSuQmCC) no-repeat 100% 0;
+  float: left;                   /* IE5/Mac: shrink-wrap the anchor; cancelled below for everyone else */
+  /* no width: the tab shrink-wraps its label, which is what sliding doors are for */
+  /* images/tab-right.png: the right door, 400px wide and 300px tall, wide enough for any label */
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAAEsCAYAAADtt+XCAAAE2ElEQVR42u3dvUpbYRjA8eetp9hoS6sExxZKsb0tQbwC8QbEVTJ0Kla6BGrTjHEpbtZrcHDQ1eNHIBqw+TjdnBRzziAZfr8x40vgz/OcvCdpp9VoBUBEpEgOgQe+F3GXUjq87Obt9dXN/P7zg6NO4XgAeMxwNIiTs+O47feivrDUvLg+X9lY2xqk8XgsIAA86aqbx97+bqRIpzf93nIajUcCAsBk08jwX+z8asSr2blmGo6GAgJAqUnkR/trZFHoBwCTW3xbj/na68iKEBAAyvn4/nNkhQkEgJKymUxAAKgYkbDCAqCkIgoTCAAVJxABAaD8CFL4FRYAVVZYJhAAoupDdAEBoMIMYoUFQJVHIFZYAJhAAAjPQACY6hWWi4QAVL5IaIUFgJvoAMRzvQvLAAJAlavoVlgAVPwZrxUWAN6FBYAVFgDTvcJykRAAKywAvAsLgGl/BmICAaDSRUITCADhVSYAWGEBMNUrLA/RAQgrLABcJARgiv+R0KtMAAgrLAC8zh2AaV9hvXAMAFQhIAAICAACAoCAACAgACAgAAgIAAICgIAAICAAICAACAgAAgKAgAAgIAAgIAAICAACAoCAACAgACAgAAgIAAICgIAAICAAICAACAgAAgKAgAAgIAAgIAAICAACAoCAACAgACAgAAgIAAICgIAAgIAAICAACAgAAgKAgACAgAAgIAAICAACAoCAAICAACAgAAgIAAICgIAAgIAAICAACAgAAgKAgACAgAAgIAAICAACAoCAAICAACAgAAgIAAICgIAAgIAAICAACAgAAgKAgDgCAAQEAAEBQEAAEBAAEBAABAQAAQFAQAAQEAAQEAAEBAABAUBAABAQABAQAAQEAAEBQEAAEBAAEBAABAQAAQFAQAAQEAAQEAAEBAABAUBAABAQABAQAAQEAAEBQEAAEBAAEBAAnkX25+/+b8cARESkSA6BB74XcZdSOrzs5u311c38/vODo07heAB4zHA0iJOz47jt96K+sNS8uD5f2VjbGqSiKAQEgCdddfP42dmNFHF60+8tCwgAk08jw0F829uO2mytKSAAlJxELuJ7q+FXWACUs/iuHvNzbwQEgPI+ffgiIACUl828FBAAwk10AAQEAAEBQEAAQEAAEBAABAQAAQFAQABAQAAQEAAEBAABAUBAAEBAABAQAAQEAAEBQEAAQEAAEBAABAQAAQFAQABAQAAQEAAEBAABAUBAAEBAABAQAAQEAAEBQEAAQEAAEBAABAQAAQEAAQFAQAAQEAAEBAABAQABAUBAABAQAAQEAAEBAAEBQEAAEBAABAQAAQEAAQFAQAAQEAAEBAABAQABAUBAABAQAAQEAAEBAAEBQEAAEBAABAQAAQEAAQFAQAAQEAAEBAABcQQACAgAAgKAgAAgIAAgIAAICAACAoCAACAgACAgAAgIAAICgIAAICAAICAACAgAAgKAgAAgIAAgIAAICAACAoCAACAgACAgAAgIAAICgIAAICAAICAACAgAAgKAgAAgIAAgIAAICAACAoCAAICAACAgAAgIAAICgIAAgIAAICAACAgAAgKAgACAgAAgIAAICAACAoCAAICAACAgAAgIAAICgIAAgIAAICAACAgAAgKAgACAgAAgIAAICAACAoCAAEAZ/wE0je6Yutxf6QAAAABJRU5ErkJggg==) no-repeat 100% 0;
   border: 0;
-  padding: 6px 11px 5px 0;
+  padding: 6px 15px 5px 4px;
   font: bold 12px/18px "Trebuchet MS", Verdana, sans-serif;
   color: #333;
   text-decoration: none;
 }
+/* Commented Backslash Hack hides rule from IE5-Mac \*/
+#nav li a { float: none; }
+/* End IE5-Mac hack */
 #nav li a:hover { color: #0063dc; }
 /* the current tab: white doors, 1px taller so it covers the strip's bottom rule
    and bleeds into the page */
-#nav #current { background-position: 0 -40px; }
-#nav #current a { background-position: 100% -40px; padding-bottom: 6px; color: #000; }
+#nav #current { background-position: 0 -150px; }
+#nav #current a { background-position: 100% -150px; padding-bottom: 6px; color: #000; }
 #search { float: right; margin-top: 1px; color: #333; }
 #search label { font-size: 11px; font-weight: bold; margin-right: 4px; }
 /* the Go button: dark, with a 1px light/dark border faking the bevel */
@@ -97,6 +101,7 @@ a:visited { color: #2e67c7; }
   border-color: #999 #222 #222 #999;
   padding: 3px 6px;
   vertical-align: middle;
+  height: 26px;                  /* match the 26px field beside it */
 }
 /* the field: Windows XP's blue-grey 1px box, big 16px text like Flickr's search */
 #search .wf-input {
@@ -177,7 +182,7 @@ a:visited { color: #2e67c7; }
 #footer .wf-label { float: left; }
 #footer .wf-small { font-size: 10px; color: #666; }
 /* 80x15 "valid" buttons, the antipixel kind */
-.w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; margin: 8px 2px 0; border: 1px solid #666; background: #f0f0f0; color: #333; }
+.w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; white-space: nowrap; margin: 8px 2px 0; border: 1px solid #666; background: #f0f0f0; color: #333; }
 </style>
 </head>
 <body>

@@ -38,37 +38,77 @@ p { max-inline-size: 60ch; }
 }
 .region { padding: var(--space-s); margin-block-start: var(--space-s); }
 
-/* header + nav: mobile-first, wraps by itself */
+/* header + nav: mobile-first. On phones: logo + Menu button in one row,
+   nav and search behind the button (2017's toggle, still the 2023 pattern) */
 .masthead {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem var(--space-s);
+}
+.wf-logo { white-space: nowrap; flex-shrink: 0; }
+.menu-toggle { min-block-size: 44px; padding: 0 1rem; }   /* 44px tap target */
+.site-menu { display: none; flex-basis: 100%; }
+.site-menu.is-open {
+  display: grid;
   gap: var(--space-s);
+  padding-block: 0.5rem 0.25rem;
+  max-block-size: calc(100svh - 6rem);   /* a tall menu scrolls inside the sticky header */
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .wf-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
   margin: 0; padding: 0; list-style: none;
 }
-.search { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; flex: 0 1 24rem; }
-.search label { font-size: var(--step--1); }
-.search .wf-input { flex: 1 1 8rem; min-inline-size: 0; block-size: 2.25em; }
+.wf-nav a { display: flex; align-items: center; min-block-size: 44px; }
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.search label { font-size: var(--step--1); flex-basis: 100%; }
+.search .wf-input { flex: 1 1 8rem; min-inline-size: 0; block-size: 44px; }
+.search .wf-btn { min-block-size: 44px; }
 
 .hero .wf-btn { margin-block-start: 0.25rem; }
 
 /* page layout, mobile first: one column, sidebar falls under main */
 .layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);   /* a long nowrap tag can't widen the column */
   gap: var(--gutter);
   margin-block-start: var(--space-s);
 }
 .layout > .region { margin-block-start: 0; }
 
-/* the ONE viewport query: room for a sidebar beside main */
+/* the ONE viewport query: room for a sidebar beside main, and for the menu inline */
 @media (min-width: 760px) {
   .layout { grid-template-columns: minmax(0, 1fr) 18rem; }
+
+  .masthead { flex-wrap: nowrap; }
+  .menu-toggle { display: none; }
+  .site-menu, .site-menu.is-open {
+    display: flex;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    align-items: center;
+    gap: var(--space-s);
+    padding: 0;
+    max-block-size: none;
+    overflow: visible;
+  }
+  nav { display: flex; align-items: center; gap: 0.5rem; }
+  nav .wf-label { margin: 0; }
+  .wf-nav { display: flex; flex-wrap: nowrap; gap: 0.75rem; }
+  .wf-nav a { min-block-size: 0; }
+  .search { margin-inline-start: auto; flex: 0 1 18rem; min-inline-size: 0; flex-wrap: nowrap; }
+  .search label {   /* visually hidden; the input keeps a placeholder */
+    position: absolute;
+    inline-size: 1px; block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .search .wf-input { block-size: 2.25em; }
+  .search .wf-btn { min-block-size: 0; }
 }
 
 .cards { display: grid; gap: var(--space-s); }
@@ -89,7 +129,7 @@ p { max-inline-size: 60ch; }
   margin-block-end: 0.25rem;
 }
 .card p { margin-block-end: 0.5rem; }
-.card .more { font-size: var(--step--1); }
+.card .more { display: inline-block; padding-block: 0.75rem; font-size: var(--step--1); }  /* 44px tap row */
 
 /* the tag says which shape the card picked */
 .card .wf-label { grid-column: 1 / -1; justify-self: start; margin-block-end: 0; }
@@ -98,7 +138,7 @@ p { max-inline-size: 60ch; }
 /* the card's own breakpoint: 28rem of CONTAINER, wherever the card lives */
 @container (min-width: 28rem) {
   .card {
-    grid-template-columns: 40% 1fr;    /* image left, text right */
+    grid-template-columns: 10rem 1fr;  /* image left, text right */
     align-items: start;
     column-gap: 1rem;
   }
@@ -109,7 +149,16 @@ p { max-inline-size: 60ch; }
 /* sidebar bits */
 .news { margin: 0 0 var(--space-s); padding: 0; list-style: none; }
 .news li { padding-block: 0.4rem; border-block-end: 1px solid rgba(255, 255, 255, .08); }  /* hairline */
+.news a { display: block; padding-block: 0.75rem 0.375rem; }   /* the whole row is the tap target */
 .news .date { display: block; font-size: var(--step--1); color: #8A8F98; }
+main > .wf-label {   /* one line, clipped: a table box ignores max-inline-size, a fit-content block doesn't */
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .sidebar > h2 { margin-block-start: var(--space-m); }
 .featured-tag { margin-block-end: 0.5rem; font-weight: bold; }
 .wf-ad {
@@ -184,6 +233,14 @@ body > .wrap > header.region {
   backdrop-filter: blur(12px);
   border-radius: 16px;
 }
+/* the header's tag sits on its border: no row of its own (the sticky header is its positioned ancestor) */
+body > .wrap > header.region > .wf-label {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  transform: translateY(-50%);
+  margin: 0;
+}
 
 /* hero: no box, just the glow, gradient headline and a lead paragraph */
 .hero { background: none; border-color: transparent; }
@@ -243,6 +300,20 @@ body > .wrap > header.region {
   transition: color .16s;
 }
 .wf-nav a:hover { color: var(--text); }
+/* menu button: the ghost pill, like the search button */
+.menu-toggle {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 9999px;
+  color: var(--text);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 510;
+  cursor: pointer;
+}
+.menu-toggle:hover { background: rgba(255, 255, 255, .08); }
+.menu-toggle[aria-expanded="true"] { border-color: var(--accent); }
+.menu-toggle:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
 
 /* pill buttons: the CTA wears the accent gradient and glows on hover */
 .wf-btn {
@@ -288,21 +359,24 @@ body > .wrap > header.region {
     <span class="wf-label">header</span>
     <div class="masthead">
       <a class="wf-logo" href="#">Quillobar</a>
-      <nav>
-        <span class="wf-label">nav</span>
-        <ul class="wf-nav">
-          <li><a href="#">Snorf</a></li>
-          <li><a href="#">Plinth</a></li>
-          <li><a href="#">Wobbet</a></li>
-          <li><a href="#">Garnicle</a></li>
-          <li><a href="#">Zumm</a></li>
-        </ul>
-      </nav>
-      <form class="search" role="search" onsubmit="return false">
-        <label for="q">Find a flump</label>
-        <input class="wf-input" id="q" type="search">
-        <button class="wf-btn" type="submit">Go</button>
-      </form>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <div class="site-menu" id="site-menu">
+        <nav>
+          <span class="wf-label">nav</span>
+          <ul class="wf-nav">
+            <li><a href="#">Snorf</a></li>
+            <li><a href="#">Plinth</a></li>
+            <li><a href="#">Wobbet</a></li>
+            <li><a href="#">Garnicle</a></li>
+            <li><a href="#">Zumm</a></li>
+          </ul>
+        </nav>
+        <form class="search" role="search" onsubmit="return false">
+          <label for="q">Find a flump</label>
+          <input class="wf-input" id="q" type="search" placeholder="Search">
+          <button class="wf-btn" type="submit">Go</button>
+        </form>
+      </div>
     </div>
   </header>
 
@@ -387,5 +461,15 @@ body > .wrap > header.region {
 
 </div>
 
+<script>
+  // menu button: flip aria-expanded, show/hide the menu it controls (no Esc, no light-dismiss: that's 2026's popover)
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+  });
+</script>
 </body>
 </html>
