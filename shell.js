@@ -698,8 +698,41 @@ new ResizeObserver(() => renderStage()).observe(els.area);
 new ResizeObserver(() => placeMilestones()).observe(els.track);
 document.fonts.ready.then(placeMilestones);
 
+/* ---------- theme ---------- */
+
+// No stored choice: each load starts from the system setting (CSS color-scheme: light dark
+// already renders it before this runs). A click pins the page to the other mode until reload;
+// while unpinned, a system change is followed live. The example page in the frame keeps its own look.
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+const themeButton = $("theme");
+let pinnedTheme = null;
+
+const ICON_MOON = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const ICON_SUN = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+
+function currentTheme() {
+  return pinnedTheme ?? (darkQuery.matches ? "dark" : "light");
+}
+
+function renderTheme() {
+  if (pinnedTheme) document.documentElement.dataset.theme = pinnedTheme;
+  else delete document.documentElement.dataset.theme;
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  themeButton.innerHTML = (next === "dark" ? ICON_MOON : ICON_SUN) + `<span>${next === "dark" ? "Dark" : "Light"}</span>`;
+  themeButton.setAttribute("aria-label", `Switch to ${next} mode`);
+}
+
+themeButton.addEventListener("click", () => {
+  pinnedTheme = currentTheme() === "dark" ? "light" : "dark";
+  renderTheme();
+});
+darkQuery.addEventListener("change", () => {
+  if (!pinnedTheme) renderTheme();
+});
+
 /* ---------- boot ---------- */
 
+renderTheme();
 readHash();
 buildTimeline();
 renderGuides();
