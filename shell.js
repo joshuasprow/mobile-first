@@ -380,13 +380,54 @@ function updateGuideStates() {
   const era = ERAS[state.i];
   const lines = era.rules.filter((r) => r.kind !== "band");
   const visible = els.guides.clientWidth;
+  // Target positions (not the animated ones), so rows are decided once per change.
+  const flags = [];
+  const offRight = [];
   guidePool.forEach((d, k) => {
     const r = lines[k];
     if (!r) return;
     d.classList.toggle("is-on", ruleIsOn(r, state.w));
+    d.querySelector(".flag span").textContent = r.label;
     const off = r.at * state.s > visible - 4;
     d.classList.toggle("is-off-right", off);
-    if (off) d.style.setProperty("--edge", `${visible - 2}px`);
+    d.classList.remove("is-merged");
+    if (off) {
+      d.style.setProperty("--edge", `${visible - 2}px`);
+      offRight.push({ d, r });
+      return;
+    }
+    const x = r.at * state.s;
+    const w = d.firstElementChild.offsetWidth;
+    // min/sniff flags hang right of their line, unless that would run past the ruler's end.
+    const right = r.kind === "min" || r.kind === "sniff";
+    const hangsRight = right && x + w + 1 <= visible;
+    d.classList.toggle("is-flip", right && !hangsRight);
+    flags.push({ el: d, left: hangsRight ? x + 1 : x - w - 1, w });
+  });
+  // Everything past the ruler's end shares one flag at the edge: "max 768 · max 1024".
+  if (offRight.length) {
+    const [first, ...rest] = offRight;
+    rest.forEach(({ d }) => d.classList.add("is-merged"));
+    first.d.querySelector(".flag span").textContent = offRight.map(({ r }) => r.label).join(" · ");
+    const w = first.d.firstElementChild.offsetWidth;
+    flags.push({ el: first.d, left: visible - 2 - w - 1, w });
+  }
+  const band = era.rules.find((r) => r.kind === "band");
+  const bandEl = els.guides.querySelector(".band");
+  if (band && bandEl) {
+    const flag = bandEl.firstElementChild;
+    const w = flag.offsetWidth;
+    const left = Math.max(0, Math.min(band.from * state.s + 6, visible - w - 2));
+    flag.style.left = `${left - band.from * state.s}px`;
+    flags.push({ el: bandEl, left, w });
+  }
+
+  // Two rows; a flag drops to the second when it would touch one already placed.
+  const rowEnds = [-Infinity, -Infinity];
+  flags.sort((a, b) => a.left - b.left).forEach((f) => {
+    const row = f.left >= rowEnds[0] + 4 ? 0 : 1;
+    rowEnds[row] = Math.max(rowEnds[row], f.left + f.w);
+    f.el.style.setProperty("--flag-row", row);
   });
 }
 
@@ -456,9 +497,24 @@ function statusText(era, w) {
     : `<strong>Base styles only.</strong> This is the phone layout; nothing to undo.${extra}`;
 }
 
+// Room left of the grip, which is wider on touch screens.
+const availWidth = () => els.area.clientWidth - els.grip.offsetWidth - 2;
+
 function measure() {
-  const avail = els.area.clientWidth - 20; // leave room for the grip
-  state.s = Math.min(1, avail / state.w);
+  state.s = Math.min(1, availWidth() / state.w);
+}
+
+// Navigate the frame with location.replace so era changes add no history entries;
+// otherwise the browser's Back button walks the frame while the shell stays put.
+let frameSrc = null;
+function showInFrame(src) {
+  if (src === frameSrc) return;
+  frameSrc = src;
+  try {
+    els.view.contentWindow.location.replace(new URL(src, location.href).href);
+  } catch {
+    els.view.src = src;
+  }
 }
 
 function renderStage() {
@@ -470,10 +526,8 @@ function renderStage() {
   const h = els.area.clientHeight;
 
   const src = sourceFor(era, state.w);
-  if (els.view.getAttribute("src") !== src) {
-    els.view.setAttribute("src", src);
-    els.view.title = `${era.year} example page${src === era.mobileSrc ? " (mobile site)" : ""}`;
-  }
+  showInFrame(src);
+  els.view.title = `${era.year} example page${src === era.mobileSrc ? " (mobile site)" : ""}`;
   els.view.style.width = `${lw}px`;
   els.view.style.height = `${Math.ceil(h / scale)}px`;
   els.view.style.transform = scale === 1 ? "" : `scale(${scale})`;
@@ -489,6 +543,17 @@ function renderStage() {
   updateGuideStates();
 }
 
+function linkItem(text, href) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.textContent = text;
+  li.append(a);
+  return li;
+}
+
 function renderNotes(animate) {
   const era = ERAS[state.i];
   const fill = () => {
@@ -500,16 +565,11 @@ function renderNotes(animate) {
     $("n-how").innerHTML = era.how;
     $("n-phone").innerHTML = era.phone;
     $("n-code").textContent = era.code;
-    $("n-sources").replaceChildren(...era.sources.map(([text, href]) => {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = href;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = text;
-      li.append(a);
-      return li;
-    }));
+    $("n-sources").replaceChildren(...era.sources.map(([text, href]) => linkItem(text, href)));
+    const prev = state.i > 0 ? ERAS[state.i - 1].year : -Infinity;
+    const around = MILESTONES.filter((m) => m.y > prev && m.y <= era.year + 1);
+    $("n-around").replaceChildren(...around.map((m) => linkItem(m.title, m.url)));
+    $("n-around").parentElement.classList.toggle("is-empty", !around.length);
     els.notes.scrollTop = 0;
   };
   if (!animate) return fill();
@@ -606,7 +666,7 @@ els.grip.addEventListener("pointerdown", (e) => {
   // 1:1 while the frame fits; past the area's edge, the strip up to the window edge covers the rest.
   const move = (ev) => {
     const x = ev.clientX - left;
-    const avail = els.area.clientWidth - 20;
+    const avail = availWidth();
     const strip = Math.max(1, innerWidth - left - avail);
     setWidth(x <= avail ? x : avail + ((x - avail) * (MAX_W - avail)) / strip);
   };

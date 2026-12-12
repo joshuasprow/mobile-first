@@ -56,6 +56,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
@@ -131,7 +132,7 @@ kbd {
 
 .desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+  grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -209,7 +210,7 @@ kbd {
 .canvas {
   position: relative;
   display: grid;
-  grid-template-rows: 54px minmax(0, 1fr);
+  grid-template-rows: 74px minmax(0, 1fr);
   min-height: 0;
   padding-right: 24px;
 }
@@ -297,6 +298,10 @@ kbd {
   transition: width 200ms var(--ease-out);
 }
 .grip:hover span, .is-dragging .grip span { width: 14px; }
+@media (pointer: coarse) {
+  .grip { width: 30px; }
+  .grip span { width: 18px; height: 56px; }
+}
 
 /* Guides: breakpoint lines drawn over ruler and frame. */
 .guides {
@@ -328,7 +333,7 @@ kbd {
 
 .bp .flag {
   position: absolute;
-  top: 3px;
+  top: calc(3px + var(--flag-row, 0) * 21px);
   display: flex;
   align-items: center;
   gap: 3px;
@@ -360,6 +365,8 @@ kbd {
 
 .bp.is-off-right { transform: translateX(var(--edge)); }
 .bp.is-off-right::after { display: none; }
+.bp.is-off-right .flag, .bp.is-flip .flag { right: 1px; left: auto; }
+.bp.is-merged .flag { display: none; }
 
 /* A fluid range: a band rather than a line. */
 .band {
@@ -375,7 +382,8 @@ kbd {
 }
 .band .flag {
   position: absolute;
-  top: 3px;
+  line-height: 1.2;
+  top: calc(3px + var(--flag-row, 0) * 21px);
   left: 6px;
   font-family: var(--mono);
   font-size: 0.625rem;
@@ -391,7 +399,9 @@ kbd {
 /* ---------- notes ---------- */
 
 .notes {
-  border-left: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  grid-column: 1;
+  grid-row: 1;
   background: var(--paper);
   padding: 18px 24px 28px;
   overflow-y: auto;
@@ -513,6 +523,8 @@ kbd {
   align-items: center;
   border-top: 2px solid var(--ink);
   background: var(--paper);
+  /* viewport-fit=cover: keep stops clear of the home indicator / gesture bar and side notches */
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 .step {
@@ -535,9 +547,20 @@ kbd {
 }
 .track-scroll::-webkit-scrollbar { display: none; }
 
+/* Geometry in custom properties so touch screens can get larger targets.
+   Milestone rows sit above the line and never reach the stops below it. */
+.timeline {
+  --row-h: 19px;
+  --pill-h: 17px;
+  --line-y: 72px;
+}
+@media (pointer: coarse) {
+  .timeline { --row-h: 30px; --pill-h: 26px; --line-y: 104px; }
+}
+
 .track {
   position: relative;
-  height: 132px;
+  height: calc(var(--line-y) + 60px);
   min-width: 760px;
   margin: 0 56px;
 }
@@ -546,7 +569,7 @@ kbd {
   position: absolute;
   left: 0;
   right: 0;
-  top: 72px;
+  top: var(--line-y);
   height: 2px;
   background: var(--ink);
 }
@@ -558,7 +581,10 @@ kbd {
   transition: width 700ms var(--ease-out);
 }
 
-.stops, .milestones { list-style: none; margin: 0; padding: 0; }
+.milestones { list-style: none; margin: 0; padding: 0; }
+/* Stops draw over milestone stems and diamonds, and only they take taps there. */
+.stops { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.stops li { pointer-events: auto; }
 
 .stops li, .milestones li, .yeartick {
   position: absolute;
@@ -566,13 +592,13 @@ kbd {
 }
 
 .yeartick {
-  top: 68px;
+  top: calc(var(--line-y) - 4px);
   width: 1px;
   height: 10px;
   background: var(--ink-2);
 }
 
-.stops li { top: 63px; transform: translateX(-50%); }
+.stops li { top: calc(var(--line-y) - 9px); transform: translateX(-50%); }
 
 .stops button {
   display: grid;
@@ -620,21 +646,26 @@ kbd {
 /* Rows are assigned in shell.js so labels never collide. */
 .milestones li {
   --row: 0;
-  --stem: calc(55px - var(--row) * 19px);
-  top: calc(var(--row) * 19px);
+  --stem: calc(var(--line-y) - var(--row) * var(--row-h) - var(--pill-h));
+  top: calc(var(--row) * var(--row-h));
   transform: translateX(-50%);
   display: grid;
   justify-items: center;
+  pointer-events: none; /* only the pill is a link; the stem must not eat taps */
 }
 .milestones .ml {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill-h);
   font-size: 0.6875rem;
   line-height: 1.2;
   color: var(--ink-2);
   white-space: nowrap;
-  padding: 1px 5px;
+  padding: 1px 6px;
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 13px;
   text-decoration: none;
   transition: border-color 150ms, color 150ms;
 }
@@ -659,7 +690,7 @@ kbd {
 /* ---------- narrow screens (a stakeholder opening the link on a phone) ---------- */
 
 @media (max-width: 900px) {
-  body { height: auto; min-height: 100dvh; padding-bottom: 144px; }
+  body { height: auto; min-height: 100dvh; padding-bottom: calc(144px + env(safe-area-inset-bottom)); }
   .masthead { padding: 12px 16px 10px; }
   .masthead h1 { font-size: 1.1875rem; }
   .hint { display: none; }
@@ -669,10 +700,21 @@ kbd {
   .guides { right: 16px; }
   .canvas { height: 72svh; }
   .presets button { padding: 4px 7px; }
-  .notes { border-left: 0; border-top: 2px solid var(--ink); padding: 18px 16px 28px; overflow: visible; }
+  .notes { grid-column: auto; grid-row: auto; border-right: 0; border-top: 2px solid var(--ink); padding: 18px 16px 28px; overflow: visible; }
   .era-year { font-size: 2.75rem; }
   .timeline { position: fixed; inset: auto 0 0 0; z-index: 5; }
   .step { width: 40px; }
+}
+@media (max-width: 900px) and (pointer: coarse) {
+  body { padding-bottom: calc(176px + env(safe-area-inset-bottom)); }
+}
+/* Small phones: the fixed bar keeps only the stops; this era's milestones move into the notes. */
+.around, .around.is-empty { display: none; }
+@media (max-width: 600px) {
+  .timeline { --line-y: 20px; }
+  .milestones { display: none; }
+  body { padding-bottom: calc(98px + env(safe-area-inset-bottom)); }
+  .around { display: block; }
 }
 
 .is-booting *, .is-booting *::before, .is-booting *::after { transition: none !important; }
