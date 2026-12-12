@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T02:34:43.303424+00:00",
+  "title": "Design System: What “mobile-first” means, 1998 to today",
+  "extensions": {
+    "colorMeta": {
+      "vellum": {
+        "role": "neutral",
+        "displayName": "Vellum",
+        "canonical": "oklch(96.1% 0.008 91.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 91.5)",
+          "oklch(26.4% 0.008 91.5)",
+          "oklch(37.9% 0.008 91.5)",
+          "oklch(49.3% 0.008 91.5)",
+          "oklch(60.7% 0.008 91.5)",
+          "oklch(72.1% 0.008 91.5)",
+          "oklch(83.6% 0.008 91.5)",
+          "oklch(95.0% 0.008 91.5)"
+        ]
+      },
+      "vellum-shade": {
+        "role": "neutral",
+        "displayName": "Vellum Shade",
+        "canonical": "oklch(92.5% 0.014 93.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 93.0)",
+          "oklch(26.4% 0.014 93.0)",
+          "oklch(37.9% 0.014 93.0)",
+          "oklch(49.3% 0.014 93.0)",
+          "oklch(60.7% 0.014 93.0)",
+          "oklch(72.1% 0.014 93.0)",
+          "oklch(83.6% 0.014 93.0)",
+          "oklch(95.0% 0.014 93.0)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "oklch(99.7% 0.004 91.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 91.4)",
+          "oklch(26.4% 0.004 91.4)",
+          "oklch(37.9% 0.004 91.4)",
+          "oklch(49.3% 0.004 91.4)",
+          "oklch(60.7% 0.004 91.4)",
+          "oklch(72.1% 0.004 91.4)",
+          "oklch(83.6% 0.004 91.4)",
+          "oklch(95.0% 0.004 91.4)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(24.8% 0.010 268.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 268.3)",
+          "oklch(26.4% 0.010 268.3)",
+          "oklch(37.9% 0.010 268.3)",
+          "oklch(49.3% 0.010 268.3)",
+          "oklch(60.7% 0.010 268.3)",
+          "oklch(72.1% 0.010 268.3)",
+          "oklch(83.6% 0.010 268.3)",
+          "oklch(95.0% 0.010 268.3)"
+        ]
+      },
+      "graphite-soft": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "oklch(46.1% 0.013 269.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 269.4)",
+          "oklch(26.4% 0.013 269.4)",
+          "oklch(37.9% 0.013 269.4)",
+          "oklch(49.3% 0.013 269.4)",
+          "oklch(60.7% 0.013 269.4)",
+          "oklch(72.1% 0.013 269.4)",
+          "oklch(83.6% 0.013 269.4)",
+          "oklch(95.0% 0.013 269.4)"
+        ]
+      },
+      "pencil-line": {
+        "role": "neutral",
+        "displayName": "Pencil Line",
+        "canonical": "oklch(82.7% 0.019 89.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.019 89.4)",
+          "oklch(26.4% 0.019 89.4)",
+          "oklch(37.9% 0.019 89.4)",
+          "oklch(49.3% 0.019 89.4)",
+          "oklch(60.7% 0.019 89.4)",
+          "oklch(72.1% 0.019 89.4)",
+          "oklch(83.6% 0.019 89.4)",
+          "oklch(95.0% 0.019 89.4)"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Redline",
+        "canonical": "oklch(54.0% 0.185 31.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.091 31.6)",
+          "oklch(26.4% 0.118 31.6)",
+          "oklch(37.9% 0.145 31.6)",
+          "oklch(49.3% 0.172 31.6)",
+          "oklch(60.7% 0.172 31.6)",
+          "oklch(72.1% 0.145 31.6)",
+          "oklch(83.6% 0.118 31.6)",
+          "oklch(95.0% 0.091 31.6)"
+        ]
+      },
+      "redline-ink": {
+        "role": "primary",
+        "displayName": "Redline Ink",
+        "canonical": "oklch(47.1% 0.164 31.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.080 31.4)",
+          "oklch(26.4% 0.104 31.4)",
+          "oklch(37.9% 0.128 31.4)",
+          "oklch(49.3% 0.152 31.4)",
+          "oklch(60.7% 0.152 31.4)",
+          "oklch(72.1% 0.128 31.4)",
+          "oklch(83.6% 0.104 31.4)",
+          "oklch(95.0% 0.080 31.4)"
+        ]
+      },
+      "vellum-night": {
+        "role": "neutral",
+        "displayName": "Vellum (night)",
+        "canonical": "oklch(20.5% 0.006 271.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 271.1)",
+          "oklch(26.4% 0.006 271.1)",
+          "oklch(37.9% 0.006 271.1)",
+          "oklch(49.3% 0.006 271.1)",
+          "oklch(60.7% 0.006 271.1)",
+          "oklch(72.1% 0.006 271.1)",
+          "oklch(83.6% 0.006 271.1)",
+          "oklch(95.0% 0.006 271.1)"
+        ]
+      },
+      "vellum-shade-night": {
+        "role": "neutral",
+        "displayName": "Vellum Shade (night)",
+        "canonical": "oklch(26.4% 0.010 268.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 268.3)",
+          "oklch(26.4% 0.010 268.3)",
+          "oklch(37.9% 0.010 268.3)",
+          "oklch(49.3% 0.010 268.3)",
+          "oklch(60.7% 0.010 268.3)",
+          "oklch(72.1% 0.010 268.3)",
+          "oklch(83.6% 0.010 268.3)",
+          "oklch(95.0% 0.010 268.3)"
+        ]
+      },
+      "sheet-night": {
+        "role": "neutral",
+        "displayName": "Sheet (night)",
+        "canonical": "oklch(23.5% 0.008 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 264.4)",
+          "oklch(26.4% 0.008 264.4)",
+          "oklch(37.9% 0.008 264.4)",
+          "oklch(49.3% 0.008 264.4)",
+          "oklch(60.7% 0.008 264.4)",
+          "oklch(72.1% 0.008 264.4)",
+          "oklch(83.6% 0.008 264.4)",
+          "oklch(95.0% 0.008 264.4)"
+        ]
+      },
+      "graphite-night": {
+        "role": "neutral",
+        "displayName": "Graphite (night)",
+        "canonical": "oklch(92.5% 0.010 87.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 87.5)",
+          "oklch(26.4% 0.010 87.5)",
+          "oklch(37.9% 0.010 87.5)",
+          "oklch(49.3% 0.010 87.5)",
+          "oklch(60.7% 0.010 87.5)",
+          "oklch(72.1% 0.010 87.5)",
+          "oklch(83.6% 0.010 87.5)",
+          "oklch(95.0% 0.010 87.5)"
+        ]
+      },
+      "graphite-soft-night": {
+        "role": "neutral",
+        "displayName": "Soft Graphite (night)",
+        "canonical": "oklch(72.8% 0.010 93.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 93.6)",
+          "oklch(26.4% 0.010 93.6)",
+          "oklch(37.9% 0.010 93.6)",
+          "oklch(49.3% 0.010 93.6)",
+          "oklch(60.7% 0.010 93.6)",
+          "oklch(72.1% 0.010 93.6)",
+          "oklch(83.6% 0.010 93.6)",
+          "oklch(95.0% 0.010 93.6)"
+        ]
+      },
+      "pencil-line-night": {
+        "role": "neutral",
+        "displayName": "Pencil Line (night)",
+        "canonical": "oklch(36.7% 0.011 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 264.4)",
+          "oklch(26.4% 0.011 264.4)",
+          "oklch(37.9% 0.011 264.4)",
+          "oklch(49.3% 0.011 264.4)",
+          "oklch(60.7% 0.011 264.4)",
+          "oklch(72.1% 0.011 264.4)",
+          "oklch(83.6% 0.011 264.4)",
+          "oklch(95.0% 0.011 264.4)"
+        ]
+      },
+      "rule-night": {
+        "role": "neutral",
+        "displayName": "Rule (night)",
+        "canonical": "oklch(42.0% 0.012 267.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 267.2)",
+          "oklch(26.4% 0.012 267.2)",
+          "oklch(37.9% 0.012 267.2)",
+          "oklch(49.3% 0.012 267.2)",
+          "oklch(60.7% 0.012 267.2)",
+          "oklch(72.1% 0.012 267.2)",
+          "oklch(83.6% 0.012 267.2)",
+          "oklch(95.0% 0.012 267.2)"
+        ]
+      },
+      "rule-strong-night": {
+        "role": "neutral",
+        "displayName": "Rule Strong (night)",
+        "canonical": "oklch(64.0% 0.009 271.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 271.3)",
+          "oklch(26.4% 0.009 271.3)",
+          "oklch(37.9% 0.009 271.3)",
+          "oklch(49.3% 0.009 271.3)",
+          "oklch(60.7% 0.009 271.3)",
+          "oklch(72.1% 0.009 271.3)",
+          "oklch(83.6% 0.009 271.3)",
+          "oklch(95.0% 0.009 271.3)"
+        ]
+      },
+      "redline-night": {
+        "role": "primary",
+        "displayName": "Redline (night)",
+        "canonical": "oklch(68.2% 0.170 33.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.083 33.1)",
+          "oklch(26.4% 0.108 33.1)",
+          "oklch(37.9% 0.133 33.1)",
+          "oklch(49.3% 0.158 33.1)",
+          "oklch(60.7% 0.158 33.1)",
+          "oklch(72.1% 0.133 33.1)",
+          "oklch(83.6% 0.108 33.1)",
+          "oklch(95.0% 0.083 33.1)"
+        ]
+      },
+      "redline-ink-night": {
+        "role": "primary",
+        "displayName": "Redline Ink (night)",
+        "canonical": "oklch(76.5% 0.141 34.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.069 34.1)",
+          "oklch(26.4% 0.090 34.1)",
+          "oklch(37.9% 0.110 34.1)",
+          "oklch(49.3% 0.131 34.1)",
+          "oklch(60.7% 0.131 34.1)",
+          "oklch(72.1% 0.110 34.1)",
+          "oklch(83.6% 0.090 34.1)",
+          "oklch(95.0% 0.069 34.1)"
+        ]
+      },
+      "code-ground": {
+        "role": "neutral",
+        "displayName": "Code Ground",
+        "canonical": "oklch(24.8% 0.010 268.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 268.3)",
+          "oklch(26.4% 0.010 268.3)",
+          "oklch(37.9% 0.010 268.3)",
+          "oklch(49.3% 0.010 268.3)",
+          "oklch(60.7% 0.010 268.3)",
+          "oklch(72.1% 0.010 268.3)",
+          "oklch(83.6% 0.010 268.3)",
+          "oklch(95.0% 0.010 268.3)"
+        ]
+      },
+      "code-ground-night": {
+        "role": "neutral",
+        "displayName": "Code Ground (night)",
+        "canonical": "oklch(16.8% 0.004 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 264.4)",
+          "oklch(26.4% 0.004 264.4)",
+          "oklch(37.9% 0.004 264.4)",
+          "oklch(49.3% 0.004 264.4)",
+          "oklch(60.7% 0.004 264.4)",
+          "oklch(72.1% 0.004 264.4)",
+          "oklch(83.6% 0.004 264.4)",
+          "oklch(95.0% 0.004 264.4)"
+        ]
+      },
+      "code-text": {
+        "role": "neutral",
+        "displayName": "Code Text",
+        "canonical": "oklch(93.9% 0.007 97.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 97.4)",
+          "oklch(26.4% 0.007 97.4)",
+          "oklch(37.9% 0.007 97.4)",
+          "oklch(49.3% 0.007 97.4)",
+          "oklch(60.7% 0.007 97.4)",
+          "oklch(72.1% 0.007 97.4)",
+          "oklch(83.6% 0.007 97.4)",
+          "oklch(95.0% 0.007 97.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Era Year",
+        "purpose": "The era year in the notes, in Redline."
+      },
+      "headline": {
+        "displayName": "Era Title",
+        "purpose": "Era title; masthead title at 800/1.375rem."
+      },
+      "title": {
+        "displayName": "Note Heading",
+        "purpose": "Note headings, code caption, sources heading."
+      },
+      "body": {
+        "displayName": "Notes",
+        "purpose": "Era notes and status line."
+      },
+      "label": {
+        "displayName": "Measurement",
+        "purpose": "Ruler numbers, flags, preset widths, readout. Mono means measurement."
+      }
+    },
+    "shadows": [
+      {
+        "name": "specimen-lift",
+        "value": "0 1px 2px var(--shadow-near), 0 10px 30px -12px var(--shadow-far)",
+        "purpose": "The example frame only (light: graphite 8%/25%; dark: black 35%/60%)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Guide slides and arrow flips (600ms), stop scale (400ms), progress line (700ms), notes swap (250–400ms)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "600px"
+      },
+      {
+        "name": "stacked",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Width Preset",
+      "kind": "button",
+      "refersTo": "preset-button",
+      "description": "Stage width preset; the pressed one marks the current width.",
+      "html": "<div class=\"ds-presets\"><button class=\"ds-preset\" type=\"button\"><b>320</b> first iPhone</button><button class=\"ds-preset\" type=\"button\" aria-pressed=\"true\"><b>375</b> phone</button><button class=\"ds-preset\" type=\"button\"><b>768</b> tablet</button></div>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-presets{display:flex;gap:6px;flex-wrap:wrap}.ds-preset{font:13px/1.4 'Atkinson Hyperlegible Next',system-ui,sans-serif;border:1px solid var(--line);background:var(--sheet);border-radius:4px;padding:4px 9px 5px;color:var(--ink-2);cursor:pointer;transition:border-color 150ms,color 150ms,background-color 150ms}.ds-preset b{font:600 12px 'Martian Mono',ui-monospace,monospace;color:var(--ink);margin-right:2px}.ds-preset:hover{border-color:var(--ink-2);color:var(--ink)}.ds-preset:focus-visible{outline:2px solid var(--red);outline-offset:2px}.ds-preset[aria-pressed=true]{border-color:var(--red);background:var(--red-wash);color:var(--red-ink)}.ds-preset[aria-pressed=true] b{color:var(--red-ink)}"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "preset-button",
+      "description": "Masthead light/dark switch; names the mode it switches to.",
+      "html": "<button class=\"ds-toggle\" type=\"button\" aria-label=\"Switch to dark mode\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><span>Dark</span></button>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);color:var(--ink);font:13px 'Atkinson Hyperlegible Next',system-ui,sans-serif;cursor:pointer;transition:border-color 150ms}.ds-toggle:hover{border-color:var(--ink-2)}.ds-toggle:focus-visible{outline:2px solid var(--red);outline-offset:2px}"
+    },
+    {
+      "name": "Ruler Flag",
+      "kind": "custom",
+      "refersTo": "ruler-flag",
+      "description": "Breakpoint marker; arrow shows which side the rule applies to, fills when the rule is on.",
+      "html": "<div class=\"ds-flags\"><span class=\"ds-flag\"><svg viewBox=\"0 0 10 8\" width=\"10\" height=\"8\" aria-hidden=\"true\"><path d=\"M9 4H1m3-3L1 4l3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>max 768</span><span class=\"ds-flag ds-flag-on\"><svg viewBox=\"0 0 10 8\" width=\"10\" height=\"8\" aria-hidden=\"true\" style=\"transform:rotate(180deg)\"><path d=\"M9 4H1m3-3L1 4l3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>min 600</span></div>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-flags{display:flex;gap:12px}.ds-flag{display:inline-flex;align-items:center;gap:3px;padding:2px 6px 3px;font:600 10px/1.2 'Martian Mono',ui-monospace,monospace;color:var(--red-ink);background:var(--paper);border:1.5px solid var(--red);border-radius:3px;transition:background-color 200ms,color 200ms}.ds-flag-on{background:var(--red);color:var(--sheet)}"
+    },
+    {
+      "name": "Timeline Stop",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Era stop on the bottom timeline; the current one fills Redline with a halo.",
+      "html": "<div class=\"ds-stops\"><button class=\"ds-stop\" type=\"button\"><span class=\"ds-dot\"></span><span class=\"ds-yr\">2010</span><span class=\"ds-nm\">Responsive</span></button><button class=\"ds-stop\" type=\"button\" aria-current=\"step\"><span class=\"ds-dot\"></span><span class=\"ds-yr\">2011</span><span class=\"ds-nm\">Mobile-first</span></button></div>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-stops{display:flex;gap:24px;background:var(--paper);padding:12px}.ds-stop{display:grid;justify-items:center;gap:2px;border:0;background:none;padding:0 4px 4px;min-width:64px;cursor:pointer;color:var(--ink)}.ds-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);transition:transform 400ms cubic-bezier(.16,1,.3,1)}.ds-yr{font:800 17px/1.1 'Bricolage Grotesque',sans-serif;margin-top:4px}.ds-nm{font:12px 'Atkinson Hyperlegible Next',sans-serif;color:var(--ink-2)}.ds-stop:hover .ds-dot{transform:scale(1.15)}.ds-stop:focus-visible{outline:2px solid var(--red);outline-offset:2px}.ds-stop[aria-current=step] .ds-dot{background:var(--red);border-color:var(--red);transform:scale(1.2);box-shadow:0 0 0 4px var(--paper),0 0 0 5.5px var(--red)}.ds-stop[aria-current=step] .ds-yr{color:var(--red)}.ds-stop[aria-current=step] .ds-nm{color:var(--ink);font-weight:700}"
+    },
+    {
+      "name": "Milestone Pill",
+      "kind": "chip",
+      "refersTo": "milestone-pill",
+      "description": "Dated milestone above the timeline; links to its source.",
+      "html": "<a class=\"ds-pill\" href=\"#\"><b>2013</b>Bootstrap 3</a>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-pill{display:inline-flex;align-items:center;min-height:17px;font:11px/1.2 'Atkinson Hyperlegible Next',sans-serif;color:var(--ink-2);padding:1px 6px;background:var(--paper);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color 150ms,color 150ms}.ds-pill b{font:600 9px 'Martian Mono',monospace;color:var(--ink);margin-right:3px}.ds-pill:hover{color:var(--red-ink);border-color:var(--red)}.ds-pill:focus-visible{outline:2px solid var(--red);outline-offset:2px}"
+    },
+    {
+      "name": "Meaning Box",
+      "kind": "card",
+      "refersTo": "meaning-box",
+      "description": "One sentence of what mobile-first means in the current era.",
+      "html": "<p class=\"ds-meant\"><span>Mobile-first means:</span> <strong>Start with the smallest screen: decide what matters most, then add layout as space allows.</strong></p>",
+      "css": ":host{--paper:#f4f2ec;--sheet:#fffefb;--ink:#1f2126;--ink-2:#555860;--line:#cbc6b9;--red:#c3321c;--red-ink:#a32614;--red-wash:rgb(195 50 28 / .09);}.ds-meant{margin:0;padding:12px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--sheet);color:var(--ink);font:17px/1.4 'Atkinson Hyperlegible Next',sans-serif;max-width:26rem}.ds-meant span{display:block;font-size:13px;color:var(--ink-2);margin-bottom:2px}"
+    },
+    {
+      "name": "Key Lines",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Always-dark code block with the era's key CSS.",
+      "html": "<pre class=\"ds-code\"><code>@media (min-width: 600px) {\n  .item { float: left; width: 48%; }\n}</code></pre>",
+      "css": ".ds-code{margin:0;padding:12px 14px;background:#1f2126;color:#ecebe6;border-radius:4px;overflow-x:auto;font:11px/1.7 'Martian Mono',ui-monospace,monospace}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Drafting Table",
+    "overview": "The page is a designer's drafting table with one specimen pinned to it. Faintly gridded vellum, graphite ink and one red markup pen frame a live example page that you measure, mark and resize. Everything around the specimen is a measuring instrument: a ruler with tick marks, flags that mark breakpoints in red, a drag handle and a timeline of stops. The specimen itself is the only thing allowed to have a look of its own; each era's example page wears its period's style inside the frame, and the table never imitates it.\n\nDensity is that of a spec sheet: small, precise controls with numbers set in mono, generous reading text in the notes, and one dominant work area. The system runs in light and dark. Dark is the same table at night: graphite paper, warm off-white ink, a lighter redline, and structural rules toned down so the edges stop shouting.\n\nIt never drifts toward a slide deck: no big gradients, hero cards or marketing gloss.",
+    "keyCharacteristics": [
+      "Wireframe instrument around a styled specimen.",
+      "One accent, Redline, reserved for measurement and the current position.",
+      "Flat surfaces; only the specimen frame lifts.",
+      "Mono only for measurements and code.",
+      "Light and dark as equal pairs, following the system setting on load."
+    ],
+    "rules": [
+      {
+        "name": "The One Redline Rule",
+        "body": "Red marks a measurement or the current position: a breakpoint, the handle, the active stop, the pressed width. It is never decoration, never a background area, never a heading colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Rules Rule",
+        "body": "In dark mode, structural borders drop to the muted rule colours; only text keeps full-strength ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Measurement Rule",
+        "body": "Martian Mono appears only on numbers you measure with (px widths, ruler marks, breakpoint labels) and in code. Running text is never mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Lift Rule",
+        "body": "Only the specimen casts a shadow. Controls, panels and the timeline stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "keep the shell wireframe; only the example page inside the frame wears a period look.",
+      "reserve Redline for measurement and current position (The One Redline Rule).",
+      "set every measurement and code sample in Martian Mono, and everything else in Atkinson or Bricolage.",
+      "define every colour as a light/dark pair, and drop structural rules to the muted rule colours in dark mode.",
+      "keep controls at least 24px tall, and larger on coarse pointers (26px pills, a 30px drag handle)."
+    ],
+    "donts": [
+      "drift toward a slide deck: no big gradients, hero cards or marketing gloss.",
+      "add shadows to controls or panels; only the specimen frame lifts (The Single Lift Rule).",
+      "use red for headings, decoration or background areas.",
+      "let the shell imitate an era's style."
+    ]
+  }
+}
