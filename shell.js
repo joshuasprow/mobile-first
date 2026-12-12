@@ -259,7 +259,8 @@ const els = {
   guides: $("guides"),
   canvas: $("canvas"),
   width: $("width"),
-  readout: $("readout"),
+  widthbar: $("widthbar"),
+  zone: $("width-zone"),
   status: $("status"),
   notes: $("notes"),
   stops: $("stops"),
@@ -268,8 +269,9 @@ const els = {
   progress: $("progress"),
   prev: $("prev"),
   next: $("next"),
-  presets: [...document.querySelectorAll(".widths-ticks button")],
+  presets: [...document.querySelectorAll(".widthbar-ticks button")],
 };
+const PRESET_W = els.presets.map((b) => Number(b.dataset.w));
 
 const state = { i: 0, w: 375, s: 1 };
 
@@ -384,20 +386,11 @@ function updateGuideStates() {
   const visible = els.guides.clientWidth;
   // Target positions (not the animated ones), so rows are decided once per change.
   const flags = [];
-  const offRight = [];
   guidePool.forEach((d, k) => {
     const r = lines[k];
     if (!r) return;
     d.classList.toggle("is-on", ruleIsOn(r, state.w));
     d.querySelector(".flag span").textContent = r.label;
-    const off = r.at * state.s > visible - 4;
-    d.classList.toggle("is-off-right", off);
-    d.classList.remove("is-merged");
-    if (off) {
-      d.style.setProperty("--edge", `${visible - 2}px`);
-      offRight.push({ d, r });
-      return;
-    }
     const x = r.at * state.s;
     const w = d.firstElementChild.offsetWidth;
     // min/sniff flags hang right of their line, unless that would run past the ruler's end.
@@ -406,14 +399,6 @@ function updateGuideStates() {
     d.classList.toggle("is-flip", right && !hangsRight);
     flags.push({ el: d, left: hangsRight ? x + 1 : x - w - 1, w });
   });
-  // Everything past the ruler's end shares one flag at the edge: "max 768 · max 1024".
-  if (offRight.length) {
-    const [first, ...rest] = offRight;
-    rest.forEach(({ d }) => d.classList.add("is-merged"));
-    first.d.querySelector(".flag span").textContent = offRight.map(({ r }) => r.label).join(" · ");
-    const w = first.d.firstElementChild.offsetWidth;
-    flags.push({ el: first.d, left: visible - 2 - w - 1, w });
-  }
   const band = era.rules.find((r) => r.kind === "band");
   const bandEl = els.guides.querySelector(".band");
   if (band && bandEl) {
@@ -439,7 +424,9 @@ function renderRuler() {
   els.ruler.classList.toggle("is-coarse", state.s < 0.6);
   els.canvas.style.setProperty("--s", state.s);
   const frag = document.createDocumentFragment();
-  for (let px = step; px * state.s < visible - 30; px += step) {
+  for (let px = step; px <= MAX_W && px * state.s < visible - 30; px += step) {
+    // A preset's label already names its spot; a number beside its stem would collide.
+    if (PRESET_W.some((p) => Math.abs(p - px) * state.s < 30)) continue;
     const n = document.createElement("span");
     n.className = "num";
     n.style.left = `${px * state.s}px`;
@@ -502,8 +489,10 @@ function statusText(era, w) {
 // Room left of the grip, which is wider on touch screens.
 const availWidth = () => els.area.clientWidth - els.grip.offsetWidth - 2;
 
+// One fixed scale: 0-1600 always spans the room left of the grip, so the ruler is also the
+// width input and a breakpoint never moves while the width changes. Never enlarged past 1:1.
 function measure() {
-  state.s = Math.min(1, availWidth() / state.w);
+  state.s = Math.min(1, availWidth() / MAX_W);
 }
 
 // Navigate the frame with location.replace so era changes add no history entries;
@@ -537,9 +526,10 @@ function renderStage() {
   els.grip.style.left = `${dw}px`;
 
   els.width.value = state.w;
-  els.readout.textContent = `${state.w}px`;
+  els.width.setAttribute("aria-valuetext", `${state.w} pixels`);
+  els.widthbar.style.setProperty("--cur", state.w);
   els.presets.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === state.w)));
-  els.status.innerHTML = statusText(era, state.w) + (state.s < 1 ? ` <span>(Shown at ${Math.round(state.s * 100)}% to fit.)</span>` : "");
+  els.status.innerHTML = statusText(era, state.w) + (state.s < 1 ? ` <span>(Shown at ${Math.round(state.s * 100)}%.)</span>` : "");
 
   renderRuler();
   updateGuideStates();
@@ -632,25 +622,34 @@ function setWidth(w) {
 
 /* ---------- input ---------- */
 
-// Each preset is a tick over its width on the slider track.
-els.presets.forEach((b) => b.style.setProperty("--p", (Number(b.dataset.w) - MIN_W) / (MAX_W - MIN_W)));
+// Each preset is a labelled tick over its width on the ruler.
+els.presets.forEach((b) => b.style.setProperty("--w", b.dataset.w));
 
-// Dragging the slider within 8 screen pixels of a tick lands on its preset. Only pointer
-// input snaps: arrow keys step 1px and must be able to leave a preset. (Chrome on Android
-// fires pointercancel once a touch drag starts, so remember the kind of input, not the press.)
-let sliderByPointer = false;
-els.width.addEventListener("pointerdown", () => { sliderByPointer = true; });
-els.width.addEventListener("keydown", () => { sliderByPointer = false; });
-els.width.addEventListener("input", () => {
-  const w = Number(els.width.value);
-  if (sliderByPointer) {
-    const reach = (8 * (MAX_W - MIN_W)) / els.width.clientWidth;
-    const near = els.presets.map((b) => Number(b.dataset.w)).find((p) => Math.abs(p - w) <= reach);
-    if (near) return setWidth(near);
-  }
-  setWidth(w);
-});
+// The keyboard and assistive tech drive the (visually hidden) range: 1px steps, Home, End.
+els.width.addEventListener("input", () => setWidth(Number(els.width.value)));
 els.presets.forEach((b) => b.addEventListener("click", () => setWidth(Number(b.dataset.w))));
+
+// Pointer: press or drag along the bottom of the ruler. Within 8 screen pixels of a tick
+// (16 on touch) the width lands on its preset.
+els.zone.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  els.zone.setPointerCapture(e.pointerId);
+  els.width.focus({ preventScroll: true });
+  const reach = (e.pointerType === "touch" ? 16 : 8) / state.s;
+  const move = (ev) => {
+    const w = (ev.clientX - els.area.getBoundingClientRect().left) / state.s;
+    setWidth(PRESET_W.find((p) => Math.abs(p - w) <= reach) ?? w);
+  };
+  const up = () => {
+    els.zone.removeEventListener("pointermove", move);
+    els.zone.removeEventListener("pointerup", up);
+    els.zone.removeEventListener("pointercancel", up);
+  };
+  move(e);
+  els.zone.addEventListener("pointermove", move);
+  els.zone.addEventListener("pointerup", up);
+  els.zone.addEventListener("pointercancel", up);
+});
 els.prev.addEventListener("click", () => go(state.i - 1));
 els.next.addEventListener("click", () => go(state.i + 1));
 
@@ -682,13 +681,8 @@ els.grip.addEventListener("pointerdown", (e) => {
   els.grip.setPointerCapture(e.pointerId);
   document.body.classList.add("is-dragging");
   const left = els.area.getBoundingClientRect().left;
-  // 1:1 while the frame fits; past the area's edge, the strip up to the window edge covers the rest.
-  const move = (ev) => {
-    const x = ev.clientX - left;
-    const avail = availWidth();
-    const strip = Math.max(1, innerWidth - left - avail);
-    setWidth(x <= avail ? x : avail + ((x - avail) * (MAX_W - avail)) / strip);
-  };
+  // The grip is the thumb's twin below the ruler: same scale, 1:1 with the pointer.
+  const move = (ev) => setWidth((ev.clientX - left) / state.s);
   const up = () => {
     document.body.classList.remove("is-dragging");
     els.grip.removeEventListener("pointermove", move);

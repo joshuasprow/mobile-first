@@ -6,7 +6,7 @@ An interactive walk through nine eras of building websites for small screens. It
 
 ## Presenting it
 
-- **Drag the red handle** (or the width slider, whose labelled ticks jump to common screen sizes) to resize the example. Its real CSS reacts, and the ruler marks each breakpoint. A flag fills in while its rule applies, and the arrows show the direction of the rule: left for desktop-down `max-width`, right for mobile-first `min-width`.
+- **Drag the red handle**, or drag along the bottom of the ruler, to resize the example; the labelled marks on the ruler jump to common screen sizes. The ruler always runs 0 to 1600, so a breakpoint stays put while you resize. Its real CSS reacts, and the ruler marks each breakpoint. A flag fills in while its rule applies, and the arrows show the direction of the rule: left for desktop-down `max-width`, right for mobile-first `min-width`.
 - **Press ← →**, or click the timeline, to step through the eras.
 - **Share a view:** the address records the era and the width, e.g. [`#2011&w=375`](https://joshuasprow.github.io/mobile-first/#2011&w=375).
 - **Timeline milestones** link to their sources, and each era's notes end with a list of sources.

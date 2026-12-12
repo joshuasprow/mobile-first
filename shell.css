@@ -167,97 +167,11 @@ kbd {
 
 .stage {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 10px;
   padding: 16px 0 20px 24px;
   min-width: 0;
   min-height: 0;
-}
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 20px;
-  padding-right: 24px;
-}
-
-/* Width control: one slider whose ticks are the presets, laid out like the ruler below it.
-   Each tick sits over its width on the track; names alternate between two rows so the
-   close pairs (320 and 375) never collide. --thumb is the range thumb's width: the track's
-   usable length is the input's width minus one thumb. */
-.widths {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 0 18px;
-  flex: 1 1 100%;
-  min-width: 0;
-}
-.widths-rail {
-  --thumb: 16px;
-  --row: 17px;
-  position: relative;
-  container: widths / inline-size;
-}
-/* iOS Safari draws a 24px pill thumb; elsewhere it is about 16px. */
-@supports (-webkit-touch-callout: none) { .widths-rail { --thumb: 24px; } }
-.widths-rail input { display: block; width: 100%; height: 24px; margin: calc(2 * var(--row) + 7px) 0 0; }
-@media (pointer: coarse) { .widths-rail input { height: 44px; } }
-.widths-ticks { position: absolute; inset: 0 0 auto; height: calc(2 * var(--row) + 7px); }
-/* Ticks alternate between two rows (320, 768, 1280 up top), so neighbours as close as 320
-   and 375 never collide. Each label hangs from its stem: the first two to the right, the
-   last to the left, the rest centred. */
-.widths-ticks button {
-  --stem: 7px;
-  --hang: -50%;
-  --stem-x: 50%;
-  position: absolute;
-  bottom: 0;
-  left: calc(var(--thumb) / 2 + var(--p) * (100% - var(--thumb)));
-  translate: var(--hang) 0;
-  border: 0;
-  background: none;
-  padding: 0 4px var(--stem);
-  font-size: 0.75rem;
-  line-height: var(--row);
-  white-space: nowrap;
-  color: var(--ink-2);
-  transition: color 150ms;
-}
-.widths-ticks button::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: var(--stem-x);
-  width: 1px;
-  height: var(--stem);
-  background: currentColor;
-}
-.widths-ticks button:nth-child(odd) { --stem: calc(var(--row) + 7px); }
-.widths-ticks button:nth-child(-n + 2) { --hang: -4px; --stem-x: 4px; }
-.widths-ticks button:last-child { --hang: calc(-100% + 5px); --stem-x: calc(100% - 5px); }
-.widths-ticks b {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.widths-ticks button:hover { color: var(--ink); }
-.widths-ticks button[aria-pressed="true"],
-.widths-ticks button[aria-pressed="true"] b { color: var(--red-ink); }
-/* A narrow track keeps only the numbers; the names stay in each button's accessible name. */
-@container widths (width < 26rem) {
-  .widths-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-.widths output {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  min-width: 7ch;
-  text-align: right;
 }
 
 .status {
@@ -274,7 +188,7 @@ kbd {
 .canvas {
   position: relative;
   display: grid;
-  grid-template-rows: 74px minmax(0, 1fr);
+  grid-template-rows: 122px minmax(0, 1fr);
   min-height: 0;
   padding-right: 24px;
 }
@@ -282,15 +196,17 @@ kbd {
 .ruler {
   position: relative;
   border-bottom: 1px solid var(--rule);
+  /* The marks stop at 1600, the end of the scale. */
+  --end: calc(1600px * var(--s) + 1px);
   background:
-    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(50px * var(--s))) left bottom / 100% 8px no-repeat,
-    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(10px * var(--s))) left bottom / 100% 4px no-repeat;
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / var(--end) 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(50px * var(--s))) left bottom / var(--end) 8px no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(10px * var(--s))) left bottom / var(--end) 4px no-repeat;
 }
 .ruler.is-coarse {
   background:
-    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(200px * var(--s))) left bottom / 100% 14px no-repeat,
-    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / 100% 8px no-repeat;
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(200px * var(--s))) left bottom / var(--end) 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / var(--end) 8px no-repeat;
 }
 
 .ruler .num {
@@ -301,6 +217,108 @@ kbd {
   font-size: 0.625rem;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
+}
+
+/* Width input, laid over the ruler at the ruler's scale (--s, always room ÷ 1600).
+   Rows, top to bottom: breakpoint flags (from .guides), preset labels in two alternating
+   rows so 320 and 375 never collide, the ruler's numbers and marks. The ruler's bottom
+   edge is the track: a dashed stub below 320, Redline fill up to the current width (--cur),
+   and the thumb on the edge straight above the frame's grip. The native range is visually
+   hidden; it carries focus, the keyboard and the accessible value. */
+.widthbar {
+  --cur: 375;
+  position: absolute;
+  inset: 0 24px auto 0;
+  height: 122px;
+  container: widthbar / inline-size;
+  pointer-events: none;
+}
+.widthbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(320px * var(--s));
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--ink-2) 0 3px, transparent 3px 6px);
+}
+.widthbar-zone {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: calc(1600px * var(--s) + 10px);
+  height: 40px;
+  cursor: ew-resize;
+  touch-action: none;
+  pointer-events: auto;
+}
+@media (pointer: coarse) { .widthbar-zone { height: 48px; bottom: -14px; } }
+.widthbar-fill {
+  position: absolute;
+  left: calc(320px * var(--s));
+  bottom: -1px;
+  width: calc((var(--cur) - 320) * var(--s) * 1px);
+  height: 3px;
+  background: var(--red);
+}
+.widthbar-thumb {
+  position: absolute;
+  left: calc(var(--cur) * var(--s) * 1px);
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.widthbar:has(input:focus-visible) .widthbar-thumb { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--red); }
+.widthbar-ticks button {
+  --stem: 28px;
+  position: absolute;
+  left: calc(var(--w) * var(--s) * 1px);
+  bottom: var(--stem);
+  translate: -4px 0;
+  border: 0;
+  background: var(--paper);
+  padding: 0 4px;
+  font-size: 0.6875rem;
+  line-height: 24px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  pointer-events: auto;
+  border-radius: 2px;
+  transition: color 150ms;
+}
+.widthbar-ticks button:nth-child(odd) { --stem: 52px; }
+.widthbar-ticks button::after {
+  content: "";
+  pointer-events: none; /* stems are drawing, not targets: the track under them stays draggable */
+  position: absolute;
+  left: 4px;
+  top: 100%;
+  width: 1px;
+  height: var(--stem);
+  background: currentColor;
+  opacity: 0.7;
+}
+/* The last label hangs left of its stem so it stays over the scale. */
+.widthbar-ticks button:last-child { translate: calc(-100% + 5px) 0; }
+.widthbar-ticks button:last-child::after { left: auto; right: 4px; }
+.widthbar-ticks b {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.widthbar-ticks button:hover,
+.widthbar-ticks button:hover b { color: var(--ink); }
+.widthbar-ticks button[aria-pressed="true"],
+.widthbar-ticks button[aria-pressed="true"] b { color: var(--red-ink); }
+.widthbar-ticks button[aria-pressed="true"]::after { opacity: 1; width: 2px; }
+/* A narrow ruler keeps only the numbers; each button keeps its name for screen readers. */
+@container widthbar (width < 30rem) {
+  .widthbar-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 .frame-area {
@@ -427,10 +445,7 @@ kbd {
 .bp.is-fixed .flag { color: var(--ink); border-color: var(--ink-2); }
 .bp.is-fixed.is-on .flag { background: var(--ink); color: var(--sheet); }
 
-.bp.is-off-right { transform: translateX(var(--edge)); }
-.bp.is-off-right::after { display: none; }
-.bp.is-off-right .flag, .bp.is-flip .flag { right: 1px; left: auto; }
-.bp.is-merged .flag { display: none; }
+.bp.is-flip .flag { right: 1px; left: auto; }
 
 /* A fluid range: a band rather than a line. */
 .band {
@@ -761,8 +776,8 @@ kbd {
   .hint + .theme-toggle { margin-left: auto; }
   .desk { grid-template-columns: minmax(0, 1fr); }
   .stage { padding: 14px 0 18px 16px; }
-  .toolbar, .status, .canvas { padding-right: 16px; }
-  .guides { right: 16px; }
+  .status, .canvas { padding-right: 16px; }
+  .guides, .widthbar { right: 16px; }
   .canvas { height: 72svh; }
   .notes { grid-column: auto; grid-row: auto; border-right: 0; border-top: 2px solid var(--rule); padding: 18px 16px 28px; overflow: visible; }
   .era-year { font-size: 2.75rem; }

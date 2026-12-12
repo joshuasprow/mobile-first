@@ -10,7 +10,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="shell.css?v=21">
+  <link rel="stylesheet" href="shell.css?v=22">
 </head>
 <body class="is-booting">
   <header class="masthead">
@@ -21,22 +21,6 @@
 
   <main class="desk">
     <section class="stage" aria-label="Example page">
-      <div class="toolbar">
-        <div class="widths">
-          <div class="widths-rail">
-            <div class="widths-ticks" role="group" aria-label="Screen width presets">
-              <button type="button" data-w="320"><b>320</b> <span class="widths-name">first iPhone</span></button>
-              <button type="button" data-w="375"><b>375</b> <span class="widths-name">phone</span></button>
-              <button type="button" data-w="768"><b>768</b> <span class="widths-name">tablet</span></button>
-              <button type="button" data-w="1024"><b>1024</b> <span class="widths-name">laptop</span></button>
-              <button type="button" data-w="1280"><b>1280</b> <span class="widths-name">desktop</span></button>
-              <button type="button" data-w="1600"><b>1600</b> <span class="widths-name">wide</span></button>
-            </div>
-            <input id="width" type="range" min="320" max="1600" step="1" value="375" aria-label="Screen width in pixels">
-          </div>
-          <output for="width" id="readout">375px</output>
-        </div>
-      </div>
       <p class="status" id="status" aria-live="polite"></p>
       <div class="canvas" id="canvas">
         <div class="ruler" id="ruler" aria-hidden="true"></div>
@@ -47,6 +31,22 @@
           <div class="grip" id="grip" aria-hidden="true"><span></span></div>
         </div>
         <div class="guides" id="guides" aria-hidden="true"></div>
+        <!-- The width input lives in the ruler: preset ticks over the numbers, the ruler's bottom
+             edge is the track, and the thumb sits straight above the frame's grip. -->
+        <div class="widthbar" id="widthbar">
+          <div class="widthbar-zone" id="width-zone" aria-hidden="true"></div>
+          <div class="widthbar-fill" aria-hidden="true"></div>
+          <div class="widthbar-ticks" role="group" aria-label="Screen width presets">
+            <button type="button" data-w="320"><b>320</b> <span class="widthbar-name">first iPhone</span></button>
+            <button type="button" data-w="375"><b>375</b> <span class="widthbar-name">phone</span></button>
+            <button type="button" data-w="768"><b>768</b> <span class="widthbar-name">tablet</span></button>
+            <button type="button" data-w="1024"><b>1024</b> <span class="widthbar-name">laptop</span></button>
+            <button type="button" data-w="1280"><b>1280</b> <span class="widthbar-name">desktop</span></button>
+            <button type="button" data-w="1600"><b>1600</b> <span class="widthbar-name">wide</span></button>
+          </div>
+          <input id="width" class="visually-hidden" type="range" min="320" max="1600" step="1" value="375" aria-label="Screen width in pixels">
+          <span class="widthbar-thumb" aria-hidden="true"></span>
+        </div>
       </div>
     </section>
 
@@ -93,6 +93,6 @@
     </button>
   </nav>
 
-  <script src="shell.js?v=21"></script>
+  <script src="shell.js?v=22"></script>
 </body>
 </html>

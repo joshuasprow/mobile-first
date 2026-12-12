@@ -125,7 +125,7 @@ It never drifts toward a slide deck: no big gradients, hero cards or marketing g
 A restrained palette: tinted paper neutrals and graphite, with one red that means "measured here" or "you are here". Every role is a light/dark pair, written in CSS as `light-dark()` and chosen by `color-scheme`.
 
 ### Primary
-- **Redline** (`primary`; light `#c3321c`, dark `#ef6a4f`): breakpoint lines and flags, the drag handle, the active timeline stop and the progress line, the width slider's filled track, focus rings and text selection.
+- **Redline** (`primary`; light `#c3321c`, dark `#ef6a4f`): breakpoint lines and flags, the drag handle, the active timeline stop and the progress line, the filled stretch of the ruler's edge and its thumb, focus rings and text selection.
 - **Redline Ink** (light `#a32614`, dark `#ff8f75`): red used as text, such as the quoted "mobile-first" in the title, flag labels and the current width tick. It is a darker (or, in dark mode, lighter) step of Redline so text keeps AA contrast.
 
 ### Neutral
@@ -156,7 +156,7 @@ A restrained palette: tinted paper neutrals and graphite, with one red that mean
 - **Headline** (700, 1.625rem, 1.15, -0.02em): the era title. The masthead title uses 800 at 1.375rem.
 - **Title** (700, 0.9375rem): note headings, the code caption and the sources heading.
 - **Body** (400, 1rem, 1.5): era notes and the status line, at a measure of 65ch or less.
-- **Label** (Martian Mono 600, 0.625–0.875rem, tabular numerals): ruler numbers, flag labels, width ticks and the width readout.
+- **Label** (Martian Mono 600, 0.625–0.875rem, tabular numerals): ruler numbers, flag labels and width ticks.
 
 ### Named Rules
 **The Mono Means Measurement Rule.** Martian Mono appears only on numbers you measure with (px widths, ruler marks, breakpoint labels) and in code. Running text is never mono.
@@ -165,7 +165,7 @@ A restrained palette: tinted paper neutrals and graphite, with one red that mean
 
 On wide screens the desk is two columns. The notes sit on the left (20–26rem, with their own scroll) and the stage fills the rest. The masthead runs above both and the timeline below. Under 900px it becomes one column: stage first, then the notes, with the timeline fixed to the bottom. Under 600px the fixed timeline keeps only its stops, and the milestones move into the notes as "Around this time".
 
-The stage stacks the width control (a slider with the presets as ticks), a status line, a 74px ruler, and the frame area. The ruler and the breakpoint guides share the frame's scale (`--s`), so a guide sits exactly where its breakpoint falls on the specimen. Gutters are 24px (16px narrow). Inner gaps step through 4, 6, 10, 12, 18 and 22px. The bottom bar and page padding respect safe-area insets.
+The stage stacks a status line, a 122px ruler, and the frame area. The ruler has one fixed scale (`--s`, the room left of the grip divided by 1600, never above 1), and the breakpoint guides and the frame share it: 0 to 1600 always spans the stage, a guide sits exactly where its breakpoint falls on the specimen, and nothing moves along the ruler while the width changes. Gutters are 24px (16px narrow). Inner gaps step through 4, 6, 10, 12, 18 and 22px. The bottom bar and page padding respect safe-area insets.
 
 ## Elevation & Depth
 
@@ -211,7 +211,7 @@ Instrument-precise: small, exact, numbers in mono, quiet until touched.
 - **Code block:** Code Ground in both modes with Code Text in Martian Mono at 0.6875rem, 4px radius, scrolling sideways.
 
 ### Inputs / Fields
-- **Width slider:** the native range input, coloured Redline through `accent-color`, with the readout beside it in Martian Mono 600. The width presets are ticks over the track, laid out like the ruler: a 1px stem down to the width and a label with the width in Martian Mono and the device in Soft Graphite. Labels alternate between two rows so close pairs (320 and 375) never collide; on a narrow track only the numbers show. Clicking a tick jumps to its width, the current one turns Redline Ink, and a pointer drag within 8px of a tick lands on it (arrow keys still step 1px).
+- **Width input (in the ruler):** the ruler is the slider. Its rows, top to bottom: breakpoint flags, preset labels, numbers and marks. Each preset is a label with the width in Martian Mono and the device in Soft Graphite, on a Paper chip, with a 1px stem down to its width; labels alternate between two rows so close pairs (320 and 375) never collide, and a narrow ruler shows only the numbers (a number that would sit beside a preset's stem is left out). The ruler's bottom edge is the track: a dashed Soft Graphite stub below 320, a 3px Redline fill up to the current width, and a 14px Redline thumb ringed in Paper, straight above the frame's grip. Press or drag along the bottom of the ruler (within 8px of a preset, 16px on touch, it lands on the preset); click a label to jump. A visually hidden native range carries focus (a Redline ring round the thumb), the arrow keys (1px), Home and End, and the value for screen readers. There is no separate readout: the current preset turns Redline Ink.
 
 ### Navigation
 - **Keyboard:** ← → step through eras from anywhere, including inside the example page.
