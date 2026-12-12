@@ -636,14 +636,14 @@ function setWidth(w) {
 els.presets.forEach((b) => b.style.setProperty("--p", (Number(b.dataset.w) - MIN_W) / (MAX_W - MIN_W)));
 
 // Dragging the slider within 8 screen pixels of a tick lands on its preset. Only pointer
-// drags snap: arrow keys step 1px and must be able to leave a preset.
-let sliderDrag = false;
-els.width.addEventListener("pointerdown", () => { sliderDrag = true; });
-addEventListener("pointerup", () => { sliderDrag = false; });
-addEventListener("pointercancel", () => { sliderDrag = false; });
+// input snaps: arrow keys step 1px and must be able to leave a preset. (Chrome on Android
+// fires pointercancel once a touch drag starts, so remember the kind of input, not the press.)
+let sliderByPointer = false;
+els.width.addEventListener("pointerdown", () => { sliderByPointer = true; });
+els.width.addEventListener("keydown", () => { sliderByPointer = false; });
 els.width.addEventListener("input", () => {
   const w = Number(els.width.value);
-  if (sliderDrag) {
+  if (sliderByPointer) {
     const reach = (8 * (MAX_W - MIN_W)) / els.width.clientWidth;
     const near = els.presets.map((b) => Number(b.dataset.w)).find((p) => Math.abs(p - w) <= reach);
     if (near) return setWidth(near);
