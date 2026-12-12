@@ -213,17 +213,19 @@ if (/iPhone|iPod|Android|BlackBerry/
     rules: [],
     meant: "Start from the smallest, least capable context, then respond to what the device can actually do: the space each component has, touch or mouse, and the user’s own settings.",
     ask: "“Mobile-first, please.” Today that should mean: works in one hand, on a slow connection, in dark mode, with large text.",
-    how: "No layout rule looks at the screen width. The page and each card respond to their own container. Capability queries check for a touch pointer, hover, and the user’s colour-scheme and motion preferences. <code>dvh</code> units and safe-area insets deal with phone browser bars and notches. The strip at the top of the example shows what your device reports.",
-    phone: "Open this link on a phone and the strip reads <code>pointer: coarse</code>, and tap targets grow. Phones have carried most web traffic since 2016, so the small screen is the default case, not the special one.",
-    code: `body > .page { container: page / inline-size; }
-@container page (min-width: 45.5rem) {
-  .layout { grid-template-columns: minmax(0, 1fr) 18rem; }
+    how: "No layout rule looks at the screen width. The page, its header and each card respond to their own container. On a narrow header the nav and search live in a native <code>popover</code> anchored to the menu button with CSS anchor positioning; on a wide one the same markup lays out inline. Capability queries check for a touch pointer, hover, colour scheme and motion, <code>light-dark()</code> and <code>oklch()</code> carry the palette, and <code>dvh</code> units and safe-area insets handle phone browser bars and notches. The strip under the header shows what your device reports.",
+    phone: "Open this link on a phone: the header stays one 44px row, the menu opens over the page, the strip reads <code>pointer: coarse</code>, and tap targets grow. Phones have carried most web traffic since 2016, so the small screen is the default case, not the special one.",
+    code: `header { container: masthead / inline-size; }
+.menu { position-anchor: --menu-btn;      /* a [popover] */
+  position-area: bottom span-left; }
+@container masthead (min-width: 56rem) {
+  .menu { display: flex; position: static; } /* inline */
 }
 @media (pointer: coarse) { a, button { min-block-size: 44px; } }
-@media (prefers-color-scheme: dark) { :root { --wf-paper: #1b1c1f; } }
-body { min-block-size: 100dvh;
-  padding-inline: max(1rem, env(safe-area-inset-left)); }`,
+:root { --accent: light-dark(oklch(50% .1 195), oklch(80% .09 195)); }`,
     sources: [
+      ["The Popover API (MDN)", "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"],
+      ["CSS anchor positioning (MDN)", "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning"],
       ["The pointer media feature (MDN)", "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer"],
       ["env() and safe-area insets (MDN)", "https://developer.mozilla.org/en-US/docs/Web/CSS/env"],
       ["Small, large and dynamic viewport units (Can I use)", "https://caniuse.com/viewport-unit-variants"],
@@ -471,7 +473,7 @@ function statusText(era, w) {
     return `<strong>No viewport tag:</strong> the phone lays this out ${lw}px wide and shrinks it to ${Math.round((w / lw) * 100)}%.`;
   }
   if (!era.rules.length) {
-    return `<strong>No screen-width queries at all.</strong> The page and its cards measure their own containers; touch, hover, colour scheme and motion come from capability queries.`;
+    return `<strong>No screen-width queries at all.</strong> The page, its header and its cards measure their own containers; touch, hover, colour scheme and motion come from capability queries.`;
   }
   const fixed = era.rules.find((r) => r.kind === "fixed");
   if (fixed) {
