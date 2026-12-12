@@ -5,7 +5,7 @@
 <!-- viewport-fit=cover: draw under the notch and the home bar, then pad back with env() -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quillobar · 2026 · ask the device, not the width</title>
-<link rel="stylesheet" href="wire.css?v=2">
+<link rel="stylesheet" href="wire.css?v=3">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <style>
@@ -33,7 +33,7 @@
   --shadow-lift: 0 2px 4px light-dark(rgb(28 27 31 / .05), rgb(0 0 0 / .3)),
                  0 16px 32px -12px light-dark(rgb(28 27 31 / .2), rgb(0 0 0 / .6));
 
-  /* the wireframe annotations (.wf-img, .wf-ad, .wf-label) keep wire.css's paint;
+  /* the wireframe annotations (.wf-img, .wf-ad) keep wire.css's paint;
      these were the old prefers-color-scheme swap, now light-dark() tokens */
   --wf-ink-2: light-dark(#5d5d63, #a9a7a1);
   --wf-line: light-dark(#b9b7b1, #5a5960);
@@ -69,21 +69,6 @@ h1, h2, h3 { text-wrap: balance; }   /* no orphan word dangling on a phone */
 p { max-inline-size: 60ch; text-wrap: pretty; }
 h1 { font-size: var(--step-4); max-inline-size: 18ch; }
 h2 { font-size: var(--step-2); }
-/* Region tags sit ON the border, like a fieldset legend: annotation without spending a row */
-.region, .card { position: relative; }
-.region > .wf-label:first-child,
-.card > .wf-label {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 1rem;
-  translate: 0 -50%;
-  margin: 0;
-  z-index: 1;
-  max-inline-size: calc(100% - 2rem);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -102,22 +87,12 @@ body > .page {
   padding-block-start: max(1rem, env(safe-area-inset-top));
   padding-block-end: max(1.5rem, env(safe-area-inset-bottom));
 }
-.region { padding: var(--space-s); padding-block-start: calc(var(--space-s) + 0.25rem); }
+.region { padding: var(--space-s); }
 .footer { margin-block-start: auto; }  /* short page, tall phone: footer still sits at the bottom */
 .footer p { margin: 0; }
 
 /* ---- the capabilities readout: every value below is CSS, no script ---- */
-.caps { padding-block: 0.9rem 0.6rem; }
-.caps .wf-label { display: inline-flex; align-items: center; gap: 0.4em; }
-.caps .wf-label::before {          /* a "live" dot; it only pulses if motion is welcome */
-  content: "";
-  inline-size: 0.6em;
-  block-size: 0.6em;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 1.6s ease-in-out infinite;
-}
-@keyframes pulse { 50% { opacity: 0.2; } }
+.caps { padding-block: 0.6rem; }
 .caps-list {
   display: flex;
   flex-wrap: wrap;
@@ -147,7 +122,6 @@ body > .page {
   padding-block: 0.6rem;
   padding-inline: var(--space-s) 0.6rem;
 }
-.page > header > .wf-label::after { content: " · menu in a popover"; }
 .masthead {
   display: flex;
   align-items: center;
@@ -210,7 +184,6 @@ body > .page {
 
 /* the header itself is wide enough: the same markup becomes an inline bar, no popover needed */
 @container masthead (min-width: 56rem) {
-  .page > header > .wf-label::after { content: " · inline"; }
   .menu-btn { display: none; }
   .menu {
     display: flex;             /* beats the UA's [popover]:not(:popover-open) { display: none } */
@@ -276,9 +249,6 @@ body > .page {
 .card p { margin-block-end: 0.5rem; }
 .card .more { font-size: var(--step--1); }
 
-/* the tag says which shape the card picked */
-.card .wf-label::after { content: " · stacked"; }
-
 /* the card's own breakpoint: 28rem of CONTAINER, wherever the card lives */
 @container (min-width: 28rem) {
   .card {
@@ -287,7 +257,6 @@ body > .page {
     column-gap: 1rem;
   }
   .card .wf-img { aspect-ratio: 4 / 3; }
-  .card .wf-label::after { content: " · side by side"; }
 }
 
 /* sidebar bits */
@@ -584,7 +553,6 @@ a {
 <div class="page">
 
   <header class="region wf-box">
-    <span class="wf-label">header</span>
     <div class="masthead">
       <a class="wf-logo" href="#">Quillobar</a>
       <button class="menu-btn" type="button" popovertarget="menu" aria-label="Menu">
@@ -610,7 +578,6 @@ a {
   </header>
 
   <section class="caps region wf-box" aria-label="What this device reports">
-    <span class="wf-label">this device says</span>
     <ul class="caps-list">
       <li class="cap-pointer">pointer: </li>
       <li class="cap-hover">hover: </li>
@@ -620,7 +587,6 @@ a {
   </section>
 
   <section class="hero region wf-box">
-    <span class="wf-label">hero</span>
     <h1>Frabjous vintle for the modern plorp</h1>
     <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
     <a class="wf-btn" href="#">Snorkle now</a>
@@ -629,12 +595,10 @@ a {
   <div class="layout">
 
     <main class="region wf-box">
-      <span class="wf-label">main · @container page ≥ 45.5rem</span>
       <h2 class="wf-sr">Our flumps</h2>
       <div class="cards">
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img dom-tines" role="img" aria-label="Vorpal tines"></div>
             <div>
               <h3>Vorpal tines</h3>
@@ -645,7 +609,6 @@ a {
         </div>
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img dom-sprocket" role="img" aria-label="Glimmer sprocket"></div>
             <div>
               <h3>Glimmer sprocket</h3>
@@ -656,7 +619,6 @@ a {
         </div>
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img dom-kit" role="img" aria-label="Dweeble kit"></div>
             <div>
               <h3>Dweeble kit</h3>
@@ -669,11 +631,9 @@ a {
     </main>
 
     <aside class="sidebar region wf-box">
-      <span class="wf-label">sidebar</span>
       <p class="featured-tag">Featured</p>
       <div class="card-slot">
         <article class="card wf-box">
-          <span class="wf-label">same component</span>
           <div class="wf-img dom-sprocket" role="img" aria-label="Glimmer sprocket"></div>
           <div>
             <h3>Glimmer sprocket</h3>
@@ -699,7 +659,6 @@ a {
   </div>
 
   <footer class="footer region wf-box">
-    <span class="wf-label">footer</span>
     <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
   </footer>
 

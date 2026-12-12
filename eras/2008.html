@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Quillobar :: Frabjous vintle for the modern plorp</title>
 <!-- no viewport meta: an iPhone draws this at 980px wide and zooms out -->
-<link rel="stylesheet" href="wire.css?v=2" type="text/css" />
+<link rel="stylesheet" href="wire.css?v=3" type="text/css" />
 <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
 <link rel="alternate" type="application/rss+xml" title="Quillobar: Latest blather" href="/blather.rss" />
 <style type="text/css">
@@ -99,8 +99,6 @@ a:hover { color: #ff6600; }
 #nav li:hover a { background-position: 100% -40px; color: #1d2f5a; }
 #nav li:first-child { background-position: 0 -80px; }  /* current tab: white, joins the page */
 #nav li:first-child a { background-position: 100% -80px; color: #1d2f5a; }
-#nav .wf-label { float: right; margin-top: 6px; }
-#nav li.wf-label { padding: 0 5px; background: var(--wf-tag-bg); }  /* annotation tag: keep wire.css's look, not a tab */
 
 /* --- images that failed to load: IE7's broken-image box ---
    Every product shot and slide here is an <img> whose file is missing, so
@@ -123,7 +121,6 @@ a:hover { color: #ff6600; }
   margin: 0 0 20px;
 }
 #carousel .wf-img { height: 300px; }
-#carousel .tag { position: absolute; top: 8px; right: 8px; }  /* top-right: the slide's broken-image icon and alt text own the top-left */
 #hero {
   position: absolute;  /* caption box sits over the slide */
   top: 60px;
@@ -207,7 +204,6 @@ a:hover { color: #ff6600; }
 /* the movie's slot with no plug-in installed: the browser draws a grey box
    with a puzzle piece and a download prompt where the movie should be */
 #flash { width: 300px; height: 250px; margin-bottom: 16px; position: relative; background: #ededed; border: 1px solid #a0a0a0; }
-#flash .wf-label { position: absolute; top: 6px; left: 6px; }
 #flash p { padding-top: 100px; text-align: center; font: 11px Tahoma, Verdana, Arial, sans-serif; color: #333; }
 #flash .plugin {
   display: block;
@@ -220,11 +216,9 @@ a:hover { color: #ff6600; }
 /* a glossy banner: one image, gradient, gloss and type baked in */
 #ad {
   width: 300px; height: 100px; line-height: 100px;
-  position: relative;  /* anchor for the size tag */
   background: #0c2f60 url(data:image/png;base64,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) no-repeat 0 0;  /* plonkwell-300x100.png */
   border: 1px solid #0a2447;
 }
-#ad .wf-label { position: absolute; top: 6px; left: 6px; }
 
 /* --- footer clears both columns: a grey band of small print --- */
 #footer {
@@ -241,7 +235,7 @@ a:hover { color: #ff6600; }
 <div id="wrap">
 
   <div id="header" class="clearfix">
-    <div id="logo"><a class="wf-logo" href="#">Quillobar</a> <span class="wf-label">header</span></div>
+    <div id="logo"><a class="wf-logo" href="#">Quillobar</a></div>
     <div id="toolbox">
       <p id="toplinks" class="wf-small">
         <a id="mobilelink" href="2008-m.html" onclick="if (parent !== window) { parent.postMessage({ w: 375 }, '*'); return false; }">Mobile site</a>
@@ -260,12 +254,10 @@ a:hover { color: #ff6600; }
     <li><a href="#">Wobbet</a></li>
     <li><a href="#">Garnicle</a></li>
     <li><a href="#">Zumm</a></li>
-    <li class="wf-label">nav</li>
   </ul>
 
   <div id="carousel">
     <div class="wf-img" role="img" aria-label="Quillobar hero">Quillobar hero</div>
-    <span class="wf-label tag">carousel 960×300 · slide 1 of 4</span>
     <div id="hero">
       <h1>Frabjous vintle for the modern plorp</h1>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
@@ -277,7 +269,6 @@ a:hover { color: #ff6600; }
   </div>
 
   <div id="content" class="clearfix">
-    <p><span class="wf-label">content 620px</span></p>
     <h2 class="wf-sr">Our flumps</h2>
     <div class="item">
       <div class="wf-img" role="img" aria-label="Vorpal tines">Vorpal tines</div>
@@ -297,7 +288,6 @@ a:hover { color: #ff6600; }
   </div>
 
   <div id="sidebar">
-    <p><span class="wf-label">sidebar 300px</span></p>
     <div class="module wf-box">
       <h2><a id="rss" href="/blather.rss" title="Subscribe via RSS">RSS</a>Latest blather</h2>
       <ul id="blather">
@@ -307,14 +297,13 @@ a:hover { color: #ff6600; }
       </ul>
     </div>
     <div id="flash" class="wf-box" role="region" aria-label="Advertisement">
-      <span class="wf-label">flash 300×250</span>
       <p><a href="#"><span class="plugin"></span>Click here to download plug-in.</a></p>
     </div>
-    <div id="ad" class="wf-ad" role="img" aria-label="Advertisement: Plonkwell gorbin polish, now 20% more glorp. Order now."><span class="wf-label">ad 300×100</span></div>
+    <div id="ad" class="wf-ad" role="img" aria-label="Advertisement: Plonkwell gorbin polish, now 20% more glorp. Order now."></div>
   </div>
 
   <div id="footer">
-    <p class="wf-small"><span class="wf-label">footer</span> &copy; Quillobar Plc · Flibber · Gribble · Wump</p>
+    <p class="wf-small">&copy; Quillobar Plc · Flibber · Gribble · Wump</p>
   </div>
 
 </div>

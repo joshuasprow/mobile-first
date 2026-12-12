@@ -15,7 +15,7 @@ An interactive walk through nine eras of building websites for small screens. It
 
 ## Period styling
 
-Each example page is dressed like a typical site of its year, using only what that year's browsers support. Everything around the frame stays grey wireframe. The small region tags are the designer's markup on the specimen: Redline text and outline on a paper chip, so they read on every era's page.
+Each example page is dressed like a typical site of its year, using only what that year's browsers support. Everything around the frame stays grey wireframe.
 
 | Era | Look | Period technique |
 |---|---|---|

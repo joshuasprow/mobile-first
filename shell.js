@@ -41,7 +41,7 @@ const ERAS = [
     rules: [{ kind: "fixed", at: 960, label: "wrapper 960" }],
     meant: "Still nothing. Monitors are getting bigger, so pages get wider.",
     ask: "“Everyone has 1024×768 now. Make it 960 wide.”",
-    how: "CSS moves layout out of the markup. A fixed-width wrapper is centred on the page, columns are floated left and right, and a “clearfix” hack stops the footer from riding up.",
+    how: "CSS moves layout out of the markup. A fixed 960px wrapper is centred on the page, a 640px content column floats left and a 300px sidebar floats right, and a “clearfix” hack stops the footer from riding up.",
     phone: "Phone browsers of the day (Opera Mini, from 2006) crush the page into one long, narrow column on a server; nobody designs for them. A modern phone instead lays it out 980px wide and shrinks it, which is what you see here.",
     code: `#wrapper { width: 960px; margin: 0 auto; }
 #content { float: left;  width: 640px; }
@@ -93,7 +93,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     ],
     meant: "Design the desktop site, then shrink it with overrides.",
     ask: "“Make the desktop site work on phones too.”",
-    how: "Ethan Marcotte’s <em>Responsive Web Design</em> (A List Apart, May 2010): fluid grids in percentages, flexible images and media queries. One site for every screen. Most teams start from the finished desktop design and write <code>max-width</code> queries to undo it, piece by piece.",
+    how: "Ethan Marcotte’s <em>Responsive Web Design</em> (A List Apart, May 2010): fluid grids in percentages, flexible images and media queries. One site for every screen. Each column’s width is its size in the desktop mockup divided by the page’s: the content here is 620 ÷ 940 ≈ 65.96%, the sidebar 300 ÷ 940. Most teams start from the finished desktop design and write <code>max-width</code> queries to undo it, piece by piece.",
     phone: "The smallest screen gets the most CSS: the desktop styles plus every override on top. Watch the red flags on the ruler light up as you narrow. Things that don’t fit get <code>display:&nbsp;none</code>, but their images still download.",
     code: `.sidebar { float: right; width: 31.914893617%; } /* 300 ÷ 940 */
 
@@ -189,7 +189,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     rules: [{ kind: "min", at: 760, label: "min 760" }],
     meant: "Every component starts small and grows with whatever space it’s given, wherever it’s placed.",
     ask: "“The card should look right wherever we put it.”",
-    how: "Container queries reach every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component. On phones the header folds its nav and search behind a Menu button toggled by a few lines of script; 2023 browsers don’t all have <code>popover</code> yet.",
+    how: "Container queries reach every major engine by February 2023. A component responds to the width of its own box, not the screen. Mobile-first moves down from the page to each component. Here one 760px media query still puts the sidebar beside the main column, but every card is the same component: it lies stacked in the narrow sidebar and side by side in the wide main column, at the same screen width. On phones the header folds its nav and search behind a Menu button toggled by a few lines of script; 2023 browsers don’t all have <code>popover</code> yet.",
     phone: "Try 600 then 768: the screen gets wider but the cards switch back to stacked, because the sidebar arrives and their column gets narrower. At wide sizes the same card sits side by side in the main column and stacked in the sidebar.",
     code: `.card-slot { container-type: inline-size; }
 
@@ -213,7 +213,7 @@ if (/iPhone|iPod|Android|BlackBerry/
     rules: [],
     meant: "Start from the smallest, least capable context, then respond to what the device can actually do: the space each component has, touch or mouse, and the user’s own settings.",
     ask: "“Mobile-first, please.” Today that should mean: works in one hand, on a slow connection, in dark mode, with large text.",
-    how: "No layout rule looks at the screen width. The page, its header and each card respond to their own container. On a narrow header the nav and search live in a native <code>popover</code> anchored to the menu button with CSS anchor positioning; on a wide one the same markup lays out inline. Capability queries check for a touch pointer, hover, colour scheme and motion, <code>light-dark()</code> and <code>oklch()</code> carry the palette, and <code>dvh</code> units and safe-area insets handle phone browser bars and notches. The strip under the header shows what your device reports.",
+    how: "No layout rule looks at the screen width. The page, its header and each card respond to their own container. Once the page itself is 45.5rem wide, the sidebar moves beside the main column; the cards in both columns are one component, stacked or side by side by the width they are given. On a narrow header the nav and search live in a native <code>popover</code> anchored to the menu button with CSS anchor positioning; on a wide one the same markup lays out inline. Capability queries check for a touch pointer, hover, colour scheme and motion, <code>light-dark()</code> and <code>oklch()</code> carry the palette, and <code>dvh</code> units and safe-area insets handle phone browser bars and notches. The strip under the header shows what your device reports.",
     phone: "Open this link on a phone: the header stays one 44px row, the menu opens over the page, the strip reads <code>pointer: coarse</code>, and tap targets grow. Phones have carried most web traffic since 2016, so the small screen is the default case, not the special one.",
     code: `header { container: masthead / inline-size; }
 .menu { position-anchor: --menu-btn;      /* a [popover] */

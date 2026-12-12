@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Quillobar: Frabjous vintle for the modern plorp</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="wire.css?v=2">
+<link rel="stylesheet" href="wire.css?v=3">
 <link rel="shortcut icon" href="../favicon.ico">
 <style>
 /* ===== Quillobar 2010: responsive web design, desktop first =====
@@ -138,11 +138,10 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
    "Ad" mark in its corner. The creative is SVG over a gradient tile, so a slot
    narrower than 728 scales the art down instead of cutting it off. */
 #leader, #ad {
-  position: relative;  /* anchor for the size tag and the Ad mark */
+  position: relative;  /* anchor for the Ad mark */
   border: 0;
 }
 #leader { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 728 90'%3E %3Cg transform='translate(24 30) scale(1)'%3E%3Crect width='44' height='44' rx='8' fill='%23ffd24a'/%3E %3Cpath d='M10 17 22 11 34 17 34 31 22 37 10 31Z M10 17 22 23 34 17 M22 23V37' fill='none' stroke='%23164a56' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/g%3E %3Ctext x='84' y='52' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='26' fill='%23fff'%3ESnazzlebox%3C/text%3E %3Ctext x='84' y='74' font-family='Arial, Helvetica, sans-serif' font-size='15' fill='%23d7f0f4'%3ESell your flumps online in an afternoon.%3C/text%3E %3Crect x='540' y='27' width='164' height='38' rx='6' fill='%23ffd24a'/%3E %3Ctext x='622' y='51' text-anchor='middle' font-family='Arial, Helvetica, sans-serif' font-weight='bold' font-size='15' fill='%232b2100'%3EStart free trial %E2%80%BA%3C/text%3E%3C/svg%3E") no-repeat 50% 50%, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='100' preserveAspectRatio='none' viewBox='0 0 10 100'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2324707f'/%3E%3Cstop offset='1' stop-color='%23164a56'/%3E%3C/linearGradient%3E%3Crect width='10' height='100' fill='url(%23g)'/%3E%3C/svg%3E") no-repeat 0 0; }  /* snazzlebox-728x90 */
-#leader .wf-label, #ad .wf-label { position: absolute; top: 6px; left: 6px; }
 .ad-mark {
   position: absolute; top: 0; right: 0;
   padding: 0 4px;
@@ -277,7 +276,6 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
   #search .wf-input { width: 60%; }
   #inner { margin: 0 3.125%; }  /* 10 ÷ 320 */
   #nav { overflow: hidden; }   /* contain the floats */
-  #nav .wf-label { display: table; margin-bottom: 4px; }  /* own line, still shrink-wrapped */
   #nav a {
     float: left;
     width: 48.936170213%;      /* 2-up: 460 ÷ 940 */
@@ -285,7 +283,7 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
     padding: 0; line-height: 44px;  /* 44px thumb target */
     text-align: center;
   }
-  #nav a:nth-child(even) { margin-left: 0; clear: left; }  /* 1st, 3rd, 5th link start a row */
+  #nav a:nth-child(odd) { margin-left: 0; clear: left; }  /* 1st, 3rd, 5th link start a row */
   #hero-text, #hero .wf-img {
     float: none;             /* undo desktop float */
     width: auto;
@@ -307,21 +305,19 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
 <div id="page"><div id="inner">
 
   <div id="header">
-    <div id="logo"><a class="wf-logo" href="#">Quillobar</a> <span class="wf-label">header</span></div>
+    <div id="logo"><a class="wf-logo" href="#">Quillobar</a></div>
     <form id="search" action="#" onsubmit="return false;">
       <label for="q" class="wf-small">Find a flump</label> <input id="q" class="wf-input" type="text"> <button class="wf-btn" type="submit">Go</button>
     </form>
     <div id="nav" class="wf-nav">
-      <span class="wf-label">nav</span>
       <a href="#">Snorf</a><a href="#">Plinth</a><a href="#">Wobbet</a><a href="#">Garnicle</a><a href="#">Zumm</a>
     </div>
   </div>
 
-  <div id="leader" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="wf-label">ad 728×90</span><span class="ad-mark">Ad</span></div>
+  <div id="leader" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="ad-mark">Ad</span></div>
 
   <div id="hero">
     <div id="hero-text">
-      <span class="wf-label">hero</span>
       <h1>Frabjous vintle for the modern&nbsp;plorp</h1>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <a class="wf-btn" href="#">Snorkle now</a>
@@ -330,7 +326,6 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
   </div>
 
   <div id="main">
-    <p><span class="wf-label">content 620 ÷ 940</span></p>
     <h2 class="wf-sr">Our flumps</h2>
     <div class="item first">
       <div class="wf-img" role="img" aria-label="Vorpal tines"></div>
@@ -350,7 +345,6 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
   </div>
 
   <div id="sidebar">
-    <p><span class="wf-label">sidebar 300 ÷ 940</span></p>
     <div class="module wf-box">
       <h2>Latest blather</h2>
       <ul id="blather">
@@ -359,11 +353,11 @@ img, .wf-img { max-width: 100%; }  /* fluid images */
         <li><a href="#">Ask a tinesmith: glorming 101</a><span class="date">Feb 2</span></li>
       </ul>
     </div>
-    <div id="ad" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="wf-label">ad 300×250</span><span class="ad-mark">Ad</span></div>
+    <div id="ad" class="wf-ad" role="img" aria-label="Advertisement: Snazzlebox. Sell your flumps online in an afternoon. Start free trial."><span class="ad-mark">Ad</span></div>
   </div>
 
   <div id="footer">
-    <p class="wf-small"><span class="wf-label">footer</span> &copy; Quillobar Plc · Flibber · Gribble · Wump</p>
+    <p class="wf-small">&copy; Quillobar Plc · Flibber · Gribble · Wump</p>
   </div>
 
 </div></div>

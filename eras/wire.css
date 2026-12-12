@@ -12,10 +12,6 @@
   --wf-fill: #e9e7e1;
   --wf-fill-2: #dcd9d1;
   --wf-red: #c8361f;
-  /* annotation tags: the shell's Redline, on their own paper chip so they read on any era's page */
-  --wf-tag-ink: #a32614;
-  --wf-tag-line: #c3321c;
-  --wf-tag-bg: #fffefb;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -87,21 +83,6 @@ a { color: var(--wf-ink); }
   border: 1px dashed var(--wf-line);
   background: rgba(255, 255, 255, 0.6);
   box-sizing: border-box;
-}
-
-/* A small tag naming a region ("sidebar", "ad 468×60"). */
-.wf-label {
-  display: inline-block;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--wf-tag-ink);
-  background: var(--wf-tag-bg);
-  border: 1px solid var(--wf-tag-line);
-  border-radius: 2px;
-  padding: 0 5px;
-  line-height: 1.5;
 }
 
 /* A banner-ad or widget placeholder: hatched. */

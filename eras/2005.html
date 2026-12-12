@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Quillobar :: Frabjous vintle for the modern plorp</title>
-<link rel="stylesheet" type="text/css" href="wire.css?v=2" />
+<link rel="stylesheet" type="text/css" href="wire.css?v=3" />
 <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
 <style type="text/css">
 /* Every gradient, rounded corner and gloss on this page is a background IMAGE:
@@ -55,13 +55,11 @@ a:visited { color: #2e67c7; }
   text-indent: -9999px;          /* Phark image replacement: text off-screen, logo.gif shows */
   overflow: hidden;
 }
-#logo-tag { position: absolute; left: 15px; top: 80px; }
 #leaderboard { float: right; width: 728px; height: 90px; line-height: 90px; }
 
 /* ---- nav: floated list items as "sliding doors" tabs (A List Apart, 2003) ---- */
 /* images/nav-bg.png: the sage strip, darkening to a 1px rule along the bottom */
 #nav { background: #dae0d2 url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAAoEAIAAADgRNtjAAAATUlEQVQY02O4devBg0uXmBgYGBgYGJj+X/v///8COO/6////FzL9z2Zo+B8AEySX+sn+69ePQ5SaAqW+b/7x4ysTlQxDpQ7fO+W1PwQAfGggjYdQ+AcAAAAASUVORK5CYII=) repeat-x 0 100%; padding: 8px 15px 0; }
-#nav .wf-label { float: left; margin: 4px 10px 0 0; }
 #nav li {
   float: left;
   display: inline;               /* IE6 double-margin float bug */
@@ -170,7 +168,6 @@ a:visited { color: #2e67c7; }
 .blather li { margin-bottom: 10px; padding-left: 16px; background: url(data:image/gif;base64,R0lGODlhCgAKAPMAAAAAAE6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHk6aHgAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAAAKAAoAAAQnEMgpx6E0KSyN2hjxFdYgCR8CHJ+JfAIwfErxEdNMG5iecLKDaRIBADs=) no-repeat 0 4px; }
 .blather .date { display: block; font-size: 11px; color: #666; }
 #mpu { width: 300px; height: 250px; line-height: 250px; }
-.tag { margin-bottom: 10px; }
 
 /* ---- placeholders: the photos aren't in yet ----
    Dreamweaver MX's Insert > Image Placeholder leaves an <img> with no src on a grey
@@ -217,7 +214,6 @@ a:visited { color: #2e67c7; }
   padding: 15px;
   text-align: center;
 }
-#footer .wf-label { float: left; }
 #footer .wf-small { font-size: 10px; color: #666; }
 /* 80x15 "valid" buttons, the antipixel kind */
 .w3c { display: inline-block; width: 80px; height: 15px; line-height: 15px; font-size: 9px; white-space: nowrap; margin: 8px 2px 0; border: 1px solid #666; background: #f0f0f0; color: #333; }
@@ -228,7 +224,6 @@ a:visited { color: #2e67c7; }
 
   <div id="header" class="clearfix">
     <h1 id="logo"><a href="#" class="wf-logo wf-img" title="Quillobar home">Quillobar</a></h1>
-    <span id="logo-tag" class="wf-label">h1 &middot; logo.gif</span>
     <!-- role/aria-label here and on the placeholders are demo plumbing: 2005 had no ARIA -->
     <div id="leaderboard" class="wf-ad" role="complementary" aria-label="Advertisement">
       <div class="gooble">
@@ -241,7 +236,6 @@ a:visited { color: #2e67c7; }
   </div>
 
   <div id="nav" class="wf-nav clearfix">
-    <span class="wf-label">nav</span>
     <ul>
       <li id="current"><a href="#">Snorf</a></li>
       <li><a href="#">Plinth</a></li>
@@ -260,7 +254,6 @@ a:visited { color: #2e67c7; }
 
   <div id="content">
     <div id="hero" class="clearfix">
-      <div class="tag"><span class="wf-label">content &middot; float left 640px</span></div>
       <div id="hero-img" class="wf-img" role="img" aria-label="Quillobar hero"><span class="alt">Quillobar hero</span></div>
       <h2>Frabjous vintle for the modern plorp</h2>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
@@ -288,7 +281,6 @@ a:visited { color: #2e67c7; }
 
   <div id="sidebar">
     <div class="module">
-      <div class="tag"><span class="wf-label">sidebar &middot; float right 300px</span></div>
       <h3>Latest blather</h3>
       <ul class="blather">
         <li><span class="date">Mar 3</span><a href="#">Plorp season opens early</a></li>
@@ -307,7 +299,6 @@ a:visited { color: #2e67c7; }
   </div>
 
   <div id="footer">
-    <span class="wf-label">footer</span>
     <p class="wf-small">&copy; Quillobar Plc | Flibber | Gribble | Wump</p>
     <span class="w3c">W3C XHTML 1.0</span>
     <span class="w3c">W3C CSS</span>

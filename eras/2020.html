@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quillobar · 2020 · intrinsic design</title>
-<link rel="stylesheet" href="wire.css?v=2">
+<link rel="stylesheet" href="wire.css?v=3">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <style>
@@ -41,21 +41,6 @@ h1 { font-size: var(--step-4); max-width: 18ch; } /* hero: biggest step */
 h2 { font-size: var(--step-2); }
 h3 { font-size: var(--step-1); }
 p { max-width: 60ch; }                           /* readable line length, any width */
-.wf-label { display: table; margin-block-end: var(--space-2xs); }
-/* region tags sit on the border instead of taking a row (top/left/transform: logical
-   inset properties are 2021 in Safari) */
-.region { position: relative; }
-.region > .wf-label:first-child {
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  transform: translateY(-50%);
-  margin: 0;
-  max-width: calc(100% - 2rem);
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 /* the one container: full width minus a gutter, capped at 72rem. No query.
    margin: 0 auto, not margin-inline: Safari only learns the logical shorthands in 14.1 (2021). */
@@ -354,7 +339,6 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
 <div class="wrap">
 
   <header class="region wf-box">
-    <span class="wf-label">header · nav scrolls, no @media</span>
     <div class="masthead">
       <a class="wf-logo" href="#">Quillobar</a>
       <nav class="site-nav" aria-label="Main">
@@ -377,7 +361,6 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
   </header>
 
   <section class="region wf-box">
-    <span class="wf-label">hero · clamp() type</span>
     <div class="hero">
       <div class="hero-text">
         <h1>Frabjous vintle for the modern plorp</h1>
@@ -392,7 +375,6 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
    <div class="with-sidebar-inner">
 
     <main class="main region wf-box">
-      <span class="wf-label">main · items switcher</span>
       <h2 class="wf-sr">Our flumps</h2>
       <div class="items">
         <article class="item wf-box">
@@ -414,7 +396,6 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
     </main>
 
     <aside class="sidebar region wf-box">
-      <span class="wf-label">sidebar · wraps, no @media</span>
       <h2>Latest blather</h2>
       <ul class="news">
         <li><span class="date">Mar 3</span><a href="#">Plorp season opens early</a></li>
@@ -433,7 +414,6 @@ a:hover { color: #4338ca; text-decoration: underline; text-decoration-thickness:
   </div>
 
   <footer class="footer region wf-box">
-    <span class="wf-label">footer</span>
     <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
   </footer>
 

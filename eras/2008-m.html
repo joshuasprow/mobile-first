@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" /><!-- iPhone: don't zoom out to 980 -->
 <meta name="HandheldFriendly" content="true" /><!-- Palm, BlackBerry -->
 <meta name="MobileOptimized" content="320" /><!-- Windows Mobile -->
-<link rel="stylesheet" href="wire.css?v=2" type="text/css" />
+<link rel="stylesheet" href="wire.css?v=3" type="text/css" />
 <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
 <style type="text/css">
 /* ===== m.quillobar.com: built for the 320px iPhone ===== */
@@ -47,7 +47,6 @@ a { color: #324f85; text-decoration: none; }  /* no underlines on a phone */
 
 .block { margin: 0 10px 20px; }  /* fluid; 20px between groups, as iUI's fieldsets */
 #search { margin-top: 10px; }
-.block .wf-label { margin-bottom: 4px; }
 
 /* search, full width of the block */
 #search form { position: relative; padding-right: 70px; }  /* room for Go */
@@ -152,7 +151,6 @@ window.addEventListener("load", function () {
   <div id="bar"><a class="wf-logo" href="#">Quillobar</a></div>
 
   <div class="block" id="search">
-    <span class="wf-label">search</span>
     <form action="#" onsubmit="return false;">
       <label for="q" class="wf-small">Find a flump</label><br />
       <input id="q" class="wf-input" type="text" /> <button class="wf-btn" type="submit">Go</button>
@@ -160,14 +158,12 @@ window.addEventListener("load", function () {
   </div>
 
   <div class="block" id="hero">
-    <span class="wf-label">hero: text only</span>
     <h1>Frabjous vintle for the modern plorp</h1>
     <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
     <a class="wf-btn" href="#">Snorkle now</a>
   </div>
 
   <div class="block">
-    <span class="wf-label">nav</span>
     <ul class="rows">
       <li class="first"><a href="#">Snorf</a></li>
       <li><a href="#">Plinth</a></li>
@@ -178,7 +174,6 @@ window.addEventListener("load", function () {
   </div>
 
   <div class="block">
-    <span class="wf-label">products</span>
     <ul class="rows items">
       <li class="first"><a href="#"><span class="wf-img" role="img" aria-label="Vorpal tines"></span>Vorpal tines<span class="sub">Twelve tines, each lovingly glormed by a certified tinesmith.</span></a></li>
       <li><a href="#"><span class="wf-img" role="img" aria-label="Glimmer sprocket"></span>Glimmer sprocket<span class="sub">Spins at nine frobs per second without a single squonk.</span></a></li>

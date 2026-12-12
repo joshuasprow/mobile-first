@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quillobar · 2023 · container queries</title>
-<link rel="stylesheet" href="wire.css?v=2">
+<link rel="stylesheet" href="wire.css?v=3">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <style>
@@ -32,7 +32,6 @@ body { font-size: var(--step-0); }
 h1 { font-size: var(--step-4); max-inline-size: 18ch; }
 h2 { font-size: var(--step-2); }
 p { max-inline-size: 60ch; }
-.wf-label { display: table; margin-block-end: 0.5rem; }
 
 .wrap {
   inline-size: min(100% - 2rem, 72rem);
@@ -75,7 +74,7 @@ p { max-inline-size: 60ch; }
 /* page layout, mobile first: one column, sidebar falls under main */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* a long nowrap tag can't widen the column */
+  grid-template-columns: minmax(0, 1fr);   /* min 0: long content can't widen the column */
   gap: var(--gutter);
   margin-block-start: var(--space-s);
 }
@@ -98,7 +97,6 @@ p { max-inline-size: 60ch; }
     overflow: visible;
   }
   nav { display: flex; align-items: center; gap: 0.5rem; }
-  nav .wf-label { margin: 0; }
   .wf-nav { display: flex; flex-wrap: nowrap; gap: 0.75rem; }
   .wf-nav a { min-block-size: 0; }
   .search { margin-inline-start: auto; flex: 0 1 18rem; min-inline-size: 0; flex-wrap: nowrap; }
@@ -133,10 +131,6 @@ p { max-inline-size: 60ch; }
 .card p { margin-block-end: 0.5rem; }
 .card .more { display: inline-block; padding-block: 0.75rem; font-size: var(--step--1); }  /* 44px tap row */
 
-/* the tag says which shape the card picked */
-.card .wf-label { grid-column: 1 / -1; justify-self: start; margin-block-end: 0; }
-.card .wf-label::after { content: " · stacked"; }
-
 /* the card's own breakpoint: 28rem of CONTAINER, wherever the card lives */
 @container (min-width: 28rem) {
   .card {
@@ -145,7 +139,6 @@ p { max-inline-size: 60ch; }
     column-gap: 1rem;
   }
   .card .wf-img { aspect-ratio: 4 / 3; }
-  .card .wf-label::after { content: " · side by side"; }
 }
 
 /* sidebar bits */
@@ -153,14 +146,6 @@ p { max-inline-size: 60ch; }
 .news li { padding-block: 0.4rem; border-block-end: 1px solid rgba(255, 255, 255, .08); }  /* hairline */
 .news a { display: block; padding-block: 0.75rem 0.375rem; }   /* the whole row is the tap target */
 .news .date { display: block; font-size: var(--step--1); color: #8A8F98; }
-main > .wf-label {   /* one line, clipped: a table box ignores max-inline-size, a fit-content block doesn't */
-  display: block;
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 .sidebar > h2 { margin-block-start: var(--space-m); }
 .featured-tag { margin-block-end: 0.5rem; font-weight: bold; }
 .wf-ad {
@@ -234,14 +219,6 @@ body > .wrap > header.region {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-radius: 16px;
-}
-/* the header's tag sits on its border: no row of its own (the sticky header is its positioned ancestor) */
-body > .wrap > header.region > .wf-label {
-  position: absolute;
-  top: 0;
-  left: 1rem;
-  transform: translateY(-50%);
-  margin: 0;
 }
 
 /* hero: no box, just the glow, gradient headline and a lead paragraph */
@@ -422,13 +399,11 @@ body > .wrap > header.region > .wf-label {
 <div class="wrap">
 
   <header class="region wf-box">
-    <span class="wf-label">header</span>
     <div class="masthead">
       <a class="wf-logo" href="#">Quillobar</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
       <div class="site-menu" id="site-menu">
         <nav>
-          <span class="wf-label">nav</span>
           <ul class="wf-nav">
             <li><a href="#">Snorf</a></li>
             <li><a href="#">Plinth</a></li>
@@ -447,7 +422,6 @@ body > .wrap > header.region > .wf-label {
   </header>
 
   <section class="hero region wf-box">
-    <span class="wf-label">hero</span>
     <h1>Frabjous vintle for the modern plorp</h1>
     <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
     <a class="wf-btn" href="#">Snorkle now</a>
@@ -456,12 +430,10 @@ body > .wrap > header.region > .wf-label {
   <div class="layout" data-focus>
 
     <main class="region wf-box">
-      <span class="wf-label">main · @media 760px puts the sidebar beside it</span>
       <h2 class="wf-sr">Our flumps</h2>
       <div class="cards">
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img th-tines" role="img" aria-label="Vorpal tines"></div>
             <div>
               <h3>Vorpal tines</h3>
@@ -472,7 +444,6 @@ body > .wrap > header.region > .wf-label {
         </div>
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img th-sprocket" role="img" aria-label="Glimmer sprocket"></div>
             <div>
               <h3>Glimmer sprocket</h3>
@@ -483,7 +454,6 @@ body > .wrap > header.region > .wf-label {
         </div>
         <div class="card-slot">
           <article class="card wf-box">
-            <span class="wf-label">same component</span>
             <div class="wf-img th-kit" role="img" aria-label="Dweeble kit"></div>
             <div>
               <h3>Dweeble kit</h3>
@@ -496,11 +466,9 @@ body > .wrap > header.region > .wf-label {
     </main>
 
     <aside class="sidebar region wf-box">
-      <span class="wf-label">sidebar</span>
       <p class="featured-tag">Featured</p>
       <div class="card-slot">
         <article class="card wf-box">
-          <span class="wf-label">same component</span>
           <div class="wf-img th-sprocket" role="img" aria-label="Glimmer sprocket"></div>
           <div>
             <h3>Glimmer sprocket</h3>
@@ -526,7 +494,6 @@ body > .wrap > header.region > .wf-label {
   </div>
 
   <footer class="footer region wf-box">
-    <span class="wf-label">footer</span>
     <p class="wf-small">© Quillobar Plc · Flibber · Gribble · Wump</p>
   </footer>
 

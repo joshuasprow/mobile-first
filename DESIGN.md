@@ -139,7 +139,7 @@ A restrained palette: tinted paper neutrals and graphite, with one red that mean
 - **Code Ground** (light `#1f2126`, dark `#0e0f11`) with **Code Text** (`#ecebe6`): the key-lines block, always dark in both modes.
 
 ### Named Rules
-**The One Redline Rule.** Red marks a measurement, the current position or an annotation: a breakpoint, the handle, the active stop, the pressed width, a region tag on the specimen. It is never decoration, never a background area, never a heading colour.
+**The One Redline Rule.** Red marks a measurement or the current position: a breakpoint, the handle, the active stop, the current width. It is never decoration, never a background area, never a heading colour.
 
 **The Night Rules Rule.** In dark mode, structural borders drop to the muted rule colours; only text keeps full-strength ink.
 
@@ -192,7 +192,7 @@ Instrument-precise: small, exact, numbers in mono, quiet until touched.
 
 ### Ruler Flags (signature)
 - **Style:** Martian Mono 600 at 0.625rem, on Vellum with a 1.5px Redline border and a 3px radius. They hang left of the line for `max-width` rules (arrow points left) and right for `min-width` rules (arrow points right). Fixed-width rules use Graphite instead of Redline.
-- **State:** a rule that applies at the current width fills solid Redline with Sheet text, and its dashed guide line turns solid. Flags that would collide drop to a second row 21px lower. Rules past the ruler's end merge into one flag at the edge.
+- **State:** a rule that applies at the current width fills solid Redline with Sheet text, and its dashed guide line turns solid. Flags that would collide drop to a second row 21px lower. The ruler always reaches 1600, so no rule falls past its end.
 - **Motion:** when the era changes, guides slide to their new positions and the arrows rotate between directions (600ms, exponential ease-out).
 
 ### Drag Handle (signature)
@@ -221,7 +221,7 @@ Instrument-precise: small, exact, numbers in mono, quiet until touched.
 
 ### Do:
 - **Do** keep the shell wireframe; only the example page inside the frame wears a period look.
-- **Do** reserve Redline for measurement, current position and annotation (The One Redline Rule).
+- **Do** reserve Redline for measurement and current position (The One Redline Rule).
 - **Do** set every measurement and code sample in Martian Mono, and everything else in Atkinson or Bricolage.
 - **Do** define every colour as a light/dark pair, and drop structural rules to the muted rule colours in dark mode.
 - **Do** keep controls at least 24px tall, and larger on coarse pointers (26px pills, a 30px drag handle).
