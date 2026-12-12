@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .paper { fill: #f4f2ec; stroke: #1f2126; }
+    .tick { stroke: #1f2126; }
+    .red { stroke: #c3321c; fill: #c3321c; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #16171a; stroke: #8a8c92; }
+      .tick { stroke: #8a8c92; }
+      .red { stroke: #ef6a4f; fill: #ef6a4f; }
+    }
+  </style>
+  <rect class="paper" x="1" y="1" width="30" height="30" rx="5" stroke-width="2"/>
+  <!-- ruler ticks along the bottom -->
+  <path class="tick" d="M6 31v-5M11 31v-3M16 31v-5M21 31v-3M26 31v-5" stroke-width="1.5" fill="none"/>
+  <!-- the breakpoint: a red line with a min-width arrow pointing right -->
+  <path class="red" d="M13 5v18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path class="red" d="M16 9h9m-3.5-3.5L25 9l-3.5 3.5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
