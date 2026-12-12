@@ -268,7 +268,7 @@ const els = {
   progress: $("progress"),
   prev: $("prev"),
   next: $("next"),
-  presets: [...document.querySelectorAll(".presets button")],
+  presets: [...document.querySelectorAll(".widths-ticks button")],
 };
 
 const state = { i: 0, w: 375, s: 1 };
@@ -632,7 +632,24 @@ function setWidth(w) {
 
 /* ---------- input ---------- */
 
-els.width.addEventListener("input", () => setWidth(Number(els.width.value)));
+// Each preset is a tick over its width on the slider track.
+els.presets.forEach((b) => b.style.setProperty("--p", (Number(b.dataset.w) - MIN_W) / (MAX_W - MIN_W)));
+
+// Dragging the slider within 8 screen pixels of a tick lands on its preset. Only pointer
+// drags snap: arrow keys step 1px and must be able to leave a preset.
+let sliderDrag = false;
+els.width.addEventListener("pointerdown", () => { sliderDrag = true; });
+addEventListener("pointerup", () => { sliderDrag = false; });
+addEventListener("pointercancel", () => { sliderDrag = false; });
+els.width.addEventListener("input", () => {
+  const w = Number(els.width.value);
+  if (sliderDrag) {
+    const reach = (8 * (MAX_W - MIN_W)) / els.width.clientWidth;
+    const near = els.presets.map((b) => Number(b.dataset.w)).find((p) => Math.abs(p - w) <= reach);
+    if (near) return setWidth(near);
+  }
+  setWidth(w);
+});
 els.presets.forEach((b) => b.addEventListener("click", () => setWidth(Number(b.dataset.w))));
 els.prev.addEventListener("click", () => go(state.i - 1));
 els.next.addEventListener("click", () => go(state.i + 1));

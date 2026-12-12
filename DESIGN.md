@@ -62,15 +62,17 @@ spacing:
   lg: "16px"
   xl: "24px"
 components:
-  preset-button:
+  toggle-button:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.graphite-soft}"
     rounded: "{rounded.sm}"
     padding: "4px 9px 5px"
-  preset-button-pressed:
-    backgroundColor: "{colors.vellum}"
+  width-tick:
+    textColor: "{colors.graphite-soft}"
+    typography: "{typography.label}"
+  width-tick-current:
     textColor: "{colors.redline-ink}"
-    rounded: "{rounded.sm}"
+    typography: "{typography.label}"
   ruler-flag:
     backgroundColor: "{colors.vellum}"
     textColor: "{colors.redline-ink}"
@@ -123,8 +125,8 @@ It never drifts toward a slide deck: no big gradients, hero cards or marketing g
 A restrained palette: tinted paper neutrals and graphite, with one red that means "measured here" or "you are here". Every role is a light/dark pair, written in CSS as `light-dark()` and chosen by `color-scheme`.
 
 ### Primary
-- **Redline** (`primary`; light `#c3321c`, dark `#ef6a4f`): breakpoint lines and flags, the drag handle, the active timeline stop and the progress line, the pressed preset, focus rings and text selection.
-- **Redline Ink** (light `#a32614`, dark `#ff8f75`): red used as text, such as the quoted "mobile-first" in the title, flag labels and the pressed preset's label. It is a darker (or, in dark mode, lighter) step of Redline so text keeps AA contrast.
+- **Redline** (`primary`; light `#c3321c`, dark `#ef6a4f`): breakpoint lines and flags, the drag handle, the active timeline stop and the progress line, the width slider's filled track, focus rings and text selection.
+- **Redline Ink** (light `#a32614`, dark `#ff8f75`): red used as text, such as the quoted "mobile-first" in the title, flag labels and the current width tick. It is a darker (or, in dark mode, lighter) step of Redline so text keeps AA contrast.
 
 ### Neutral
 - **Vellum** (light `#f4f2ec`, dark `#16171a`): the page ground, under a 24px grid of graphite at about 4% opacity.
@@ -154,7 +156,7 @@ A restrained palette: tinted paper neutrals and graphite, with one red that mean
 - **Headline** (700, 1.625rem, 1.15, -0.02em): the era title. The masthead title uses 800 at 1.375rem.
 - **Title** (700, 0.9375rem): note headings, the code caption and the sources heading.
 - **Body** (400, 1rem, 1.5): era notes and the status line, at a measure of 65ch or less.
-- **Label** (Martian Mono 600, 0.625–0.875rem, tabular numerals): ruler numbers, flag labels, preset widths and the width readout.
+- **Label** (Martian Mono 600, 0.625–0.875rem, tabular numerals): ruler numbers, flag labels, width ticks and the width readout.
 
 ### Named Rules
 **The Mono Means Measurement Rule.** Martian Mono appears only on numbers you measure with (px widths, ruler marks, breakpoint labels) and in code. Running text is never mono.
@@ -163,7 +165,7 @@ A restrained palette: tinted paper neutrals and graphite, with one red that mean
 
 On wide screens the desk is two columns. The notes sit on the left (20–26rem, with their own scroll) and the stage fills the rest. The masthead runs above both and the timeline below. Under 900px it becomes one column: stage first, then the notes, with the timeline fixed to the bottom. Under 600px the fixed timeline keeps only its stops, and the milestones move into the notes as "Around this time".
 
-The stage stacks the toolbar (presets and slider), a status line, a 74px ruler, and the frame area. The ruler and the breakpoint guides share the frame's scale (`--s`), so a guide sits exactly where its breakpoint falls on the specimen. Gutters are 24px (16px narrow). Inner gaps step through 4, 6, 10, 12, 18 and 22px. The bottom bar and page padding respect safe-area insets.
+The stage stacks the width control (a slider with the presets as ticks), a status line, a 74px ruler, and the frame area. The ruler and the breakpoint guides share the frame's scale (`--s`), so a guide sits exactly where its breakpoint falls on the specimen. Gutters are 24px (16px narrow). Inner gaps step through 4, 6, 10, 12, 18 and 22px. The bottom bar and page padding respect safe-area insets.
 
 ## Elevation & Depth
 
@@ -185,8 +187,7 @@ Instrument-precise: small, exact, numbers in mono, quiet until touched.
 
 ### Buttons
 - **Shape:** gently squared (4px).
-- **Width presets:** Sheet ground, a 1px Pencil Line border, Soft Graphite label with the width in Martian Mono 600. Hover darkens the border and the text. The pressed preset takes a Redline border, a 9% Redline wash and Redline Ink text.
-- **Theme toggle:** the same treatment, with a 16px moon or sun icon and the mode it switches to. Under 600px it shows only the icon, with the name in its `aria-label`.
+- **Theme toggle:** Sheet ground, a 1px Pencil Line border, Soft Graphite label; hover darkens the border and the text. It carries a 16px moon or sun icon and the mode it switches to. Under 600px it shows only the icon, with the name in its `aria-label`.
 - **Step arrows:** borderless 48px columns at each end of the timeline, with a Vellum Shade fill on hover and Pencil Line when disabled.
 
 ### Ruler Flags (signature)
@@ -210,7 +211,7 @@ Instrument-precise: small, exact, numbers in mono, quiet until touched.
 - **Code block:** Code Ground in both modes with Code Text in Martian Mono at 0.6875rem, 4px radius, scrolling sideways.
 
 ### Inputs / Fields
-- **Width slider:** the native range input, coloured Redline through `accent-color`. The readout beside it is in Martian Mono 600.
+- **Width slider:** the native range input, coloured Redline through `accent-color`, with the readout beside it in Martian Mono 600. The width presets are ticks over the track, laid out like the ruler: a 1px stem down to the width and a label with the width in Martian Mono and the device in Soft Graphite. Labels alternate between two rows so close pairs (320 and 375) never collide; on a narrow track only the numbers show. Clicking a tick jumps to its width, the current one turns Redline Ink, and a pointer drag within 8px of a tick lands on it (arrow keys still step 1px).
 
 ### Navigation
 - **Keyboard:** ← → step through eras from anywhere, including inside the example page.
