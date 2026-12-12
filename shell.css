@@ -36,6 +36,9 @@
   --ink: light-dark(#1f2126, #e9e6df);
   --ink-2: light-dark(#555860, #a9a7a0);
   --line: light-dark(#cbc6b9, #3c3f45);
+  /* structural rules and borders: full ink in light, toned down in dark */
+  --rule: light-dark(#1f2126, #4a4d54);
+  --rule-strong: light-dark(#1f2126, #8a8c92);
   --grid: light-dark(rgb(31 33 38 / 0.045), rgb(233 230 223 / 0.04));
   --red: light-dark(#c3321c, #ef6a4f);
   --red-ink: light-dark(#a32614, #ff8f75);
@@ -105,7 +108,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   justify-content: flex-start;
   gap: 4px 24px;
   padding: 14px 24px 12px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--rule);
   background: var(--paper);
 }
 
@@ -243,15 +246,15 @@ kbd {
 
 .ruler {
   position: relative;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
   background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / 100% 14px no-repeat,
     repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(50px * var(--s))) left bottom / 100% 8px no-repeat,
     repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(10px * var(--s))) left bottom / 100% 4px no-repeat;
 }
 .ruler.is-coarse {
   background:
-    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px calc(200px * var(--s))) left bottom / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px calc(200px * var(--s))) left bottom / 100% 14px no-repeat,
     repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px calc(100px * var(--s))) left bottom / 100% 8px no-repeat;
 }
 
@@ -277,7 +280,7 @@ kbd {
   width: 375px;
   overflow: hidden;
   background: var(--sheet);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--rule);
   box-shadow: 0 1px 2px var(--shadow-near), 0 10px 30px -12px var(--shadow-far);
 }
 
@@ -425,7 +428,7 @@ kbd {
 /* ---------- notes ---------- */
 
 .notes {
-  border-right: 2px solid var(--ink);
+  border-right: 2px solid var(--rule);
   grid-column: 1;
   grid-row: 1;
   background: var(--paper);
@@ -460,7 +463,7 @@ kbd {
 .meant {
   margin: 0 0 22px;
   padding: 12px 14px;
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--rule);
   border-radius: 4px;
   background: var(--sheet);
   font-size: 1.0625rem;
@@ -547,7 +550,7 @@ kbd {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--rule);
   background: var(--paper);
   /* viewport-fit=cover: keep stops clear of the home indicator / gesture bar and side notches */
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
@@ -597,7 +600,7 @@ kbd {
   right: 0;
   top: var(--line-y);
   height: 2px;
-  background: var(--ink);
+  background: var(--rule-strong);
 }
 .progress {
   position: absolute;
@@ -640,7 +643,7 @@ kbd {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--rule-strong);
   background: var(--paper);
   transition: background-color 250ms, border-color 250ms, transform 400ms var(--ease-out);
 }
@@ -727,7 +730,7 @@ kbd {
   .guides { right: 16px; }
   .canvas { height: 72svh; }
   .presets button { padding: 4px 7px; }
-  .notes { grid-column: auto; grid-row: auto; border-right: 0; border-top: 2px solid var(--ink); padding: 18px 16px 28px; overflow: visible; }
+  .notes { grid-column: auto; grid-row: auto; border-right: 0; border-top: 2px solid var(--rule); padding: 18px 16px 28px; overflow: visible; }
   .era-year { font-size: 2.75rem; }
   .timeline { position: fixed; inset: auto 0 0 0; z-index: 5; }
   .step { width: 40px; }
