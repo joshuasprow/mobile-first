@@ -267,11 +267,12 @@ a:hover { color: #00438a; text-decoration: underline; }
 #footer { border-top: 1px solid #eee; }
 
 /* image stand-ins: in 2011 these were <img src="http://placekitten.com/g/600/320">,
-   the grey kitten that came out that March. The demo loads nothing
-   remote, so each <img> is a transparent box of the requested size and
-   the stand-in is painted under it: flat grey, our own sitting cat
-   scaled to the box, and the size the developer asked for, which stays
-   11px however narrow the column gets. */
+   the grey kitten that came out that March. placekitten is gone, so the
+   page hotlinks its successor, placecats.com, the same way: one size, one
+   cat, and a width nudged a pixel (401, 404, 407) for a different kitten.
+   Painted under each <img> until it loads, or if it never does (offline,
+   file://): flat grey, our own sitting cat scaled to the box, and the size
+   the developer asked for, which stays 11px however narrow the column gets. */
 .wf-img {
   border-color: #ccc; /* the 1px border stays (layout is frozen), flat like the box */
   background-color: #ccc;
@@ -421,7 +422,7 @@ a:hover { color: #00438a; text-decoration: underline; }
 
   <div id="main">
     <div id="hero" class="region wf-box">
-      <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='320'/%3E" width="600" height="320" alt="Quillobar hero">
+      <img class="wf-img" src="https://placecats.com/g/600/320" width="600" height="320" alt="Quillobar hero">
       <h1>Frabjous vintle for the modern plorp</h1>
       <p>Brindle the quaxe and splendor of a well-tuned gorbin. Our hand-whittled flumps arrive pre-snoozled and ready to wimble.</p>
       <a class="wf-btn" href="#">Snorkle now</a>
@@ -430,17 +431,17 @@ a:hover { color: #00438a; text-decoration: underline; }
     <div class="region wf-box">
       <div id="items">
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Vorpal tines">
+          <img class="wf-img" src="https://placecats.com/g/401/260" width="400" height="260" alt="Vorpal tines">
           <h2>Vorpal tines</h2>
           <p>Twelve tines, each lovingly glormed by a certified tinesmith.</p>
         </div>
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Glimmer sprocket">
+          <img class="wf-img" src="https://placecats.com/g/404/260" width="400" height="260" alt="Glimmer sprocket">
           <h2>Glimmer sprocket</h2>
           <p>Spins at nine frobs per second without a single squonk.</p>
         </div>
         <div class="item">
-          <img class="wf-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'/%3E" width="400" height="260" alt="Dweeble kit">
+          <img class="wf-img" src="https://placecats.com/g/407/260" width="400" height="260" alt="Dweeble kit">
           <h2>Dweeble kit</h2>
           <p>Everything a beginner needs to dweeble on day one, quibbets included.</p>
         </div>
