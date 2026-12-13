@@ -350,8 +350,8 @@ function renderGuides() {
   }
   guidePool.forEach((d, k) => {
     const r = lines[k];
-    if (!r) { d.style.opacity = "0"; return; }
-    d.style.opacity = "";
+    if (!r) { d.hidden = true; return; } // gone at once: a fading flag would sit on the labels as the ruler shrinks
+    d.hidden = false;
     d.style.setProperty("--at", r.at);
     d.className = `bp is-${r.kind}`;
     const showArrow = r.kind === "max" || r.kind === "min" || r.kind === "sniff";
@@ -370,12 +370,12 @@ function renderGuides() {
     els.guides.prepend(b);
   }
   if (band) {
-    b.style.opacity = "";
+    b.hidden = false;
     b.style.setProperty("--from", band.from);
     b.style.setProperty("--to", band.to);
     b.firstElementChild.textContent = band.label;
   } else {
-    b.style.opacity = "0";
+    b.hidden = true;
   }
   updateGuideStates();
 }
@@ -409,13 +409,15 @@ function updateGuideStates() {
     flags.push({ el: bandEl, left, w });
   }
 
-  // Two rows; a flag drops to the second when it would touch one already placed.
+  // Two rows; a flag drops to the second when it would touch one already placed. The ruler
+  // keeps room for only the rows in use, so an era without flags has no empty band.
   const rowEnds = [-Infinity, -Infinity];
   flags.sort((a, b) => a.left - b.left).forEach((f) => {
     const row = f.left >= rowEnds[0] + 4 ? 0 : 1;
     rowEnds[row] = Math.max(rowEnds[row], f.left + f.w);
     f.el.style.setProperty("--flag-row", row);
   });
+  els.canvas.style.setProperty("--flag-rows", rowEnds.filter((end) => end > -Infinity).length);
 }
 
 function renderRuler() {
@@ -424,9 +426,23 @@ function renderRuler() {
   els.ruler.classList.toggle("is-coarse", state.s < 0.6);
   els.canvas.style.setProperty("--s", state.s);
   const frag = document.createDocumentFragment();
+  // The scale sits at the ruler's end, just left of 1600: "at 60%". Numbers that would run
+  // into it are left out, like numbers beside a preset's stem.
+  const end = MAX_W * state.s;
+  let noteLeft = Infinity;
+  if (state.s < 1) {
+    const note = document.createElement("span");
+    note.className = "scale";
+    note.textContent = `at ${Math.round(state.s * 100)}%`;
+    note.title = `Shown at ${Math.round(state.s * 100)}% of its real size so 1600px fits`;
+    note.style.right = `${visible - end + 5}px`;
+    frag.append(note);
+    noteLeft = end - 5 - note.textContent.length * 6.1;
+  }
   for (let px = step; px <= MAX_W && px * state.s < visible - 30; px += step) {
     // A preset's label already names its spot; a number beside its stem would collide.
     if (PRESET_W.some((p) => Math.abs(p - px) * state.s < 30)) continue;
+    if (px * state.s + 3 + String(px).length * 6.1 > noteLeft - 6) continue;
     const n = document.createElement("span");
     n.className = "num";
     n.style.left = `${px * state.s}px`;
@@ -529,7 +545,7 @@ function renderStage() {
   els.width.setAttribute("aria-valuetext", `${state.w} pixels`);
   els.widthbar.style.setProperty("--cur", state.w);
   els.presets.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.w) === state.w)));
-  els.status.innerHTML = statusText(era, state.w) + (state.s < 1 ? ` <span>(Shown at ${Math.round(state.s * 100)}%.)</span>` : "");
+  els.status.innerHTML = statusText(era, state.w);
 
   renderRuler();
   updateGuideStates();

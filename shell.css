@@ -188,7 +188,11 @@ kbd {
 .canvas {
   position: relative;
   display: grid;
-  grid-template-rows: 122px minmax(0, 1fr);
+  --flag-rows: 2;
+  /* Preset labels, numbers and marks take 76px; each row of breakpoint flags adds 21px (plus 4px
+     of top margin), so an era without flags has no empty band above the presets. */
+  --ruler-h: calc(76px + var(--flag-rows) * 21px + 4px);
+  grid-template-rows: var(--ruler-h) minmax(0, 1fr);
   min-height: 0;
   padding-right: 24px;
 }
@@ -218,6 +222,17 @@ kbd {
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
+/* The scale the stage is drawn at, right-aligned just left of the 1600 mark. */
+.ruler .scale {
+  position: absolute;
+  bottom: 15px;
+  line-height: 12px;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 
 /* Width input, laid over the ruler at the ruler's scale (--s, always room ÷ 1600).
    Rows, top to bottom: breakpoint flags (from .guides), preset labels in two alternating
@@ -229,7 +244,7 @@ kbd {
   --cur: 375;
   position: absolute;
   inset: 0 24px auto 0;
-  height: 122px;
+  height: var(--ruler-h);
   container: widthbar / inline-size;
   pointer-events: none;
 }
