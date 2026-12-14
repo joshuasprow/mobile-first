@@ -196,6 +196,15 @@ kbd {
   min-height: 0;
   padding-right: 24px;
 }
+/* Below MIN_SCALE (shell.js) the ruler and frame keep a legible scale and scroll sideways together. */
+.canvas.is-scrolling {
+  grid-template-columns: var(--stage-w);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+.canvas.is-scrolling .guides,
+.canvas.is-scrolling .widthbar { right: auto; width: var(--stage-w); }
 
 .ruler {
   position: relative;

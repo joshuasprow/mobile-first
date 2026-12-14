@@ -502,14 +502,33 @@ function statusText(era, w) {
     : `<strong>Base styles only.</strong> This is the phone layout; nothing to undo.${extra}`;
 }
 
-// Room left of the grip, which is wider on touch screens.
-const availWidth = () => els.area.clientWidth - els.grip.offsetWidth - 2;
+// Room left of the grip in the canvas, which is wider on touch screens.
+const availWidth = () =>
+  els.canvas.clientWidth - parseFloat(getComputedStyle(els.canvas).paddingRight) - els.grip.offsetWidth - 2;
 
-// One fixed scale: 0-1600 always spans the room left of the grip, so the ruler is also the
-// width input and a breakpoint never moves while the width changes. Never enlarged past 1:1.
+// One fixed scale: 0-1600 spans the room left of the grip, so the ruler is also the width input
+// and a breakpoint never moves while the width changes. Never enlarged past 1:1, and never
+// below MIN_SCALE: a narrower stage keeps the page legible and scrolls the ruler and frame
+// sideways together instead.
+const MIN_SCALE = 0.5; // 0-1600 is never drawn narrower than 800px
 function measure() {
-  state.s = Math.min(1, availWidth() / MAX_W);
+  const room = availWidth();
+  state.s = Math.min(1, Math.max(MIN_SCALE, room / MAX_W));
+  const scrolls = MAX_W * state.s > room + 0.5;
+  els.canvas.classList.toggle("is-scrolling", scrolls);
+  els.canvas.style.setProperty("--stage-w", scrolls ? `${Math.ceil(MAX_W * state.s + els.grip.offsetWidth + 2)}px` : "");
 }
+
+// A scrolling stage follows the width as it changes: far enough to keep the frame's edge and
+// its grip in view and no further, so as much of the page as fits stays on screen.
+function reveal(behavior) {
+  if (!els.canvas.classList.contains("is-scrolling")) return;
+  const view = els.canvas.clientWidth - parseFloat(getComputedStyle(els.canvas).paddingRight);
+  const edge = state.w * state.s;
+  const fits = Math.max(0, edge + els.grip.offsetWidth + 12 - view); // edge at the view's right side
+  if (Math.abs(els.canvas.scrollLeft - fits) > 0.5) els.canvas.scrollTo({ left: fits, behavior });
+}
+let dragging = false; // pointer drags follow at once; presets and keys glide
 
 // Navigate the frame with location.replace so era changes add no history entries;
 // otherwise the browser's Back button walks the frame while the shell stays put.
@@ -633,6 +652,7 @@ function go(i) {
 function setWidth(w) {
   state.w = clampW(w);
   renderStage();
+  reveal(dragging ? "auto" : "smooth");
   writeHash();
 }
 
@@ -650,6 +670,7 @@ els.presets.forEach((b) => b.addEventListener("click", () => setWidth(Number(b.d
 els.zone.addEventListener("pointerdown", (e) => {
   e.preventDefault();
   els.zone.setPointerCapture(e.pointerId);
+  dragging = true;
   els.width.focus({ preventScroll: true });
   const reach = (e.pointerType === "touch" ? 16 : 8) / state.s;
   const move = (ev) => {
@@ -660,6 +681,7 @@ els.zone.addEventListener("pointerdown", (e) => {
     els.zone.removeEventListener("pointermove", move);
     els.zone.removeEventListener("pointerup", up);
     els.zone.removeEventListener("pointercancel", up);
+    dragging = false;
   };
   move(e);
   els.zone.addEventListener("pointermove", move);
@@ -695,12 +717,14 @@ addEventListener("message", (e) => {
 els.grip.addEventListener("pointerdown", (e) => {
   e.preventDefault();
   els.grip.setPointerCapture(e.pointerId);
+  dragging = true;
   document.body.classList.add("is-dragging");
   const left = els.area.getBoundingClientRect().left;
   // The grip is the thumb's twin below the ruler: same scale, 1:1 with the pointer.
   const move = (ev) => setWidth((ev.clientX - left) / state.s);
   const up = () => {
     document.body.classList.remove("is-dragging");
+    dragging = false;
     els.grip.removeEventListener("pointermove", move);
     els.grip.removeEventListener("pointerup", up);
     els.grip.removeEventListener("pointercancel", up);
@@ -723,7 +747,9 @@ function placeMilestones() {
   });
 }
 
-new ResizeObserver(() => renderStage()).observe(els.area);
+const stageObserver = new ResizeObserver(() => renderStage());
+stageObserver.observe(els.area);
+stageObserver.observe(els.canvas); // a scrolling stage sets the area's width, so watch the canvas too
 new ResizeObserver(() => placeMilestones()).observe(els.track);
 document.fonts.ready.then(placeMilestones);
 
@@ -766,6 +792,7 @@ readHash();
 buildTimeline();
 renderGuides();
 renderStage();
+reveal("auto");
 renderNotes(false);
 renderTimeline();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove("is-booting")));
